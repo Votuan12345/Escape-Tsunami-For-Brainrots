@@ -16,13 +16,11 @@ public class UnlockAdsTrigger : MonoBehaviour
     
     private CancellationTokenSource cts;
 
-    public void Init(HouseSlotManager slotManager, bool isEnable)
+    public void Init(HouseSlotManager slotManager)
     {
         _slotManager = slotManager;
-        gameObject.SetActive(isEnable);
-        ShowLock(isEnable);
     }
-    
+
     private void OnDestroy()
     {
         StopTask();
@@ -72,7 +70,7 @@ public class UnlockAdsTrigger : MonoBehaviour
 
             fillView.SetFill(1f);
             ShowLock(false);
-            _slotManager.UnlockSlots();
+            _slotManager.UnlockNextFloor();
             
             // ManagerAds.ins.ShowRewarded(success =>
             // {

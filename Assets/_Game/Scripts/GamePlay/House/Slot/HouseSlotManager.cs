@@ -8,42 +8,41 @@ using UnityEngine;
 public class HouseSlotManager : MonoBehaviour
 {
     [SerializeField] private List<HouseSlot> slots = new();
-    [SerializeField] private List<GameObject> floors = new();
+    [SerializeField] private List<HouseFloorData> floors = new();
     [SerializeField] private UnlockAdsTrigger unlockAdsTrigger;
-    
+
     public HouseController House { get; private set; }
 
     private readonly Queue<BrainrotController> pendingBrainrots = new();
     private readonly HashSet<BrainrotController> pendingLookup = new();
+    private Dictionary<HouseFloor, HouseFloorData> floorMap;
     private IHouseOwnerActor pendingActor = null;
-    
+
     private int indexFloorLock = 0;
     
     public void Init(HouseController house, Dictionary<string, BrainrotSlotData> slotDatas,
         IReadOnlyList<HouseSlotConfig> slotConfigs)
     {
         this.House = house;
-        var list = House.HouseData;
-        
-        for (var i = 0; i < slots.Count; i++)
+        floorMap = floors.ToDictionary(f => f.floor);
+        unlockAdsTrigger?.Init(this);
+
+        foreach (var floor in floors)
+            floor.slots.Clear();
+
+        for (int i = 0; i < slots.Count; i++)
         {
             var slot = slots[i];
-            if (slot == null) continue;
-
             var id = slotConfigs[i].slotId;
 
-            slot.Init(i, this.House, slotDatas[id]);
-            //slot.OnUnlocked += HandleSlotAvailable;
+            slot.Init(i, House, slotDatas[id]);
             slot.OnBrainrotRemoved += HandleSlotAvailable;
 
-            var state = slotDatas[id].State;
-            EnableFloors(i, state, ref indexFloorLock);
+            floorMap[slot.Floor].slots.Add(slot);
         }
 
-        if (unlockAdsTrigger != null)
-        {
-            unlockAdsTrigger.Init(this, indexFloorLock > 0);
-        }
+        RefreshFloors();
+        UpdateAdsTrigger();
     }
 
     [Button("Find House Slots")]
@@ -51,7 +50,7 @@ public class HouseSlotManager : MonoBehaviour
     {
         slots.Clear();
 
-        slots.AddRange(GetComponentsInChildren<HouseSlot>());
+        slots.AddRange(GetComponentsInChildren<HouseSlot>(true));
     }
 
     #region Auto Place
@@ -155,84 +154,38 @@ public class HouseSlotManager : MonoBehaviour
 
     #endregion
 
-    public void UnlockSlots()
+
+    private void RefreshFloors()
     {
-        if(unlockAdsTrigger == null) return;
-        if (indexFloorLock is 0 or > 3)
+        foreach (var floor in floors)
         {
-            unlockAdsTrigger.gameObject.SetActive(false);
+            floor.RefreshActive();
+        }
+    }
+
+    public void UnlockNextFloor()
+    {
+        var lockedFloor = floors
+            .OrderBy(f => f.floor)
+            .FirstOrDefault(f => !f.IsUnlocked);
+
+        if (lockedFloor == null)
+        {
+            unlockAdsTrigger?.gameObject.SetActive(false);
             return;
         }
-        
-        // floor: 10 slots
-        switch (indexFloorLock)
-        {
-            case 1:
-                floors[0].SetActive(true);
-                indexFloorLock++;
-                for(int i = 0; i < 10; i++)
-                {
-                    if(i >= slots.Count) break;
-                    slots[i].Unlock();
-                }
-                break;
-            case 2:
-                floors[1].SetActive(true);
-                indexFloorLock++;
-                for(int i = 10; i < 20; i++)
-                {
-                    if(i >= slots.Count) break;
-                    slots[i].Unlock();
-                }
-                break;
-            case 3:
-                floors[2].SetActive(true);
-                indexFloorLock++;
-                for(int i = 20; i < 30; i++)
-                {
-                    if(i >= slots.Count) break;
-                    slots[i].Unlock();
-                }
-                break;
-        }
-        
-        if(indexFloorLock > 3) unlockAdsTrigger.gameObject.SetActive(false);
+
+        lockedFloor.UnlockAllSlots();
+        UpdateAdsTrigger();
     }
-    
-    private void EnableFloors(int i, HouseSlotState state, ref int indexLock)
+
+    private void UpdateAdsTrigger()
     {
-        if (state != HouseSlotState.Locked)
-        {
-            switch (i)
-            {
-                case 0:
-                    floors[0].SetActive(true);
-                    break;
-                case 10:
-                    floors[1].SetActive(true);
-                    break;
-                case 20:
-                    floors[2].SetActive(true);
-                    break;
-            }
-        }
-        else
-        {
-            switch (i)
-            {
-                case 0:
-                    floors[0].SetActive(false);
-                    if(indexLock == 0) indexLock = 1;
-                    break;
-                case 10:
-                    floors[1].SetActive(false);
-                    if(indexLock == 0) indexLock = 2;
-                    break;
-                case 20:
-                    floors[2].SetActive(false);
-                    if(indexLock == 0) indexLock = 3;
-                    break;
-            }
-        }
+        if(unlockAdsTrigger == null) return;
+
+        unlockAdsTrigger.gameObject.SetActive(
+            floors.Any(f => !f.IsUnlocked)
+        );
     }
+
 }

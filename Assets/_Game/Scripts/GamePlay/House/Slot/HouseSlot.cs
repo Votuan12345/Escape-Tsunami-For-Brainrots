@@ -15,6 +15,9 @@ public class HouseSlot : MonoBehaviour
     [SerializeField, ReadOnly] private HouseSlotState state = HouseSlotState.Locked;
     [SerializeField, ReadOnly] private string slotId;
 
+    [Header("Floor")]
+    [SerializeField] private HouseFloor floor;
+
     private float commitTimer;
     private float lastCommittedMoney;
     public HouseController House {  get; private set; }
@@ -28,7 +31,7 @@ public class HouseSlot : MonoBehaviour
     public float LastCommittedMoney => lastCommittedMoney;
     public bool IsReverse => isReverse;
     public Transform BrainrotPoint => brainrotPoint;
-
+    public HouseFloor Floor => floor;
     public BrainrotController CurrentBrainrot { get; private set; }
 
         // ===== Events =====
