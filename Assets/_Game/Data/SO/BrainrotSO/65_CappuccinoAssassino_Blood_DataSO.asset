@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 65_CappuccinoAssassino_Blood_DataSO
+  m_EditorClassIdentifier: 
+  id: 65C
+  displayName: CappuccinoAssassino_Blood
+  rarity: 2
+  variant: 4
+  basePrice: 23500
+  moneyPerSecond: 695
+  cup: 700
+  weight: 172
+  noiseRadius: 13
+  lifeTimeSeconds: 120
+  prefab: {fileID: 1424488460489998465, guid: 5dda14389c2695b4592b85ea505af3bd, type: 3}
+  icon: {fileID: 21300000, guid: 66013b3b5643ea344ba121a704774546, type: 3}

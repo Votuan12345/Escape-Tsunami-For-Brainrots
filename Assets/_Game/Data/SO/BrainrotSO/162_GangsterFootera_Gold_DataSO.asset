@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 162_GangsterFootera_Gold_DataSO
+  m_EditorClassIdentifier: 
+  id: 162G
+  displayName: GangsterFootera_Gold
+  rarity: 1
+  variant: 2
+  basePrice: 1770
+  moneyPerSecond: 61
+  cup: 66
+  weight: 53
+  noiseRadius: 11
+  lifeTimeSeconds: 120
+  prefab: {fileID: 616516589795412815, guid: a5f4f6010fa874f4eaa3b5b2e9ed5529, type: 3}
+  icon: {fileID: 21300000, guid: 4184b21f84142cf418ba7442f67b5176, type: 3}

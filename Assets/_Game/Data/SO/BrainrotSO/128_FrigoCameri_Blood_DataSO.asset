@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 128_FrigoCameri_Blood_DataSO
+  m_EditorClassIdentifier: 
+  id: 128F
+  displayName: FrigoCameri_Blood
+  rarity: 4
+  variant: 4
+  basePrice: 7400000
+  moneyPerSecond: 30000
+  cup: 30005
+  weight: 1380
+  noiseRadius: 17
+  lifeTimeSeconds: 120
+  prefab: {fileID: 2792894209362959248, guid: 1b23bd4703f7e134c8299b267a6cecd7, type: 3}
+  icon: {fileID: 21300000, guid: 66522840ade4e5948bd58b876dd8a466, type: 3}

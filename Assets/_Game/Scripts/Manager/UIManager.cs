@@ -1,0 +1,73 @@
+﻿using Cysharp.Threading.Tasks;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using System;
+
+public class UIManager : Singleton<UIManager>
+{
+    [SerializeField] private InGameUI inGameUI;
+    [SerializeField] private StrengthPanel strengthPanel;
+    [SerializeField] private BrainrotCollectionPanel brainrotCollectionPanel;
+    [SerializeField] private RewardUI rewardUI;
+    [SerializeField] private RankingPanel rankingPanel;
+    [SerializeField] private SettingUI settingsUI;
+    [SerializeField] private InventoryPanel inventoryPanel;
+    [SerializeField] private OutfitPanel outfitPanel;
+    [SerializeField] private AdsPanel adsPanel;
+
+    public AdsPanel AdsPanel => adsPanel;
+    public OutfitPanel OutfitPanel => outfitPanel;
+    public InventoryPanel InventoryPanel => inventoryPanel;
+    public SettingUI SettingUI => settingsUI;
+    public RankingPanel RankingPanel => rankingPanel;
+    public RewardUI RewardUI => rewardUI;
+    public BrainrotCollectionPanel BrainrotCollectionPanel => brainrotCollectionPanel;
+    public StrengthPanel StrengthPanel => strengthPanel;
+    public InGameUI InGameUI => inGameUI;
+
+    private bool isAdsPaused;
+
+    private void Start()
+    {
+        //AdsLoop().Forget();
+
+        strengthPanel.Init();
+        brainrotCollectionPanel.Init();
+        settingsUI.Init();
+        inventoryPanel.Init();
+        outfitPanel.Init();
+    }
+
+    public void PlaySFXButton()
+    {
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxButton);
+    }
+
+    public void PauseAdsTimer() => isAdsPaused = true;
+    public void ResumeAdsTimer() => isAdsPaused = false;
+
+    public async UniTask AdsLoop()
+    {
+        var token = this.GetCancellationTokenOnDestroy();
+        float elapsed = 0f;
+
+        try
+        {
+            // while (elapsed < ManagerAds.ins.timeShowAds)
+            // {
+            //     if (!isAdsPaused)
+            //     {
+            //         elapsed += Time.deltaTime;
+            //     }
+            //
+            //     await UniTask.Yield(PlayerLoopTiming.Update, token);
+            // }
+
+            adsPanel.Show(true);
+        }
+        catch (OperationCanceledException) { }
+    }
+
+
+}

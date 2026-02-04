@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 158_UdinDinDinDun_Blood_DataSO
+  m_EditorClassIdentifier: 
+  id: 158U
+  displayName: UdinDinDinDun_Blood
+  rarity: 5
+  variant: 4
+  basePrice: 11700000
+  moneyPerSecond: 54000
+  cup: 54005
+  weight: 1855
+  noiseRadius: 19
+  lifeTimeSeconds: 120
+  prefab: {fileID: 6147863066171705771, guid: a580d98a253bed94787705a94b0de15f, type: 3}
+  icon: {fileID: 21300000, guid: 76d517cf6167ce44ebb0ea210fee9535, type: 3}

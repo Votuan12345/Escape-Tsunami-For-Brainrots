@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 844e01a6b60850249806a57368b4c449, type: 3}
+  m_Name: InventoryDataSO_14 - Arctic
+  m_EditorClassIdentifier: 
+  id: p14
+  type: 2
+  icon: {fileID: 21300000, guid: 1a870039cb42f1648a5987b8a8c28a4b, type: 3}
+  background: {fileID: 21300000, guid: df8355d63eecbf945bb815394871795d, type: 3}
+  adsToUnlock: 3
+  buff:
+    coinPercent: 12
+    speedPercent: 0
+  petVisual:
+    mesh: {fileID: 4300000, guid: fe0d276101305de4789c34f35b3e06c8, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 815b01941de67fa46aad0dd7d2547edd, type: 2}
+  weaponVisual:
+    Mesh: {fileID: 0}
+    Materials: []
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalRotation: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 101_BambiniCrostini_Blood_DataSO
+  m_EditorClassIdentifier: 
+  id: 101B
+  displayName: BambiniCrostini_Blood
+  rarity: 2
+  variant: 4
+  basePrice: 18800
+  moneyPerSecond: 1180
+  cup: 1185
+  weight: 208
+  noiseRadius: 13
+  lifeTimeSeconds: 120
+  prefab: {fileID: 6284930028013258569, guid: 5aedd37b690f0cc40ac636accf1e9b3f, type: 3}
+  icon: {fileID: 21300000, guid: 323f0ad6ce2195c429594058cb820c72, type: 3}

@@ -1,0 +1,13 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PotHotspot Override Controller
+  m_Controller: {fileID: 9100000, guid: 317c9be6420039a4cb9f43ceb1b83ede, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 4c0a19776ae294c49a60bd7011582a2f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 5170c70d52e5d1d418cb55f09ef2d3d5, type: 2}

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 176_JackoJackJack_Blood_DataSO
+  m_EditorClassIdentifier: 
+  id: 176J
+  displayName: JackoJackJack_Blood
+  rarity: 5
+  variant: 4
+  basePrice: 22000000
+  moneyPerSecond: 76500
+  cup: 76505
+  weight: 2370
+  noiseRadius: 19
+  lifeTimeSeconds: 120
+  prefab: {fileID: 4442802874076421242, guid: 943bb41903ad6f24aa7bf29e60a59eed, type: 3}
+  icon: {fileID: 21300000, guid: 85422f2af194f0c4f896d5793c126926, type: 3}

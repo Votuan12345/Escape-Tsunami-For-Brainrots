@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 184_SpioniroGolubiro_Normal_DataSO
+  m_EditorClassIdentifier: 
+  id: 184S
+  displayName: SpioniroGolubiro
+  rarity: 3
+  variant: 0
+  basePrice: 150000
+  moneyPerSecond: 2000
+  cup: 2005
+  weight: 330
+  noiseRadius: 15
+  lifeTimeSeconds: 120
+  prefab: {fileID: 3989221660368395722, guid: 7fb6d23eb1366194ca065c1a3797f51a, type: 3}
+  icon: {fileID: 21300000, guid: bc82e7a0e9001dd4ba66f733fc031420, type: 3}

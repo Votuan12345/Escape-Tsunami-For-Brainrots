@@ -1,0 +1,327 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85b7d6c97d846ee87a47e582519f3434, type: 3}
+  m_Name: RawBrainrotRateByLuck
+  m_EditorClassIdentifier:
+  rawBrainrotRateByLucks:
+  - Luck: 0
+    CommonRate: 0
+    RareRate: 0
+    EpicRate: 0
+    LegendRate: 0
+    MythicRate: 0
+  - Luck: 10
+    CommonRate: -10
+    RareRate: 10
+    EpicRate: 0
+    LegendRate: 0
+    MythicRate: 0
+  - Luck: 20
+    CommonRate: -15
+    RareRate: 15
+    EpicRate: 5
+    LegendRate: 0
+    MythicRate: 0
+  - Luck: 30
+    CommonRate: -20
+    RareRate: 15
+    EpicRate: 10
+    LegendRate: 0
+    MythicRate: 0
+  - Luck: 40
+    CommonRate: -25
+    RareRate: 20
+    EpicRate: 10
+    LegendRate: 0
+    MythicRate: 0
+  - Luck: 50
+    CommonRate: -30
+    RareRate: 25
+    EpicRate: 15
+    LegendRate: 5
+    MythicRate: 0
+  - Luck: 60
+    CommonRate: -35
+    RareRate: 30
+    EpicRate: 20
+    LegendRate: 10
+    MythicRate: 0
+  - Luck: 70
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 80
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 90
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 100
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 110
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 120
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 130
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 140
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 150
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 160
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 170
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 180
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 190
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 200
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 210
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 220
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 230
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 240
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 250
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 260
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 270
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 280
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 290
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 300
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 310
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 320
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 330
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 340
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 350
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 360
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 370
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 380
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 390
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 400
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 410
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 420
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 430
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 440
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 450
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 460
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 470
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 480
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 490
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 500
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5
+  - Luck: 510
+    CommonRate: -40
+    RareRate: 35
+    EpicRate: 25
+    LegendRate: 15
+    MythicRate: 5

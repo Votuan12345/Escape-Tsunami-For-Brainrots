@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 218_67_Blood_DataSO
+  m_EditorClassIdentifier: 
+  id: 2186
+  displayName: 67_Blood
+  rarity: 6
+  variant: 4
+  basePrice: 58000000
+  moneyPerSecond: 432000
+  cup: 432005
+  weight: 7500
+  noiseRadius: 21
+  lifeTimeSeconds: 120
+  prefab: {fileID: 6890484309752391360, guid: 0114b5897acccc146a0f5b58859db87c, type: 3}
+  icon: {fileID: 21300000, guid: d87495d97e6d3cb45a4957e1fd905a30, type: 3}

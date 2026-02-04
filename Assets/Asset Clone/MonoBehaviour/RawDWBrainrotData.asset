@@ -1,0 +1,1775 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc96bf757175d60ee26981d488bea0c1, type: 3}
+  m_Name: RawDWBrainrotData
+  m_EditorClassIdentifier:
+  rawDWBrainrots:
+  - DWBrainrotType: 0
+    RarityType: 0
+    ApearRate: 200
+    Strength: 10
+    Dolar: 1
+    Cup: 10
+    VariantType: 0
+    Sell: 4
+    NoisyArea: 1
+    Name: NoobiniPizzanini
+  - DWBrainrotType: 1
+    RarityType: 0
+    ApearRate: 50
+    Strength: 15
+    Dolar: 2
+    Cup: 15
+    VariantType: 1
+    Sell: 12
+    NoisyArea: 1
+    Name: NoobiniPizzanini
+  - DWBrainrotType: 2
+    RarityType: 0
+    ApearRate: 15
+    Strength: 20
+    Dolar: 3
+    Cup: 20
+    VariantType: 2
+    Sell: 18
+    NoisyArea: 1
+    Name: NoobiniPizzanini
+  - DWBrainrotType: 3
+    RarityType: 0
+    ApearRate: 5
+    Strength: 30
+    Dolar: 5
+    Cup: 25
+    VariantType: 3
+    Sell: 31
+    NoisyArea: 1
+    Name: NoobiniPizzanini
+  - DWBrainrotType: 4
+    RarityType: 0
+    ApearRate: 200
+    Strength: 12
+    Dolar: 3
+    Cup: 10
+    VariantType: 0
+    Sell: 62
+    NoisyArea: 1
+    Name: Fluriflura
+  - DWBrainrotType: 5
+    RarityType: 0
+    ApearRate: 50
+    Strength: 18
+    Dolar: 6
+    Cup: 15
+    VariantType: 1
+    Sell: 125
+    NoisyArea: 1
+    Name: Fluriflura
+  - DWBrainrotType: 6
+    RarityType: 0
+    ApearRate: 15
+    Strength: 24
+    Dolar: 9
+    Cup: 20
+    VariantType: 2
+    Sell: 187
+    NoisyArea: 1
+    Name: Fluriflura
+  - DWBrainrotType: 7
+    RarityType: 0
+    ApearRate: 5
+    Strength: 36
+    Dolar: 15
+    Cup: 25
+    VariantType: 3
+    Sell: 312
+    NoisyArea: 1
+    Name: Fluriflura
+  - DWBrainrotType: 8
+    RarityType: 0
+    ApearRate: 200
+    Strength: 14
+    Dolar: 5
+    Cup: 10
+    VariantType: 0
+    Sell: 125
+    NoisyArea: 1
+    Name: LiriliLarila
+  - DWBrainrotType: 9
+    RarityType: 0
+    ApearRate: 50
+    Strength: 21
+    Dolar: 10
+    Cup: 15
+    VariantType: 1
+    Sell: 250
+    NoisyArea: 1
+    Name: LiriliLarila
+  - DWBrainrotType: 10
+    RarityType: 0
+    ApearRate: 15
+    Strength: 28
+    Dolar: 15
+    Cup: 20
+    VariantType: 2
+    Sell: 375
+    NoisyArea: 1
+    Name: LiriliLarila
+  - DWBrainrotType: 11
+    RarityType: 0
+    ApearRate: 5
+    Strength: 42
+    Dolar: 25
+    Cup: 25
+    VariantType: 3
+    Sell: 625
+    NoisyArea: 1
+    Name: LiriliLarila
+  - DWBrainrotType: 12
+    RarityType: 0
+    ApearRate: 200
+    Strength: 16
+    Dolar: 7
+    Cup: 10
+    VariantType: 0
+    Sell: 187
+    NoisyArea: 1
+    Name: TimCheese
+  - DWBrainrotType: 13
+    RarityType: 0
+    ApearRate: 50
+    Strength: 24
+    Dolar: 14
+    Cup: 15
+    VariantType: 1
+    Sell: 375
+    NoisyArea: 1
+    Name: TimCheese
+  - DWBrainrotType: 14
+    RarityType: 0
+    ApearRate: 15
+    Strength: 32
+    Dolar: 21
+    Cup: 20
+    VariantType: 2
+    Sell: 562
+    NoisyArea: 1
+    Name: TimCheese
+  - DWBrainrotType: 15
+    RarityType: 0
+    ApearRate: 5
+    Strength: 48
+    Dolar: 35
+    Cup: 25
+    VariantType: 3
+    Sell: 937
+    NoisyArea: 1
+    Name: TimCheese
+  - DWBrainrotType: 16
+    RarityType: 0
+    ApearRate: 200
+    Strength: 18
+    Dolar: 9
+    Cup: 10
+    VariantType: 0
+    Sell: 250
+    NoisyArea: 1
+    Name: PipiKiwi
+  - DWBrainrotType: 17
+    RarityType: 0
+    ApearRate: 50
+    Strength: 27
+    Dolar: 18
+    Cup: 15
+    VariantType: 1
+    Sell: 500
+    NoisyArea: 1
+    Name: PipiKiwi
+  - DWBrainrotType: 18
+    RarityType: 0
+    ApearRate: 15
+    Strength: 36
+    Dolar: 27
+    Cup: 20
+    VariantType: 2
+    Sell: 750
+    NoisyArea: 1
+    Name: PipiKiwi
+  - DWBrainrotType: 19
+    RarityType: 0
+    ApearRate: 5
+    Strength: 54
+    Dolar: 45
+    Cup: 25
+    VariantType: 3
+    Sell: 1250
+    NoisyArea: 1
+    Name: PipiKiwi
+  - DWBrainrotType: 20
+    RarityType: 1
+    ApearRate: 125
+    Strength: 25
+    Dolar: 18
+    Cup: 20
+    VariantType: 0
+    Sell: 500
+    NoisyArea: 2
+    Name: BonecaAmbalabu
+  - DWBrainrotType: 21
+    RarityType: 1
+    ApearRate: 25
+    Strength: 35
+    Dolar: 36
+    Cup: 30
+    VariantType: 1
+    Sell: 1000
+    NoisyArea: 2
+    Name: BonecaAmbalabu
+  - DWBrainrotType: 22
+    RarityType: 1
+    ApearRate: 7
+    Strength: 45
+    Dolar: 54
+    Cup: 40
+    VariantType: 2
+    Sell: 1500
+    NoisyArea: 2
+    Name: BonecaAmbalabu
+  - DWBrainrotType: 23
+    RarityType: 1
+    ApearRate: 3
+    Strength: 60
+    Dolar: 90
+    Cup: 50
+    VariantType: 3
+    Sell: 2500
+    NoisyArea: 2
+    Name: BonecaAmbalabu
+  - DWBrainrotType: 24
+    RarityType: 1
+    ApearRate: 125
+    Strength: 30
+    Dolar: 21
+    Cup: 20
+    VariantType: 0
+    Sell: 625
+    NoisyArea: 2
+    Name: TaTaTaSahur
+  - DWBrainrotType: 25
+    RarityType: 1
+    ApearRate: 25
+    Strength: 42
+    Dolar: 42
+    Cup: 30
+    VariantType: 1
+    Sell: 1250
+    NoisyArea: 2
+    Name: TaTaTaSahur
+  - DWBrainrotType: 26
+    RarityType: 1
+    ApearRate: 7
+    Strength: 54
+    Dolar: 63
+    Cup: 40
+    VariantType: 2
+    Sell: 1875
+    NoisyArea: 2
+    Name: TaTaTaSahur
+  - DWBrainrotType: 27
+    RarityType: 1
+    ApearRate: 3
+    Strength: 72
+    Dolar: 105
+    Cup: 50
+    VariantType: 3
+    Sell: 3125
+    NoisyArea: 2
+    Name: TaTaTaSahur
+  - DWBrainrotType: 28
+    RarityType: 1
+    ApearRate: 125
+    Strength: 35
+    Dolar: 25
+    Cup: 20
+    VariantType: 0
+    Sell: 750
+    NoisyArea: 2
+    Name: TrippiTroppi
+  - DWBrainrotType: 29
+    RarityType: 1
+    ApearRate: 25
+    Strength: 49
+    Dolar: 50
+    Cup: 30
+    VariantType: 1
+    Sell: 1500
+    NoisyArea: 2
+    Name: TrippiTroppi
+  - DWBrainrotType: 30
+    RarityType: 1
+    ApearRate: 7
+    Strength: 63
+    Dolar: 75
+    Cup: 40
+    VariantType: 2
+    Sell: 2250
+    NoisyArea: 2
+    Name: TrippiTroppi
+  - DWBrainrotType: 31
+    RarityType: 1
+    ApearRate: 3
+    Strength: 84
+    Dolar: 125
+    Cup: 50
+    VariantType: 3
+    Sell: 3750
+    NoisyArea: 2
+    Name: TrippiTroppi
+  - DWBrainrotType: 32
+    RarityType: 1
+    ApearRate: 125
+    Strength: 45
+    Dolar: 45
+    Cup: 20
+    VariantType: 0
+    Sell: 875
+    NoisyArea: 2
+    Name: BanditoBobritto
+  - DWBrainrotType: 33
+    RarityType: 1
+    ApearRate: 25
+    Strength: 68
+    Dolar: 90
+    Cup: 30
+    VariantType: 1
+    Sell: 1750
+    NoisyArea: 2
+    Name: BanditoBobritto
+  - DWBrainrotType: 34
+    RarityType: 1
+    ApearRate: 7
+    Strength: 90
+    Dolar: 135
+    Cup: 40
+    VariantType: 2
+    Sell: 2625
+    NoisyArea: 2
+    Name: BanditoBobritto
+  - DWBrainrotType: 35
+    RarityType: 1
+    ApearRate: 3
+    Strength: 135
+    Dolar: 225
+    Cup: 50
+    VariantType: 3
+    Sell: 4375
+    NoisyArea: 2
+    Name: BanditoBobritto
+  - DWBrainrotType: 36
+    RarityType: 1
+    ApearRate: 125
+    Strength: 50
+    Dolar: 50
+    Cup: 20
+    VariantType: 0
+    Sell: 1125
+    NoisyArea: 2
+    Name: CactoHipoptamo
+  - DWBrainrotType: 37
+    RarityType: 1
+    ApearRate: 25
+    Strength: 70
+    Dolar: 100
+    Cup: 30
+    VariantType: 1
+    Sell: 2250
+    NoisyArea: 2
+    Name: CactoHipoptamo
+  - DWBrainrotType: 38
+    RarityType: 1
+    ApearRate: 7
+    Strength: 90
+    Dolar: 150
+    Cup: 40
+    VariantType: 2
+    Sell: 3375
+    NoisyArea: 2
+    Name: CactoHipoptamo
+  - DWBrainrotType: 39
+    RarityType: 1
+    ApearRate: 3
+    Strength: 120
+    Dolar: 250
+    Cup: 50
+    VariantType: 3
+    Sell: 5625
+    NoisyArea: 2
+    Name: CactoHipoptamo
+  - DWBrainrotType: 40
+    RarityType: 2
+    ApearRate: 30
+    Strength: 63
+    Dolar: 100
+    Cup: 40
+    VariantType: 0
+    Sell: 2500
+    NoisyArea: 3
+    Name: BananitaDolphinita
+  - DWBrainrotType: 41
+    RarityType: 2
+    ApearRate: 8
+    Strength: 82
+    Dolar: 200
+    Cup: 60
+    VariantType: 1
+    Sell: 5000
+    NoisyArea: 3
+    Name: BananitaDolphinita
+  - DWBrainrotType: 42
+    RarityType: 2
+    ApearRate: 2
+    Strength: 101
+    Dolar: 300
+    Cup: 80
+    VariantType: 2
+    Sell: 7500
+    NoisyArea: 3
+    Name: BananitaDolphinita
+  - DWBrainrotType: 43
+    RarityType: 2
+    ApearRate: 1
+    Strength: 139
+    Dolar: 500
+    Cup: 100
+    VariantType: 3
+    Sell: 12500
+    NoisyArea: 3
+    Name: BananitaDolphinita
+  - DWBrainrotType: 44
+    RarityType: 2
+    ApearRate: 30
+    Strength: 75
+    Dolar: 120
+    Cup: 40
+    VariantType: 0
+    Sell: 3750
+    NoisyArea: 3
+    Name: BrBrBrPatapim
+  - DWBrainrotType: 45
+    RarityType: 2
+    ApearRate: 8
+    Strength: 98
+    Dolar: 240
+    Cup: 60
+    VariantType: 1
+    Sell: 7500
+    NoisyArea: 3
+    Name: BrBrBrPatapim
+  - DWBrainrotType: 46
+    RarityType: 2
+    ApearRate: 2
+    Strength: 120
+    Dolar: 360
+    Cup: 80
+    VariantType: 2
+    Sell: 11250
+    NoisyArea: 3
+    Name: BrBrBrPatapim
+  - DWBrainrotType: 47
+    RarityType: 2
+    ApearRate: 1
+    Strength: 165
+    Dolar: 600
+    Cup: 100
+    VariantType: 3
+    Sell: 18750
+    NoisyArea: 3
+    Name: BrBrBrPatapim
+  - DWBrainrotType: 48
+    RarityType: 2
+    ApearRate: 30
+    Strength: 88
+    Dolar: 145
+    Cup: 40
+    VariantType: 0
+    Sell: 5000
+    NoisyArea: 3
+    Name: BrriDicusBombicus
+  - DWBrainrotType: 49
+    RarityType: 2
+    ApearRate: 8
+    Strength: 115
+    Dolar: 290
+    Cup: 60
+    VariantType: 1
+    Sell: 10000
+    NoisyArea: 3
+    Name: BrriDicusBombicus
+  - DWBrainrotType: 50
+    RarityType: 2
+    ApearRate: 2
+    Strength: 141
+    Dolar: 435
+    Cup: 80
+    VariantType: 2
+    Sell: 15000
+    NoisyArea: 3
+    Name: BrriDicusBombicus
+  - DWBrainrotType: 51
+    RarityType: 2
+    ApearRate: 1
+    Strength: 194
+    Dolar: 725
+    Cup: 100
+    VariantType: 3
+    Sell: 25000
+    NoisyArea: 3
+    Name: BrriDicusBombicus
+  - DWBrainrotType: 52
+    RarityType: 2
+    ApearRate: 30
+    Strength: 100
+    Dolar: 175
+    Cup: 40
+    VariantType: 0
+    Sell: 6250
+    NoisyArea: 3
+    Name: CappuccinoAssassino
+  - DWBrainrotType: 53
+    RarityType: 2
+    ApearRate: 8
+    Strength: 130
+    Dolar: 350
+    Cup: 60
+    VariantType: 1
+    Sell: 12500
+    NoisyArea: 3
+    Name: CappuccinoAssassino
+  - DWBrainrotType: 54
+    RarityType: 2
+    ApearRate: 2
+    Strength: 160
+    Dolar: 525
+    Cup: 80
+    VariantType: 2
+    Sell: 18750
+    NoisyArea: 3
+    Name: CappuccinoAssassino
+  - DWBrainrotType: 55
+    RarityType: 2
+    ApearRate: 1
+    Strength: 220
+    Dolar: 875
+    Cup: 100
+    VariantType: 3
+    Sell: 31250
+    NoisyArea: 3
+    Name: CappuccinoAssassino
+  - DWBrainrotType: 56
+    RarityType: 2
+    ApearRate: 30
+    Strength: 112
+    Dolar: 210
+    Cup: 40
+    VariantType: 0
+    Sell: 7500
+    NoisyArea: 3
+    Name: TricTracBaraboom
+  - DWBrainrotType: 57
+    RarityType: 2
+    ApearRate: 8
+    Strength: 146
+    Dolar: 420
+    Cup: 60
+    VariantType: 1
+    Sell: 15000
+    NoisyArea: 3
+    Name: TricTracBaraboom
+  - DWBrainrotType: 58
+    RarityType: 2
+    ApearRate: 2
+    Strength: 180
+    Dolar: 630
+    Cup: 80
+    VariantType: 2
+    Sell: 22500
+    NoisyArea: 3
+    Name: TricTracBaraboom
+  - DWBrainrotType: 59
+    RarityType: 2
+    ApearRate: 1
+    Strength: 247
+    Dolar: 1050
+    Cup: 100
+    VariantType: 3
+    Sell: 37500
+    NoisyArea: 3
+    Name: TricTracBaraboom
+  - DWBrainrotType: 60
+    RarityType: 2
+    ApearRate: 30
+    Strength: 124
+    Dolar: 250
+    Cup: 40
+    VariantType: 0
+    Sell: 8750
+    NoisyArea: 3
+    Name: PerochelloLemonchello
+  - DWBrainrotType: 61
+    RarityType: 2
+    ApearRate: 8
+    Strength: 162
+    Dolar: 500
+    Cup: 60
+    VariantType: 1
+    Sell: 17500
+    NoisyArea: 3
+    Name: PerochelloLemonchello
+  - DWBrainrotType: 62
+    RarityType: 2
+    ApearRate: 2
+    Strength: 199
+    Dolar: 750
+    Cup: 80
+    VariantType: 2
+    Sell: 26250
+    NoisyArea: 3
+    Name: PerochelloLemonchello
+  - DWBrainrotType: 63
+    RarityType: 2
+    ApearRate: 1
+    Strength: 273
+    Dolar: 1250
+    Cup: 100
+    VariantType: 3
+    Sell: 43750
+    NoisyArea: 3
+    Name: PerochelloLemonchello
+  - DWBrainrotType: 64
+    RarityType: 2
+    ApearRate: 30
+    Strength: 136
+    Dolar: 300
+    Cup: 40
+    VariantType: 0
+    Sell: 10000
+    NoisyArea: 3
+    Name: BambiniCrostini
+  - DWBrainrotType: 65
+    RarityType: 2
+    ApearRate: 8
+    Strength: 177
+    Dolar: 600
+    Cup: 60
+    VariantType: 1
+    Sell: 20000
+    NoisyArea: 3
+    Name: BambiniCrostini
+  - DWBrainrotType: 66
+    RarityType: 2
+    ApearRate: 2
+    Strength: 218
+    Dolar: 900
+    Cup: 80
+    VariantType: 2
+    Sell: 30000
+    NoisyArea: 3
+    Name: BambiniCrostini
+  - DWBrainrotType: 67
+    RarityType: 2
+    ApearRate: 1
+    Strength: 300
+    Dolar: 1500
+    Cup: 100
+    VariantType: 3
+    Sell: 50000
+    NoisyArea: 3
+    Name: BambiniCrostini
+  - DWBrainrotType: 68
+    RarityType: 2
+    ApearRate: 30
+    Strength: 148
+    Dolar: 350
+    Cup: 40
+    VariantType: 0
+    Sell: 11250
+    NoisyArea: 3
+    Name: SalaminoPenguino
+  - DWBrainrotType: 69
+    RarityType: 2
+    ApearRate: 8
+    Strength: 193
+    Dolar: 700
+    Cup: 60
+    VariantType: 1
+    Sell: 22500
+    NoisyArea: 3
+    Name: SalaminoPenguino
+  - DWBrainrotType: 70
+    RarityType: 2
+    ApearRate: 2
+    Strength: 237
+    Dolar: 1050
+    Cup: 80
+    VariantType: 2
+    Sell: 33750
+    NoisyArea: 3
+    Name: SalaminoPenguino
+  - DWBrainrotType: 71
+    RarityType: 2
+    ApearRate: 1
+    Strength: 326
+    Dolar: 1750
+    Cup: 100
+    VariantType: 3
+    Sell: 56250
+    NoisyArea: 3
+    Name: SalaminoPenguino
+  - DWBrainrotType: 72
+    RarityType: 2
+    ApearRate: 30
+    Strength: 160
+    Dolar: 400
+    Cup: 40
+    VariantType: 0
+    Sell: 12500
+    NoisyArea: 3
+    Name: KarkerkarKurkur
+  - DWBrainrotType: 73
+    RarityType: 2
+    ApearRate: 8
+    Strength: 208
+    Dolar: 800
+    Cup: 60
+    VariantType: 1
+    Sell: 25000
+    NoisyArea: 3
+    Name: KarkerkarKurkur
+  - DWBrainrotType: 74
+    RarityType: 2
+    ApearRate: 2
+    Strength: 256
+    Dolar: 1200
+    Cup: 80
+    VariantType: 2
+    Sell: 37500
+    NoisyArea: 3
+    Name: KarkerkarKurkur
+  - DWBrainrotType: 75
+    RarityType: 2
+    ApearRate: 1
+    Strength: 352
+    Dolar: 2000
+    Cup: 100
+    VariantType: 3
+    Sell: 62500
+    NoisyArea: 3
+    Name: KarkerkarKurkur
+  - DWBrainrotType: 76
+    RarityType: 3
+    ApearRate: 10
+    Strength: 180
+    Dolar: 600
+    Cup: 60
+    VariantType: 0
+    Sell: 20000
+    NoisyArea: 4
+    Name: BallerinaCappuccina
+  - DWBrainrotType: 77
+    RarityType: 3
+    ApearRate: 5
+    Strength: 225
+    Dolar: 1200
+    Cup: 90
+    VariantType: 1
+    Sell: 40000
+    NoisyArea: 4
+    Name: BallerinaCappuccina
+  - DWBrainrotType: 78
+    RarityType: 3
+    ApearRate: 2
+    Strength: 270
+    Dolar: 1800
+    Cup: 120
+    VariantType: 2
+    Sell: 60000
+    NoisyArea: 4
+    Name: BallerinaCappuccina
+  - DWBrainrotType: 79
+    RarityType: 3
+    ApearRate: 1
+    Strength: 360
+    Dolar: 3000
+    Cup: 150
+    VariantType: 3
+    Sell: 100000
+    NoisyArea: 4
+    Name: BallerinaCappuccina
+  - DWBrainrotType: 80
+    RarityType: 3
+    ApearRate: 10
+    Strength: 205
+    Dolar: 720
+    Cup: 60
+    VariantType: 0
+    Sell: 30000
+    NoisyArea: 4
+    Name: BurbaloniLoliloli
+  - DWBrainrotType: 81
+    RarityType: 3
+    ApearRate: 5
+    Strength: 257
+    Dolar: 1440
+    Cup: 90
+    VariantType: 1
+    Sell: 60000
+    NoisyArea: 4
+    Name: BurbaloniLoliloli
+  - DWBrainrotType: 82
+    RarityType: 3
+    ApearRate: 2
+    Strength: 308
+    Dolar: 2160
+    Cup: 120
+    VariantType: 2
+    Sell: 90000
+    NoisyArea: 4
+    Name: BurbaloniLoliloli
+  - DWBrainrotType: 83
+    RarityType: 3
+    ApearRate: 1
+    Strength: 410
+    Dolar: 3600
+    Cup: 150
+    VariantType: 3
+    Sell: 150000
+    NoisyArea: 4
+    Name: BurbaloniLoliloli
+  - DWBrainrotType: 84
+    RarityType: 3
+    ApearRate: 10
+    Strength: 230
+    Dolar: 860
+    Cup: 60
+    VariantType: 0
+    Sell: 45000
+    NoisyArea: 4
+    Name: ChefCrabracada
+  - DWBrainrotType: 85
+    RarityType: 3
+    ApearRate: 5
+    Strength: 288
+    Dolar: 1720
+    Cup: 90
+    VariantType: 1
+    Sell: 90000
+    NoisyArea: 4
+    Name: ChefCrabracada
+  - DWBrainrotType: 86
+    RarityType: 3
+    ApearRate: 2
+    Strength: 345
+    Dolar: 2580
+    Cup: 120
+    VariantType: 2
+    Sell: 135000
+    NoisyArea: 4
+    Name: ChefCrabracada
+  - DWBrainrotType: 87
+    RarityType: 3
+    ApearRate: 1
+    Strength: 460
+    Dolar: 4300
+    Cup: 150
+    VariantType: 3
+    Sell: 225000
+    NoisyArea: 4
+    Name: ChefCrabracada
+  - DWBrainrotType: 88
+    RarityType: 3
+    ApearRate: 10
+    Strength: 255
+    Dolar: 1000
+    Cup: 60
+    VariantType: 0
+    Sell: 67500
+    NoisyArea: 4
+    Name: GlorboFruttodrillo
+  - DWBrainrotType: 89
+    RarityType: 3
+    ApearRate: 5
+    Strength: 319
+    Dolar: 2000
+    Cup: 90
+    VariantType: 1
+    Sell: 135000
+    NoisyArea: 4
+    Name: GlorboFruttodrillo
+  - DWBrainrotType: 90
+    RarityType: 3
+    ApearRate: 2
+    Strength: 383
+    Dolar: 3000
+    Cup: 120
+    VariantType: 2
+    Sell: 202500
+    NoisyArea: 4
+    Name: GlorboFruttodrillo
+  - DWBrainrotType: 91
+    RarityType: 3
+    ApearRate: 1
+    Strength: 510
+    Dolar: 5000
+    Cup: 150
+    VariantType: 3
+    Sell: 337500
+    NoisyArea: 4
+    Name: GlorboFruttodrillo
+  - DWBrainrotType: 92
+    RarityType: 3
+    ApearRate: 10
+    Strength: 280
+    Dolar: 1200
+    Cup: 60
+    VariantType: 0
+    Sell: 100000
+    NoisyArea: 4
+    Name: ChimpaziniBananini
+  - DWBrainrotType: 93
+    RarityType: 3
+    ApearRate: 5
+    Strength: 350
+    Dolar: 2400
+    Cup: 90
+    VariantType: 1
+    Sell: 200000
+    NoisyArea: 4
+    Name: ChimpaziniBananini
+  - DWBrainrotType: 94
+    RarityType: 3
+    ApearRate: 2
+    Strength: 420
+    Dolar: 3600
+    Cup: 120
+    VariantType: 2
+    Sell: 300000
+    NoisyArea: 4
+    Name: ChimpaziniBananini
+  - DWBrainrotType: 95
+    RarityType: 3
+    ApearRate: 1
+    Strength: 560
+    Dolar: 6000
+    Cup: 150
+    VariantType: 3
+    Sell: 500000
+    NoisyArea: 4
+    Name: ChimpaziniBananini
+  - DWBrainrotType: 96
+    RarityType: 3
+    ApearRate: 10
+    Strength: 305
+    Dolar: 1400
+    Cup: 60
+    VariantType: 0
+    Sell: 150000
+    NoisyArea: 4
+    Name: LionelCactuseli
+  - DWBrainrotType: 97
+    RarityType: 3
+    ApearRate: 5
+    Strength: 382
+    Dolar: 2800
+    Cup: 90
+    VariantType: 1
+    Sell: 300000
+    NoisyArea: 4
+    Name: LionelCactuseli
+  - DWBrainrotType: 98
+    RarityType: 3
+    ApearRate: 2
+    Strength: 458
+    Dolar: 4200
+    Cup: 120
+    VariantType: 2
+    Sell: 450000
+    NoisyArea: 4
+    Name: LionelCactuseli
+  - DWBrainrotType: 99
+    RarityType: 3
+    ApearRate: 1
+    Strength: 610
+    Dolar: 7000
+    Cup: 150
+    VariantType: 3
+    Sell: 750000
+    NoisyArea: 4
+    Name: LionelCactuseli
+  - DWBrainrotType: 100
+    RarityType: 3
+    ApearRate: 10
+    Strength: 330
+    Dolar: 1600
+    Cup: 60
+    VariantType: 0
+    Sell: 175000
+    NoisyArea: 4
+    Name: StrawBerrelliFiamingelli
+  - DWBrainrotType: 101
+    RarityType: 3
+    ApearRate: 5
+    Strength: 413
+    Dolar: 3200
+    Cup: 90
+    VariantType: 1
+    Sell: 350000
+    NoisyArea: 4
+    Name: StrawBerrelliFiamingelli
+  - DWBrainrotType: 102
+    RarityType: 3
+    ApearRate: 2
+    Strength: 495
+    Dolar: 4800
+    Cup: 120
+    VariantType: 2
+    Sell: 525000
+    NoisyArea: 4
+    Name: StrawBerrelliFiamingelli
+  - DWBrainrotType: 103
+    RarityType: 3
+    ApearRate: 1
+    Strength: 660
+    Dolar: 8000
+    Cup: 150
+    VariantType: 3
+    Sell: 875000
+    NoisyArea: 4
+    Name: StrawBerrelliFiamingelli
+  - DWBrainrotType: 104
+    RarityType: 3
+    ApearRate: 10
+    Strength: 355
+    Dolar: 1800
+    Cup: 60
+    VariantType: 0
+    Sell: 225000
+    NoisyArea: 4
+    Name: BlueberriniOctopusini
+  - DWBrainrotType: 105
+    RarityType: 3
+    ApearRate: 5
+    Strength: 444
+    Dolar: 3600
+    Cup: 90
+    VariantType: 1
+    Sell: 450000
+    NoisyArea: 4
+    Name: BlueberriniOctopusini
+  - DWBrainrotType: 106
+    RarityType: 3
+    ApearRate: 2
+    Strength: 533
+    Dolar: 5400
+    Cup: 120
+    VariantType: 2
+    Sell: 675000
+    NoisyArea: 4
+    Name: BlueberriniOctopusini
+  - DWBrainrotType: 107
+    RarityType: 3
+    ApearRate: 1
+    Strength: 710
+    Dolar: 9000
+    Cup: 150
+    VariantType: 3
+    Sell: 1125000
+    NoisyArea: 4
+    Name: BlueberriniOctopusini
+  - DWBrainrotType: 108
+    RarityType: 4
+    ApearRate: 5
+    Strength: 450
+    Dolar: 2800
+    Cup: 90
+    VariantType: 0
+    Sell: 300000
+    NoisyArea: 5
+    Name: BombardiroCrocodilo
+  - DWBrainrotType: 109
+    RarityType: 4
+    ApearRate: 1
+    Strength: 540
+    Dolar: 5600
+    Cup: 135
+    VariantType: 1
+    Sell: 600000
+    NoisyArea: 5
+    Name: BombardiroCrocodilo
+  - DWBrainrotType: 110
+    RarityType: 4
+    ApearRate: 1
+    Strength: 630
+    Dolar: 8400
+    Cup: 180
+    VariantType: 2
+    Sell: 900000
+    NoisyArea: 5
+    Name: BombardiroCrocodilo
+  - DWBrainrotType: 111
+    RarityType: 4
+    ApearRate: 1
+    Strength: 810
+    Dolar: 14000
+    Cup: 225
+    VariantType: 3
+    Sell: 1500000
+    NoisyArea: 5
+    Name: BombardiroCrocodilo
+  - DWBrainrotType: 112
+    RarityType: 4
+    ApearRate: 5
+    Strength: 500
+    Dolar: 3500
+    Cup: 90
+    VariantType: 0
+    Sell: 450000
+    NoisyArea: 5
+    Name: OrangutiniAnanassini
+  - DWBrainrotType: 113
+    RarityType: 4
+    ApearRate: 1
+    Strength: 600
+    Dolar: 7000
+    Cup: 135
+    VariantType: 1
+    Sell: 900000
+    NoisyArea: 5
+    Name: OrangutiniAnanassini
+  - DWBrainrotType: 114
+    RarityType: 4
+    ApearRate: 1
+    Strength: 700
+    Dolar: 10500
+    Cup: 180
+    VariantType: 2
+    Sell: 1350000
+    NoisyArea: 5
+    Name: OrangutiniAnanassini
+  - DWBrainrotType: 115
+    RarityType: 4
+    ApearRate: 1
+    Strength: 900
+    Dolar: 17500
+    Cup: 225
+    VariantType: 3
+    Sell: 2250000
+    NoisyArea: 5
+    Name: OrangutiniAnanassini
+  - DWBrainrotType: 116
+    RarityType: 4
+    ApearRate: 10
+    Strength: 550
+    Dolar: 4000
+    Cup: 90
+    VariantType: 0
+    Sell: 675000
+    NoisyArea: 5
+    Name: PandacciniBananini
+  - DWBrainrotType: 117
+    RarityType: 4
+    ApearRate: 5
+    Strength: 660
+    Dolar: 8000
+    Cup: 135
+    VariantType: 1
+    Sell: 1350000
+    NoisyArea: 5
+    Name: PandacciniBananini
+  - DWBrainrotType: 118
+    RarityType: 4
+    ApearRate: 2
+    Strength: 770
+    Dolar: 12000
+    Cup: 180
+    VariantType: 2
+    Sell: 2025000
+    NoisyArea: 5
+    Name: PandacciniBananini
+  - DWBrainrotType: 119
+    RarityType: 4
+    ApearRate: 1
+    Strength: 990
+    Dolar: 20000
+    Cup: 225
+    VariantType: 3
+    Sell: 3375000
+    NoisyArea: 5
+    Name: PandacciniBananini
+  - DWBrainrotType: 120
+    RarityType: 4
+    ApearRate: 5
+    Strength: 600
+    Dolar: 5000
+    Cup: 90
+    VariantType: 0
+    Sell: 1000000
+    NoisyArea: 5
+    Name: SaturmoSarturnita
+  - DWBrainrotType: 121
+    RarityType: 4
+    ApearRate: 1
+    Strength: 720
+    Dolar: 10000
+    Cup: 135
+    VariantType: 1
+    Sell: 2000000
+    NoisyArea: 5
+    Name: SaturmoSarturnita
+  - DWBrainrotType: 122
+    RarityType: 4
+    ApearRate: 1
+    Strength: 840
+    Dolar: 15000
+    Cup: 180
+    VariantType: 2
+    Sell: 3000000
+    NoisyArea: 5
+    Name: SaturmoSarturnita
+  - DWBrainrotType: 123
+    RarityType: 4
+    ApearRate: 1
+    Strength: 1080
+    Dolar: 25000
+    Cup: 225
+    VariantType: 3
+    Sell: 5000000
+    NoisyArea: 5
+    Name: SaturmoSarturnita
+  - DWBrainrotType: 124
+    RarityType: 4
+    ApearRate: 5
+    Strength: 650
+    Dolar: 5500
+    Cup: 90
+    VariantType: 0
+    Sell: 1500000
+    NoisyArea: 5
+    Name: BombmbiniGusini
+  - DWBrainrotType: 125
+    RarityType: 4
+    ApearRate: 1
+    Strength: 780
+    Dolar: 11000
+    Cup: 135
+    VariantType: 1
+    Sell: 3000000
+    NoisyArea: 5
+    Name: BombmbiniGusini
+  - DWBrainrotType: 126
+    RarityType: 4
+    ApearRate: 1
+    Strength: 910
+    Dolar: 16500
+    Cup: 180
+    VariantType: 2
+    Sell: 4500000
+    NoisyArea: 5
+    Name: BombmbiniGusini
+  - DWBrainrotType: 127
+    RarityType: 4
+    ApearRate: 1
+    Strength: 1170
+    Dolar: 27500
+    Cup: 225
+    VariantType: 3
+    Sell: 7500000
+    NoisyArea: 5
+    Name: BombmbiniGusini
+  - DWBrainrotType: 128
+    RarityType: 4
+    ApearRate: 5
+    Strength: 700
+    Dolar: 6000
+    Cup: 90
+    VariantType: 0
+    Sell: 175000
+    NoisyArea: 5
+    Name: ZibrazubraZibralini
+  - DWBrainrotType: 129
+    RarityType: 4
+    ApearRate: 1
+    Strength: 840
+    Dolar: 12000
+    Cup: 135
+    VariantType: 1
+    Sell: 350000
+    NoisyArea: 5
+    Name: ZibrazubraZibralini
+  - DWBrainrotType: 130
+    RarityType: 4
+    ApearRate: 1
+    Strength: 980
+    Dolar: 18000
+    Cup: 180
+    VariantType: 2
+    Sell: 525000
+    NoisyArea: 5
+    Name: ZibrazubraZibralini
+  - DWBrainrotType: 131
+    RarityType: 4
+    ApearRate: 1
+    Strength: 1260
+    Dolar: 30000
+    Cup: 225
+    VariantType: 3
+    Sell: 875000
+    NoisyArea: 5
+    Name: ZibrazubraZibralini
+  - DWBrainrotType: 132
+    RarityType: 4
+    ApearRate: 10
+    Strength: 750
+    Dolar: 6500
+    Cup: 90
+    VariantType: 0
+    Sell: 225000
+    NoisyArea: 5
+    Name: TigriliniWatermelini
+  - DWBrainrotType: 133
+    RarityType: 4
+    ApearRate: 5
+    Strength: 900
+    Dolar: 13000
+    Cup: 135
+    VariantType: 1
+    Sell: 450000
+    NoisyArea: 5
+    Name: TigriliniWatermelini
+  - DWBrainrotType: 134
+    RarityType: 4
+    ApearRate: 2
+    Strength: 1050
+    Dolar: 19500
+    Cup: 180
+    VariantType: 2
+    Sell: 675000
+    NoisyArea: 5
+    Name: TigriliniWatermelini
+  - DWBrainrotType: 135
+    RarityType: 4
+    ApearRate: 1
+    Strength: 1350
+    Dolar: 32500
+    Cup: 225
+    VariantType: 3
+    Sell: 1125000
+    NoisyArea: 5
+    Name: TigriliniWatermelini
+  - DWBrainrotType: 136
+    RarityType: 4
+    ApearRate: 5
+    Strength: 800
+    Dolar: 7000
+    Cup: 150
+    VariantType: 0
+    Sell: 3000000
+    NoisyArea: 5
+    Name: LuckyBlock
+  - DWBrainrotType: 137
+    RarityType: 4
+    ApearRate: 1
+    Strength: 960
+    Dolar: 14000
+    Cup: 225
+    VariantType: 1
+    Sell: 6000000
+    NoisyArea: 5
+    Name: LuckyBlock
+  - DWBrainrotType: 138
+    RarityType: 4
+    ApearRate: 1
+    Strength: 1120
+    Dolar: 21000
+    Cup: 300
+    VariantType: 2
+    Sell: 9000000
+    NoisyArea: 5
+    Name: LuckyBlock
+  - DWBrainrotType: 139
+    RarityType: 4
+    ApearRate: 1
+    Strength: 1440
+    Dolar: 35000
+    Cup: 375
+    VariantType: 3
+    Sell: 15000000
+    NoisyArea: 5
+    Name: LuckyBlock
+  - DWBrainrotType: 140
+    RarityType: 4
+    ApearRate: 5
+    Strength: 850
+    Dolar: 7500
+    Cup: 150
+    VariantType: 0
+    Sell: 3500000
+    NoisyArea: 5
+    Name: GorilloWatermerlondrillo
+  - DWBrainrotType: 141
+    RarityType: 4
+    ApearRate: 1
+    Strength: 1020
+    Dolar: 15000
+    Cup: 225
+    VariantType: 1
+    Sell: 7000000
+    NoisyArea: 5
+    Name: GorilloWatermerlondrillo
+  - DWBrainrotType: 142
+    RarityType: 4
+    ApearRate: 1
+    Strength: 1190
+    Dolar: 22500
+    Cup: 300
+    VariantType: 2
+    Sell: 10500000
+    NoisyArea: 5
+    Name: GorilloWatermerlondrillo
+  - DWBrainrotType: 143
+    RarityType: 4
+    ApearRate: 1
+    Strength: 1530
+    Dolar: 37500
+    Cup: 375
+    VariantType: 3
+    Sell: 17500000
+    NoisyArea: 5
+    Name: GorilloWatermerlondrillo
+  - DWBrainrotType: 144
+    RarityType: 4
+    ApearRate: 5
+    Strength: 900
+    Dolar: 8000
+    Cup: 150
+    VariantType: 0
+    Sell: 4000000
+    NoisyArea: 5
+    Name: FrigoCameri
+  - DWBrainrotType: 145
+    RarityType: 4
+    ApearRate: 1
+    Strength: 1080
+    Dolar: 16000
+    Cup: 225
+    VariantType: 1
+    Sell: 8000000
+    NoisyArea: 5
+    Name: FrigoCameri
+  - DWBrainrotType: 146
+    RarityType: 4
+    ApearRate: 1
+    Strength: 1260
+    Dolar: 24000
+    Cup: 300
+    VariantType: 2
+    Sell: 12000000
+    NoisyArea: 5
+    Name: FrigoCameri
+  - DWBrainrotType: 147
+    RarityType: 4
+    ApearRate: 1
+    Strength: 1620
+    Dolar: 40000
+    Cup: 375
+    VariantType: 3
+    Sell: 20000000
+    NoisyArea: 5
+    Name: FrigoCameri
+  - DWBrainrotType: 148
+    RarityType: 5
+    ApearRate: 3
+    Strength: 1500
+    Dolar: 12000
+    Cup: 150
+    VariantType: 0
+    Sell: 5000000
+    NoisyArea: 6
+    Name: TralaleroTralala
+  - DWBrainrotType: 149
+    RarityType: 5
+    ApearRate: 1
+    Strength: 1725
+    Dolar: 24000
+    Cup: 225
+    VariantType: 1
+    Sell: 10000000
+    NoisyArea: 6
+    Name: TralaleroTralala
+  - DWBrainrotType: 150
+    RarityType: 5
+    ApearRate: 1
+    Strength: 1950
+    Dolar: 36000
+    Cup: 300
+    VariantType: 2
+    Sell: 15000000
+    NoisyArea: 6
+    Name: TralaleroTralala
+  - DWBrainrotType: 151
+    RarityType: 5
+    ApearRate: 1
+    Strength: 2400
+    Dolar: 60000
+    Cup: 375
+    VariantType: 3
+    Sell: 25000000
+    NoisyArea: 6
+    Name: TralaleroTralala
+  - DWBrainrotType: 152
+    RarityType: 5
+    ApearRate: 3
+    Strength: 1650
+    Dolar: 15000
+    Cup: 150
+    VariantType: 0
+    Sell: 5500000
+    NoisyArea: 6
+    Name: PiccioneMacchina
+  - DWBrainrotType: 153
+    RarityType: 5
+    ApearRate: 1
+    Strength: 1898
+    Dolar: 30000
+    Cup: 225
+    VariantType: 1
+    Sell: 11000000
+    NoisyArea: 6
+    Name: PiccioneMacchina
+  - DWBrainrotType: 154
+    RarityType: 5
+    ApearRate: 1
+    Strength: 2145
+    Dolar: 45000
+    Cup: 300
+    VariantType: 2
+    Sell: 16500000
+    NoisyArea: 6
+    Name: PiccioneMacchina
+  - DWBrainrotType: 155
+    RarityType: 5
+    ApearRate: 1
+    Strength: 2640
+    Dolar: 75000
+    Cup: 375
+    VariantType: 3
+    Sell: 27500000
+    NoisyArea: 6
+    Name: PiccioneMacchina
+  - DWBrainrotType: 156
+    RarityType: 5
+    ApearRate: 3
+    Strength: 1800
+    Dolar: 18000
+    Cup: 250
+    VariantType: 0
+    Sell: 6000000
+    NoisyArea: 6
+    Name: CocoFantoElefanto
+  - DWBrainrotType: 157
+    RarityType: 5
+    ApearRate: 1
+    Strength: 2070
+    Dolar: 36000
+    Cup: 375
+    VariantType: 1
+    Sell: 12000000
+    NoisyArea: 6
+    Name: CocoFantoElefanto
+  - DWBrainrotType: 158
+    RarityType: 5
+    ApearRate: 1
+    Strength: 2340
+    Dolar: 54000
+    Cup: 500
+    VariantType: 2
+    Sell: 18000000
+    NoisyArea: 6
+    Name: CocoFantoElefanto
+  - DWBrainrotType: 159
+    RarityType: 5
+    ApearRate: 1
+    Strength: 2880
+    Dolar: 90000
+    Cup: 625
+    VariantType: 3
+    Sell: 30000000
+    NoisyArea: 6
+    Name: CocoFantoElefanto
+  - DWBrainrotType: 160
+    RarityType: 5
+    ApearRate: 3
+    Strength: 1950
+    Dolar: 21000
+    Cup: 250
+    VariantType: 0
+    Sell: 6500000
+    NoisyArea: 6
+    Name: PotHotspot
+  - DWBrainrotType: 161
+    RarityType: 5
+    ApearRate: 1
+    Strength: 2243
+    Dolar: 42000
+    Cup: 375
+    VariantType: 1
+    Sell: 13000000
+    NoisyArea: 6
+    Name: PotHotspot
+  - DWBrainrotType: 162
+    RarityType: 5
+    ApearRate: 1
+    Strength: 2535
+    Dolar: 63000
+    Cup: 500
+    VariantType: 2
+    Sell: 19500000
+    NoisyArea: 6
+    Name: PotHotspot
+  - DWBrainrotType: 163
+    RarityType: 5
+    ApearRate: 1
+    Strength: 3120
+    Dolar: 105000
+    Cup: 625
+    VariantType: 3
+    Sell: 32500000
+    NoisyArea: 6
+    Name: PotHotspot
+  - DWBrainrotType: 164
+    RarityType: 6
+    ApearRate: 3
+    Strength: 2100
+    Dolar: 24000
+    Cup: 500
+    VariantType: 0
+    Sell: 7750000
+    NoisyArea: 7
+    Name: LosTralaleritos
+  - DWBrainrotType: 165
+    RarityType: 6
+    ApearRate: 1
+    Strength: 2415
+    Dolar: 48000
+    Cup: 600
+    VariantType: 1
+    Sell: 15500000
+    NoisyArea: 7
+    Name: LosTralaleritos
+  - DWBrainrotType: 166
+    RarityType: 6
+    ApearRate: 1
+    Strength: 2730
+    Dolar: 72000
+    Cup: 700
+    VariantType: 2
+    Sell: 23250000
+    NoisyArea: 7
+    Name: LosTralaleritos
+  - DWBrainrotType: 167
+    RarityType: 6
+    ApearRate: 1
+    Strength: 3360
+    Dolar: 120000
+    Cup: 800
+    VariantType: 3
+    Sell: 38750000
+    NoisyArea: 7
+    Name: LosTralaleritos
+  - DWBrainrotType: 168
+    RarityType: 6
+    ApearRate: 8
+    Strength: 3000
+    Dolar: 27000
+    Cup: 500
+    VariantType: 0
+    Sell: 8500000
+    NoisyArea: 7
+    Name: LasTralaleritas
+  - DWBrainrotType: 169
+    RarityType: 6
+    ApearRate: 4
+    Strength: 3300
+    Dolar: 54000
+    Cup: 600
+    VariantType: 1
+    Sell: 17000000
+    NoisyArea: 7
+    Name: LasTralaleritas
+  - DWBrainrotType: 170
+    RarityType: 6
+    ApearRate: 2
+    Strength: 3600
+    Dolar: 81000
+    Cup: 700
+    VariantType: 2
+    Sell: 25500000
+    NoisyArea: 7
+    Name: LasTralaleritas
+  - DWBrainrotType: 171
+    RarityType: 6
+    ApearRate: 1
+    Strength: 4200
+    Dolar: 135000
+    Cup: 800
+    VariantType: 3
+    Sell: 42500000
+    NoisyArea: 7
+    Name: LasTralaleritas
+  - DWBrainrotType: 172
+    RarityType: 6
+    ApearRate: 8
+    Strength: 3250
+    Dolar: 31000
+    Cup: 500
+    VariantType: 0
+    Sell: 9000000
+    NoisyArea: 7
+    Name: LaGrandeCombinasion
+  - DWBrainrotType: 173
+    RarityType: 6
+    ApearRate: 4
+    Strength: 3575
+    Dolar: 62000
+    Cup: 600
+    VariantType: 1
+    Sell: 18000000
+    NoisyArea: 7
+    Name: LaGrandeCombinasion
+  - DWBrainrotType: 174
+    RarityType: 6
+    ApearRate: 2
+    Strength: 3900
+    Dolar: 93000
+    Cup: 700
+    VariantType: 2
+    Sell: 27000000
+    NoisyArea: 7
+    Name: LaGrandeCombinasion
+  - DWBrainrotType: 175
+    RarityType: 6
+    ApearRate: 1
+    Strength: 4550
+    Dolar: 155000
+    Cup: 800
+    VariantType: 3
+    Sell: 45000000
+    NoisyArea: 7
+    Name: LaGrandeCombinasion

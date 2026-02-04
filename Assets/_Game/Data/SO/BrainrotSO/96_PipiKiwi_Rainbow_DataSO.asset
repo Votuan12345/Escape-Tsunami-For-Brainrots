@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 96_PipiKiwi_Rainbow_DataSO
+  m_EditorClassIdentifier: 
+  id: 96P
+  displayName: PipiKiwi_Rainbow
+  rarity: 0
+  variant: 5
+  basePrice: 1000
+  moneyPerSecond: 51
+  cup: 56
+  weight: 66
+  noiseRadius: 9
+  lifeTimeSeconds: 120
+  prefab: {fileID: 4333807739276341324, guid: db7a9e8567ca0bd4faa9b65b9017dedd, type: 3}
+  icon: {fileID: 21300000, guid: 02b43321bfc233c4597ba92c6d408216, type: 3}

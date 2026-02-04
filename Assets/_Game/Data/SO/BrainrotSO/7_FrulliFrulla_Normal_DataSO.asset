@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 7_FrulliFrulla_Normal_DataSO
+  m_EditorClassIdentifier: 
+  id: 7F
+  displayName: FrulliFrulla
+  rarity: 0
+  variant: 0
+  basePrice: 62
+  moneyPerSecond: 2
+  cup: 7
+  weight: 12
+  noiseRadius: 9
+  lifeTimeSeconds: 120
+  prefab: {fileID: 9095451323757859094, guid: efda28c5cab1c7b4c913b13f211f460f, type: 3}
+  icon: {fileID: 21300000, guid: 5c6b835716d60214587114a8b416ac36, type: 3}

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 190_TripiTropiTropaTripa_Normal_DataSO
+  m_EditorClassIdentifier: 
+  id: 190T
+  displayName: TripiTropiTropaTripa
+  rarity: 5
+  variant: 0
+  basePrice: 9000000
+  moneyPerSecond: 19500
+  cup: 19505
+  weight: 1500
+  noiseRadius: 19
+  lifeTimeSeconds: 120
+  prefab: {fileID: 7501665510279474613, guid: 5da6448af4bad5341bdf5566ed2a1674, type: 3}
+  icon: {fileID: 21300000, guid: 0385598487d46a64ea94edd3ebf18b58, type: 3}

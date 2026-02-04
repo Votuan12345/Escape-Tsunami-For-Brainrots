@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 070175c33cbb86d4c86d282316c4681e, type: 3}
+  m_Name: Flag Database
+  m_EditorClassIdentifier: 
+  playerBg: {fileID: 21300000, guid: ed1719563f0dbaa46bf4a10a1560e7c4, type: 2}
+  npcBg: {fileID: 21300000, guid: d99f0adbd2b9b9b4eb8934ebdcdbc6fc, type: 2}
+  flags:
+  - id: Algeria
+    sprite: {fileID: 21300000, guid: 9ceeac39fb3d3e34abbcfe66cb6fa455, type: 2}
+  - id: American Samoa
+    sprite: {fileID: 21300000, guid: 6e75829ee4dff62439902f90f88a4438, type: 2}
+  - id: Andorra
+    sprite: {fileID: 21300000, guid: ee84d53590e42e847bdd57f0a955b54f, type: 2}
+  - id: Angola
+    sprite: {fileID: 21300000, guid: 1bb97a14a9775c241b215d0cbab305bd, type: 2}
+  - id: Anguilla
+    sprite: {fileID: 21300000, guid: 73812646c23da234f8c2503aad85525f, type: 2}
+  - id: Antarctica
+    sprite: {fileID: 21300000, guid: 446d453a0deb02f408730654cc3fdfd7, type: 2}
+  - id: Antigua and Barbuda
+    sprite: {fileID: 21300000, guid: 588e683d8b0f4294b9863ddf003a5b08, type: 2}
+  - id: Argentina
+    sprite: {fileID: 21300000, guid: fc3e4d65f4691454d959e3e52ce169a1, type: 2}
+  - id: Armenia
+    sprite: {fileID: 21300000, guid: 01869373f9976594ab38d809de946eba, type: 2}

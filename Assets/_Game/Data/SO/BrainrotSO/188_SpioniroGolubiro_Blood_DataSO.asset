@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 188_SpioniroGolubiro_Blood_DataSO
+  m_EditorClassIdentifier: 
+  id: 188S
+  displayName: SpioniroGolubiro_Blood
+  rarity: 3
+  variant: 4
+  basePrice: 278000
+  moneyPerSecond: 5640
+  cup: 5645
+  weight: 430
+  noiseRadius: 15
+  lifeTimeSeconds: 120
+  prefab: {fileID: 8528522908006395988, guid: 8414102c75067ee4ea88a8ff55f30452, type: 3}
+  icon: {fileID: 21300000, guid: 24301dd83dde5e04d9c8fc1296bc2ff4, type: 3}

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94bd646d8df396118fbb101eddfe8ff6, type: 3}
+  m_Name: RawVehicleData
+  m_EditorClassIdentifier:
+  rawVehicles:
+  - VehicleType: 1
+    RarityType: 2
+    UnlockType: 3
+    Price: 3
+    ProfitBonus: 6
+    SpeedBonus: 10
+  - VehicleType: 2
+    RarityType: 2
+    UnlockType: 3
+    Price: 4
+    ProfitBonus: 6
+    SpeedBonus: 10
+  - VehicleType: 3
+    RarityType: 2
+    UnlockType: 3
+    Price: 3
+    ProfitBonus: 6
+    SpeedBonus: 10
+  - VehicleType: 4
+    RarityType: 3
+    UnlockType: 3
+    Price: 6
+    ProfitBonus: 12
+    SpeedBonus: 20
+  - VehicleType: 5
+    RarityType: 3
+    UnlockType: 3
+    Price: 4
+    ProfitBonus: 15
+    SpeedBonus: 25
+  - VehicleType: 6
+    RarityType: 3
+    UnlockType: 3
+    Price: 6
+    ProfitBonus: 15
+    SpeedBonus: 25

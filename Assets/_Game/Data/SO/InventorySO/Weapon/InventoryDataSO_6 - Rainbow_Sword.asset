@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 844e01a6b60850249806a57368b4c449, type: 3}
+  m_Name: InventoryDataSO_6 - Rainbow_Sword
+  m_EditorClassIdentifier: 
+  id: w6
+  type: 0
+  icon: {fileID: 21300000, guid: b9f026be58e617142a632a4a83ea9d2a, type: 3}
+  background: {fileID: 21300000, guid: 9f6ac0478cddd384698fdc20a9f4e0ca, type: 3}
+  adsToUnlock: 5
+  buff:
+    coinPercent: 0
+    speedPercent: 0
+  petVisual:
+    mesh: {fileID: 0}
+    materials: []
+  weaponVisual:
+    Mesh: {fileID: 4300000, guid: fa1baea685d1fed4996bfc15dded0a9a, type: 2}
+    Materials:
+    - {fileID: 2100000, guid: 7fa24b1c43439774a8f6e234c3c2191c, type: 2}
+    LocalPosition: {x: -0.13, y: -0.17, z: 0.55}
+    LocalRotation: {x: 39.876, y: -10.369, z: 70.608}
+    Scale: {x: 10, y: 10, z: 10}

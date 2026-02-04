@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 145_Alessio_Diamond_DataSO
+  m_EditorClassIdentifier: 
+  id: 145A
+  displayName: Alessio_Diamond
+  rarity: 5
+  variant: 3
+  basePrice: 12000000
+  moneyPerSecond: 50500
+  cup: 50505
+  weight: 1800
+  noiseRadius: 19
+  lifeTimeSeconds: 120
+  prefab: {fileID: 8985652484986936102, guid: f339e9e544088074ba71318762e7edc7, type: 3}
+  icon: {fileID: 21300000, guid: d380c80708ca3274ba291fd4fc49ab40, type: 3}

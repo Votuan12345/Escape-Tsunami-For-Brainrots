@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 120_TigriliniWatermelini_Rainbow_DataSO
+  m_EditorClassIdentifier: 
+  id: 120T
+  displayName: TigriliniWatermelini_Rainbow
+  rarity: 4
+  variant: 5
+  basePrice: 525000
+  moneyPerSecond: 33500
+  cup: 33505
+  weight: 990
+  noiseRadius: 17
+  lifeTimeSeconds: 120
+  prefab: {fileID: 5391659173126806894, guid: d4e244ea87a70384b9e871d44a1e7290, type: 3}
+  icon: {fileID: 21300000, guid: 623b2233471a317418ae026212da4562, type: 3}

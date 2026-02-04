@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 92_PipiKiwi_Green_DataSO
+  m_EditorClassIdentifier: 
+  id: 92P
+  displayName: PipiKiwi_Green
+  rarity: 0
+  variant: 1
+  basePrice: 375
+  moneyPerSecond: 16
+  cup: 21
+  weight: 26
+  noiseRadius: 9
+  lifeTimeSeconds: 120
+  prefab: {fileID: 673902023866145767, guid: 9050446dd325e7f44ab7984de1c616d8, type: 3}
+  icon: {fileID: 21300000, guid: b33281ccebe5ab2499b9a15b163a6491, type: 3}

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 181_TungTungTungSahur_Diamond_DataSO
+  m_EditorClassIdentifier: 
+  id: 181T
+  displayName: TungTungTungSahur_Diamond
+  rarity: 6
+  variant: 3
+  basePrice: 48500000
+  moneyPerSecond: 285000
+  cup: 285005
+  weight: 5850
+  noiseRadius: 21
+  lifeTimeSeconds: 120
+  prefab: {fileID: 901600851677164761, guid: c4794cc6378c387478f7ecab21af973b, type: 3}
+  icon: {fileID: 21300000, guid: da24acc356bcb2140958b827f7ede0c4, type: 3}

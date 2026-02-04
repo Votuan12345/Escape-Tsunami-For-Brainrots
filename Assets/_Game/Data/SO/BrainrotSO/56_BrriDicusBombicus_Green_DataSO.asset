@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 56_BrriDicusBombicus_Green_DataSO
+  m_EditorClassIdentifier: 
+  id: 56B
+  displayName: BrriDicusBombicus_Green
+  rarity: 2
+  variant: 1
+  basePrice: 8425
+  moneyPerSecond: 250
+  cup: 255
+  weight: 105
+  noiseRadius: 13
+  lifeTimeSeconds: 120
+  prefab: {fileID: 1664446896102390097, guid: 63a2e767391e635418c0a41770b6838b, type: 3}
+  icon: {fileID: 21300000, guid: 98be42f1d8517474a86b5110175a4105, type: 3}

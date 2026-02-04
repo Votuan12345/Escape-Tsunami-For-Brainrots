@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43ba708243f361f06ae6e978489e8960, type: 3}
+  m_Name: RawShopData
+  m_EditorClassIdentifier:
+  rawShops:
+  - ShopPackageType: 1
+    PackageName: Starter Kit
+    PackageID: com.bm.steal.catch.brainrot.starter.kit
+    Price: $4.99
+    FakePrice: $22.99
+    GoldBonus: 500000
+    FakeSaleTag: 80%
+  - ShopPackageType: 2
+    PackageName: Private Server
+    PackageID: com.bm.steal.catch.brainrot.private.server
+    Price: $4.99
+    FakePrice: $22.99
+    GoldBonus: 0
+    FakeSaleTag: 70%
+  - ShopPackageType: 3
+    PackageName: Cash Earning x2
+    PackageID: com.bm.steal.catch.brainrot.cash.earning
+    Price: $2.99
+    FakePrice: $22.99
+    GoldBonus: 0
+    FakeSaleTag: 60%
+  - ShopPackageType: 4
+    PackageName: Server Luck x10
+    PackageID: com.bm.steal.catch.brainrot.server.lucky
+    Price: $4.99
+    FakePrice: $22.99
+    GoldBonus: 0
+    FakeSaleTag: 60%
+  - ShopPackageType: 5
+    PackageName: Remove Ads
+    PackageID: com.bm.steal.catch.brainrot.noads.package
+    Price: $1.99
+    FakePrice: $22.99
+    GoldBonus: 500000
+    FakeSaleTag: 60%

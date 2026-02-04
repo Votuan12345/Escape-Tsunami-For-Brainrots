@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 85_BombardiroCrocodilo_Normal_DataSO
+  m_EditorClassIdentifier: 
+  id: 85B
+  displayName: BombardiroCrocodilo
+  rarity: 4
+  variant: 0
+  basePrice: 300000
+  moneyPerSecond: 2800
+  cup: 2805
+  weight: 450
+  noiseRadius: 17
+  lifeTimeSeconds: 120
+  prefab: {fileID: 2301709653994697755, guid: 9811aa4750980d74e9bc8d7255f72468, type: 3}
+  icon: {fileID: 21300000, guid: 6a78d7639691f9c438e2b8665b34096d, type: 3}

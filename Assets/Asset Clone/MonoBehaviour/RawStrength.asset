@@ -1,0 +1,468 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd02220c6eeafe520d30a90a5fadc64b, type: 3}
+  m_Name: RawStrength
+  m_EditorClassIdentifier:
+  rawUpgradeStrengths:
+  - Level: 0
+    Strength: 15
+    Cost: 250
+  - Level: 1
+    Strength: 20
+    Cost: 1000
+  - Level: 2
+    Strength: 25
+    Cost: 2500
+  - Level: 3
+    Strength: 30
+    Cost: 5000
+  - Level: 4
+    Strength: 35
+    Cost: 10000
+  - Level: 5
+    Strength: 40
+    Cost: 15000
+  - Level: 6
+    Strength: 45
+    Cost: 20000
+  - Level: 7
+    Strength: 50
+    Cost: 25000
+  - Level: 8
+    Strength: 60
+    Cost: 30000
+  - Level: 9
+    Strength: 70
+    Cost: 40000
+  - Level: 10
+    Strength: 80
+    Cost: 50000
+  - Level: 11
+    Strength: 90
+    Cost: 65000
+  - Level: 12
+    Strength: 100
+    Cost: 80000
+  - Level: 13
+    Strength: 115
+    Cost: 100000
+  - Level: 14
+    Strength: 130
+    Cost: 125000
+  - Level: 15
+    Strength: 145
+    Cost: 150000
+  - Level: 16
+    Strength: 160
+    Cost: 175000
+  - Level: 17
+    Strength: 175
+    Cost: 200000
+  - Level: 18
+    Strength: 200
+    Cost: 250000
+  - Level: 19
+    Strength: 220
+    Cost: 300000
+  - Level: 20
+    Strength: 240
+    Cost: 350000
+  - Level: 21
+    Strength: 260
+    Cost: 400000
+  - Level: 22
+    Strength: 280
+    Cost: 450000
+  - Level: 23
+    Strength: 300
+    Cost: 500000
+  - Level: 24
+    Strength: 320
+    Cost: 550000
+  - Level: 25
+    Strength: 340
+    Cost: 600000
+  - Level: 26
+    Strength: 360
+    Cost: 650000
+  - Level: 27
+    Strength: 380
+    Cost: 700000
+  - Level: 28
+    Strength: 400
+    Cost: 750000
+  - Level: 29
+    Strength: 420
+    Cost: 800000
+  - Level: 30
+    Strength: 440
+    Cost: 850000
+  - Level: 31
+    Strength: 460
+    Cost: 900000
+  - Level: 32
+    Strength: 480
+    Cost: 950000
+  - Level: 33
+    Strength: 500
+    Cost: 1000000
+  - Level: 34
+    Strength: 520
+    Cost: 1100000
+  - Level: 35
+    Strength: 540
+    Cost: 1200000
+  - Level: 36
+    Strength: 560
+    Cost: 1300000
+  - Level: 37
+    Strength: 580
+    Cost: 1400000
+  - Level: 38
+    Strength: 600
+    Cost: 1500000
+  - Level: 39
+    Strength: 630
+    Cost: 1600000
+  - Level: 40
+    Strength: 660
+    Cost: 1700000
+  - Level: 41
+    Strength: 690
+    Cost: 1800000
+  - Level: 42
+    Strength: 720
+    Cost: 1900000
+  - Level: 43
+    Strength: 750
+    Cost: 2000000
+  - Level: 44
+    Strength: 780
+    Cost: 2150000
+  - Level: 45
+    Strength: 810
+    Cost: 2300000
+  - Level: 46
+    Strength: 840
+    Cost: 2450000
+  - Level: 47
+    Strength: 870
+    Cost: 2600000
+  - Level: 48
+    Strength: 900
+    Cost: 2750000
+  - Level: 49
+    Strength: 930
+    Cost: 2900000
+  - Level: 50
+    Strength: 960
+    Cost: 3050000
+  - Level: 51
+    Strength: 990
+    Cost: 3200000
+  - Level: 52
+    Strength: 1020
+    Cost: 3350000
+  - Level: 53
+    Strength: 1060
+    Cost: 3500000
+  - Level: 54
+    Strength: 1100
+    Cost: 3650000
+  - Level: 55
+    Strength: 1140
+    Cost: 3800000
+  - Level: 56
+    Strength: 1180
+    Cost: 3820000
+  - Level: 57
+    Strength: 1220
+    Cost: 3840000
+  - Level: 58
+    Strength: 1260
+    Cost: 3860000
+  - Level: 59
+    Strength: 1300
+    Cost: 3880000
+  - Level: 60
+    Strength: 1340
+    Cost: 3900000
+  - Level: 61
+    Strength: 1380
+    Cost: 3920000
+  - Level: 62
+    Strength: 1420
+    Cost: 3940000
+  - Level: 63
+    Strength: 1460
+    Cost: 3960000
+  - Level: 64
+    Strength: 1500
+    Cost: 3980000
+  - Level: 65
+    Strength: 1540
+    Cost: 4000000
+  - Level: 66
+    Strength: 1580
+    Cost: 4250000
+  - Level: 67
+    Strength: 1620
+    Cost: 4500000
+  - Level: 68
+    Strength: 1660
+    Cost: 4750000
+  - Level: 69
+    Strength: 1700
+    Cost: 5000000
+  - Level: 70
+    Strength: 1740
+    Cost: 5250000
+  - Level: 71
+    Strength: 1780
+    Cost: 5500000
+  - Level: 72
+    Strength: 1820
+    Cost: 5750000
+  - Level: 73
+    Strength: 1860
+    Cost: 6000000
+  - Level: 74
+    Strength: 1900
+    Cost: 6250000
+  - Level: 75
+    Strength: 1940
+    Cost: 6500000
+  - Level: 76
+    Strength: 1980
+    Cost: 6750000
+  - Level: 77
+    Strength: 2020
+    Cost: 7000000
+  - Level: 78
+    Strength: 2060
+    Cost: 7300000
+  - Level: 79
+    Strength: 2100
+    Cost: 7600000
+  - Level: 80
+    Strength: 2150
+    Cost: 7900000
+  - Level: 81
+    Strength: 2200
+    Cost: 8200000
+  - Level: 82
+    Strength: 2250
+    Cost: 8500000
+  - Level: 83
+    Strength: 2300
+    Cost: 8800000
+  - Level: 84
+    Strength: 2350
+    Cost: 9100000
+  - Level: 85
+    Strength: 2400
+    Cost: 9400000
+  - Level: 86
+    Strength: 2450
+    Cost: 9700000
+  - Level: 87
+    Strength: 2500
+    Cost: 10000000
+  - Level: 88
+    Strength: 2550
+    Cost: 10400000
+  - Level: 89
+    Strength: 2600
+    Cost: 10800000
+  - Level: 90
+    Strength: 2650
+    Cost: 11200000
+  - Level: 91
+    Strength: 2700
+    Cost: 11600000
+  - Level: 92
+    Strength: 2750
+    Cost: 12000000
+  - Level: 93
+    Strength: 2800
+    Cost: 12400000
+  - Level: 94
+    Strength: 2850
+    Cost: 12800000
+  - Level: 95
+    Strength: 2900
+    Cost: 13200000
+  - Level: 96
+    Strength: 2950
+    Cost: 13600000
+  - Level: 97
+    Strength: 3000
+    Cost: 14000000
+  - Level: 98
+    Strength: 3050
+    Cost: 14400000
+  - Level: 99
+    Strength: 3100
+    Cost: 14800000
+  - Level: 100
+    Strength: 3150
+    Cost: 15200000
+  - Level: 101
+    Strength: 3200
+    Cost: 15600000
+  - Level: 102
+    Strength: 3250
+    Cost: 16000000
+  - Level: 103
+    Strength: 3300
+    Cost: 16500000
+  - Level: 104
+    Strength: 3350
+    Cost: 17000000
+  - Level: 105
+    Strength: 3400
+    Cost: 17500000
+  - Level: 106
+    Strength: 3450
+    Cost: 18000000
+  - Level: 107
+    Strength: 3500
+    Cost: 18500000
+  - Level: 108
+    Strength: 3550
+    Cost: 19000000
+  - Level: 109
+    Strength: 3600
+    Cost: 19500000
+  - Level: 110
+    Strength: 3650
+    Cost: 20000000
+  - Level: 111
+    Strength: 3700
+    Cost: 20600000
+  - Level: 112
+    Strength: 3750
+    Cost: 21200000
+  - Level: 113
+    Strength: 3800
+    Cost: 21800000
+  - Level: 114
+    Strength: 3850
+    Cost: 22400000
+  - Level: 115
+    Strength: 3900
+    Cost: 23000000
+  - Level: 116
+    Strength: 3950
+    Cost: 23600000
+  - Level: 117
+    Strength: 4000
+    Cost: 24200000
+  - Level: 118
+    Strength: 4050
+    Cost: 24800000
+  - Level: 119
+    Strength: 4100
+    Cost: 25400000
+  - Level: 120
+    Strength: 4150
+    Cost: 26000000
+  - Level: 121
+    Strength: 4200
+    Cost: 26750000
+  - Level: 122
+    Strength: 4250
+    Cost: 27500000
+  - Level: 123
+    Strength: 4300
+    Cost: 28250000
+  - Level: 124
+    Strength: 4350
+    Cost: 29000000
+  - Level: 125
+    Strength: 4400
+    Cost: 29750000
+  - Level: 126
+    Strength: 4450
+    Cost: 30500000
+  - Level: 127
+    Strength: 4500
+    Cost: 31250000
+  - Level: 128
+    Strength: 4550
+    Cost: 32000000
+  - Level: 129
+    Strength: 4600
+    Cost: 33000000
+  - Level: 130
+    Strength: 4650
+    Cost: 34000000
+  - Level: 131
+    Strength: 4700
+    Cost: 35000000
+  - Level: 132
+    Strength: 4750
+    Cost: 36000000
+  - Level: 133
+    Strength: 4800
+    Cost: 37000000
+  - Level: 134
+    Strength: 4850
+    Cost: 38000000
+  - Level: 135
+    Strength: 4900
+    Cost: 39000000
+  - Level: 136
+    Strength: 4950
+    Cost: 40000000
+  - Level: 137
+    Strength: 5000
+    Cost: 41250000
+  - Level: 138
+    Strength: 5050
+    Cost: 42500000
+  - Level: 139
+    Strength: 5100
+    Cost: 43750000
+  - Level: 140
+    Strength: 5150
+    Cost: 45000000
+  - Level: 141
+    Strength: 5200
+    Cost: 46250000
+  - Level: 142
+    Strength: 5250
+    Cost: 47500000
+  - Level: 143
+    Strength: 5300
+    Cost: 48750000
+  - Level: 144
+    Strength: 5350
+    Cost: 50000000
+  - Level: 145
+    Strength: 5400
+    Cost: 51500000
+  - Level: 146
+    Strength: 5450
+    Cost: 53000000
+  - Level: 147
+    Strength: 5500
+    Cost: 54500000
+  - Level: 148
+    Strength: 5550
+    Cost: 56000000
+  - Level: 149
+    Strength: 5600
+    Cost: 57500000
+  - Level: 150
+    Strength: 5650
+    Cost: 59000000

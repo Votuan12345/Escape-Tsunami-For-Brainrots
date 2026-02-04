@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 153_CavalloVirtuoso_Rainbow_DataSO
+  m_EditorClassIdentifier: 
+  id: 153C
+  displayName: CavalloVirtuoso_Rainbow
+  rarity: 4
+  variant: 5
+  basePrice: 10100000
+  moneyPerSecond: 54500
+  cup: 54505
+  weight: 2000
+  noiseRadius: 17
+  lifeTimeSeconds: 120
+  prefab: {fileID: 7761087461590121144, guid: ba047928ef98d3a4ebe9bae0b0c6d319, type: 3}
+  icon: {fileID: 21300000, guid: 8ded7d8d0bb241b499e77b2e803bf430, type: 3}

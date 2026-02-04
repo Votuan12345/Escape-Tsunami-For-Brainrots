@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2094375581512737559
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: b358d49d97e1ce749aee0dc9fefb9557,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b358d49d97e1ce749aee0dc9fefb9557,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b358d49d97e1ce749aee0dc9fefb9557,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b358d49d97e1ce749aee0dc9fefb9557,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b358d49d97e1ce749aee0dc9fefb9557,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b358d49d97e1ce749aee0dc9fefb9557,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b358d49d97e1ce749aee0dc9fefb9557,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b358d49d97e1ce749aee0dc9fefb9557,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b358d49d97e1ce749aee0dc9fefb9557,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b358d49d97e1ce749aee0dc9fefb9557,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b358d49d97e1ce749aee0dc9fefb9557,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b358d49d97e1ce749aee0dc9fefb9557,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b358d49d97e1ce749aee0dc9fefb9557,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b358d49d97e1ce749aee0dc9fefb9557,
+        type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: b358d49d97e1ce749aee0dc9fefb9557,
+        type: 3}
+      propertyPath: m_Name
+      value: 119_TigriliniWatermelini_Crimson_model
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: 5813831552960867196, guid: b358d49d97e1ce749aee0dc9fefb9557, type: 3}
+    - {fileID: -3490017572732138382, guid: b358d49d97e1ce749aee0dc9fefb9557, type: 3}
+    - {fileID: -2897014290352140515, guid: b358d49d97e1ce749aee0dc9fefb9557, type: 3}
+    - {fileID: 3643490993815014165, guid: b358d49d97e1ce749aee0dc9fefb9557, type: 3}
+    - {fileID: -5319391041571405176, guid: b358d49d97e1ce749aee0dc9fefb9557, type: 3}
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b358d49d97e1ce749aee0dc9fefb9557,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 941499950293437578}
+  m_SourcePrefab: {fileID: 100100000, guid: b358d49d97e1ce749aee0dc9fefb9557, type: 3}
+--- !u!1 &1284052213426855494 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b358d49d97e1ce749aee0dc9fefb9557,
+    type: 3}
+  m_PrefabInstance: {fileID: 2094375581512737559}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &941499950293437578
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1284052213426855494}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: d685c1443a60cc04a887c20d701523d8, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

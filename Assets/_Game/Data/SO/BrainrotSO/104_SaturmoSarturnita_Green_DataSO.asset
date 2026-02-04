@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 104_SaturmoSarturnita_Green_DataSO
+  m_EditorClassIdentifier: 
+  id: 104S
+  displayName: SaturmoSarturnita_Green
+  rarity: 4
+  variant: 1
+  basePrice: 185000
+  moneyPerSecond: 8250
+  cup: 8255
+  weight: 600
+  noiseRadius: 17
+  lifeTimeSeconds: 120
+  prefab: {fileID: 6995333020614180740, guid: bc251713ee17b8c4e9a89b6f3d8ae26e, type: 3}
+  icon: {fileID: 21300000, guid: ee1b83ee22d8e244ea4c436ea4ca3f6d, type: 3}

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abe7a7adb97058b7b4a91c20d50957a7, type: 3}
+  m_Name: IAP Item Pack Info
+  m_EditorClassIdentifier:
+  ProductInfos:
+  - Name: Remove Ads
+    ID: com.bm.steal.catch.brainrot.remove.ads
+    Price: 1.99$
+    GoldBonus: 50000
+    ProductType: 0
+  - Name: Infinity Slap
+    ID: com.bm.steal.catch.brainrot.infinity.slap
+    Price: 0.99
+    GoldBonus: 0
+    ProductType: 0
+  - Name: Golden Dragon
+    ID: com.bm.steal.catch.brainrot.golden.dragon
+    Price: 1.99
+    GoldBonus: 0
+    ProductType: 0
+  - Name: Mighty Tiger
+    ID: com.bm.steal.catch.brainrot.mighty.tiger
+    Price: 1.99
+    GoldBonus: 0
+    ProductType: 0

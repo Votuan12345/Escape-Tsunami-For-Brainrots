@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 182_TungTungTungSahur_Blood_DataSO
+  m_EditorClassIdentifier: 
+  id: 182T
+  displayName: TungTungTungSahur_Blood
+  rarity: 6
+  variant: 4
+  basePrice: 52000000
+  moneyPerSecond: 330000
+  cup: 330005
+  weight: 6300
+  noiseRadius: 21
+  lifeTimeSeconds: 120
+  prefab: {fileID: 7832085202807497360, guid: c239d6a9441640b42ba566f55a3a8eff, type: 3}
+  icon: {fileID: 21300000, guid: e10e8dd692323624d977a90bb33fff5c, type: 3}

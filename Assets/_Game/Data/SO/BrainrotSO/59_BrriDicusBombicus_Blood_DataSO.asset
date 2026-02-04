@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 59_BrriDicusBombicus_Blood_DataSO
+  m_EditorClassIdentifier: 
+  id: 59B
+  displayName: BrriDicusBombicus_Blood
+  rarity: 2
+  variant: 4
+  basePrice: 18700
+  moneyPerSecond: 565
+  cup: 570
+  weight: 156
+  noiseRadius: 13
+  lifeTimeSeconds: 120
+  prefab: {fileID: 3690063877357660279, guid: aaca0e9499e6081469bc6621e98a800d, type: 3}
+  icon: {fileID: 21300000, guid: b38fc596da432114686f408a11c0a2cf, type: 3}

@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7a7de2bc2ab8e1acba859f7b3576f8b, type: 3}
+  m_Name: RawWeaponData
+  m_EditorClassIdentifier:
+  rawWeapons:
+  - WeaponType: 1
+    RarityType: 0
+    UnlockType: 0
+    Price: 0
+    Stun: 1.2
+    KnockBack: 10
+  - WeaponType: 2
+    RarityType: 1
+    UnlockType: 3
+    Price: 1
+    Stun: 1.2
+    KnockBack: 10
+  - WeaponType: 3
+    RarityType: 1
+    UnlockType: 3
+    Price: 4
+    Stun: 3
+    KnockBack: 10
+  - WeaponType: 4
+    RarityType: 2
+    UnlockType: 3
+    Price: 4
+    Stun: 1.2
+    KnockBack: 10
+  - WeaponType: 5
+    RarityType: 2
+    UnlockType: 3
+    Price: 4
+    Stun: 1.2
+    KnockBack: 10
+  - WeaponType: 6
+    RarityType: 3
+    UnlockType: 3
+    Price: 3
+    Stun: 1.2
+    KnockBack: 10
+  - WeaponType: 7
+    RarityType: 3
+    UnlockType: 3
+    Price: 2
+    Stun: 1.2
+    KnockBack: 10
+  - WeaponType: 8
+    RarityType: 3
+    UnlockType: 3
+    Price: 5
+    Stun: 1.2
+    KnockBack: 10
+  - WeaponType: 9
+    RarityType: 3
+    UnlockType: 3
+    Price: 4
+    Stun: 1.2
+    KnockBack: 10

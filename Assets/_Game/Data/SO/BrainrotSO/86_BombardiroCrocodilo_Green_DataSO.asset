@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 86_BombardiroCrocodilo_Green_DataSO
+  m_EditorClassIdentifier: 
+  id: 86B
+  displayName: BombardiroCrocodilo_Green
+  rarity: 4
+  variant: 1
+  basePrice: 335000
+  moneyPerSecond: 5300
+  cup: 5305
+  weight: 478
+  noiseRadius: 17
+  lifeTimeSeconds: 120
+  prefab: {fileID: 3873325161511753607, guid: 5f1ad8607e1e2d34cabbfcfc79728e71, type: 3}
+  icon: {fileID: 21300000, guid: 0a5cfd50d5b26354a87a05787577f106, type: 3}

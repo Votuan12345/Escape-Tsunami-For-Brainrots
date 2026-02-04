@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 178_TungTungTungSahur_Normal_DataSO
+  m_EditorClassIdentifier: 
+  id: 178T
+  displayName: TungTungTungSahur
+  rarity: 6
+  variant: 0
+  basePrice: 38000000
+  moneyPerSecond: 150000
+  cup: 150005
+  weight: 4500
+  noiseRadius: 21
+  lifeTimeSeconds: 120
+  prefab: {fileID: 717663656100315942, guid: ea2040fa02722124da98c5ba3017a21a, type: 3}
+  icon: {fileID: 21300000, guid: 7375136ba01e60e4b992079526a06e3d, type: 3}

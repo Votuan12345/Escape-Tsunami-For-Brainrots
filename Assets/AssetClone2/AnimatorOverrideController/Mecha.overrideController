@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Mecha
+  m_Controller: {fileID: 9100000, guid: f38a15ae27f59f14c832822aedab82f1, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 17b3dca834689274d8c236b558af978b, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 118ca08cc192e564797c525870343d16, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: bbfa138c38921174691a1d714373168e, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 31882e0097a52a9419d24391e5f67c04, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 14e3e6bde850c1e40a4373e6b326daa1, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 47fb9264343be2547abb13ea05e4d93f, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d05155629cca45a469e9dd8e169723ce, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 42890ccc4a6ed36479dcd20b09f6c781, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: c590a75e87f1d3f4b8d57d66ad10bce3, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 1cf68c0737a874f46982f40e6f06404e, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: dc737cf83b0db0543b5e6fdbbaa0c16a, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 4aedfae47d4a76c4d8c4d8b836c5b20c, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: ac813d43106086a499619b1decced6ee, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 87a19a036a88ef64b8f009d19ce09625, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: f1e544bfb29f27b40b26aa61552953c4, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 06a0954bc1aa6004a8d5b1375c30cbed, type: 2}

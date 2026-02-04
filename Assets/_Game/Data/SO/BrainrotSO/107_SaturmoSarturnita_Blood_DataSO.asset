@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 107_SaturmoSarturnita_Blood_DataSO
+  m_EditorClassIdentifier: 
+  id: 107S
+  displayName: SaturmoSarturnita_Blood
+  rarity: 4
+  variant: 4
+  basePrice: 290000
+  moneyPerSecond: 18000
+  cup: 18005
+  weight: 690
+  noiseRadius: 17
+  lifeTimeSeconds: 120
+  prefab: {fileID: 2708773228489298163, guid: 68365b86c4ab8c2448063a640453d46b, type: 3}
+  icon: {fileID: 21300000, guid: 0541eb94b3c08da498d659ccda4f69cd, type: 3}

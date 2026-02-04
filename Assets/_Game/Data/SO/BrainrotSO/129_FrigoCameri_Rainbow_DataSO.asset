@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 129_FrigoCameri_Rainbow_DataSO
+  m_EditorClassIdentifier: 
+  id: 129F
+  displayName: FrigoCameri_Rainbow
+  rarity: 4
+  variant: 5
+  basePrice: 9100000
+  moneyPerSecond: 41000
+  cup: 41005
+  weight: 1620
+  noiseRadius: 17
+  lifeTimeSeconds: 120
+  prefab: {fileID: 4679949784338803649, guid: 2150682b85a1ae345abc27dbe7a9e9e8, type: 3}
+  icon: {fileID: 21300000, guid: e417339b71c9bdd458c4a7ee2e5919ef, type: 3}

@@ -1,0 +1,1125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb36fd47fc05ff5751c813cb80b6c469, type: 3}
+  m_Name: RawAIBrainrotData
+  m_EditorClassIdentifier:
+  rawBotBrainrots:
+  - ID: 0
+    BrainrotType: 0
+    RarityType: 0
+    Rate: 0
+    VariantType: 0
+    Name: Noobini Pizzanini
+  - ID: 1
+    BrainrotType: 1
+    RarityType: 0
+    Rate: 150
+    VariantType: 0
+    Name: Noobini Pizzanini
+  - ID: 2
+    BrainrotType: 2
+    RarityType: 0
+    Rate: 10
+    VariantType: 1
+    Name: Noobini Pizzanini
+  - ID: 3
+    BrainrotType: 3
+    RarityType: 0
+    Rate: 3
+    VariantType: 2
+    Name: Noobini Pizzanini
+  - ID: 4
+    BrainrotType: 4
+    RarityType: 0
+    Rate: 1
+    VariantType: 3
+    Name: Noobini Pizzanini
+  - ID: 5
+    BrainrotType: 5
+    RarityType: 0
+    Rate: 125
+    VariantType: 0
+    Name: Fluriflura
+  - ID: 6
+    BrainrotType: 6
+    RarityType: 0
+    Rate: 9
+    VariantType: 1
+    Name: Fluriflura
+  - ID: 7
+    BrainrotType: 7
+    RarityType: 0
+    Rate: 2
+    VariantType: 2
+    Name: Fluriflura
+  - ID: 8
+    BrainrotType: 8
+    RarityType: 0
+    Rate: 0
+    VariantType: 3
+    Name: Fluriflura
+  - ID: 9
+    BrainrotType: 9
+    RarityType: 0
+    Rate: 100
+    VariantType: 0
+    Name: Lirili Larila
+  - ID: 10
+    BrainrotType: 10
+    RarityType: 0
+    Rate: 8
+    VariantType: 1
+    Name: Lirili Larila
+  - ID: 11
+    BrainrotType: 11
+    RarityType: 0
+    Rate: 2
+    VariantType: 2
+    Name: Lirili Larila
+  - ID: 12
+    BrainrotType: 12
+    RarityType: 0
+    Rate: 0
+    VariantType: 3
+    Name: Lirili Larila
+  - ID: 13
+    BrainrotType: 13
+    RarityType: 0
+    Rate: 75
+    VariantType: 0
+    Name: Tim Cheese
+  - ID: 14
+    BrainrotType: 14
+    RarityType: 0
+    Rate: 7
+    VariantType: 1
+    Name: Tim Cheese
+  - ID: 15
+    BrainrotType: 15
+    RarityType: 0
+    Rate: 1
+    VariantType: 2
+    Name: Tim Cheese
+  - ID: 16
+    BrainrotType: 16
+    RarityType: 0
+    Rate: 0
+    VariantType: 3
+    Name: Tim Cheese
+  - ID: 17
+    BrainrotType: 17
+    RarityType: 1
+    Rate: 30
+    VariantType: 0
+    Name: Boneca Ambalabu
+  - ID: 18
+    BrainrotType: 18
+    RarityType: 1
+    Rate: 5
+    VariantType: 1
+    Name: Boneca Ambalabu
+  - ID: 19
+    BrainrotType: 19
+    RarityType: 1
+    Rate: 0
+    VariantType: 2
+    Name: Boneca Ambalabu
+  - ID: 20
+    BrainrotType: 20
+    RarityType: 1
+    Rate: 0
+    VariantType: 3
+    Name: Boneca Ambalabu
+  - ID: 21
+    BrainrotType: 21
+    RarityType: 1
+    Rate: 25
+    VariantType: 0
+    Name: TaTaTa Sahur
+  - ID: 22
+    BrainrotType: 22
+    RarityType: 1
+    Rate: 4
+    VariantType: 1
+    Name: TaTaTa Sahur
+  - ID: 23
+    BrainrotType: 23
+    RarityType: 1
+    Rate: 0
+    VariantType: 2
+    Name: TaTaTa Sahur
+  - ID: 24
+    BrainrotType: 24
+    RarityType: 1
+    Rate: 0
+    VariantType: 3
+    Name: TaTaTa Sahur
+  - ID: 25
+    BrainrotType: 25
+    RarityType: 1
+    Rate: 20
+    VariantType: 0
+    Name: Trippi Troppi
+  - ID: 26
+    BrainrotType: 26
+    RarityType: 1
+    Rate: 3
+    VariantType: 1
+    Name: Trippi Troppi
+  - ID: 27
+    BrainrotType: 27
+    RarityType: 1
+    Rate: 0
+    VariantType: 2
+    Name: Trippi Troppi
+  - ID: 28
+    BrainrotType: 28
+    RarityType: 1
+    Rate: 0
+    VariantType: 3
+    Name: Trippi Troppi
+  - ID: 29
+    BrainrotType: 29
+    RarityType: 1
+    Rate: 15
+    VariantType: 0
+    Name: TungTungTung Sahur
+  - ID: 30
+    BrainrotType: 30
+    RarityType: 1
+    Rate: 3
+    VariantType: 1
+    Name: TungTungTung Sahur
+  - ID: 31
+    BrainrotType: 31
+    RarityType: 1
+    Rate: 0
+    VariantType: 2
+    Name: TungTungTung Sahur
+  - ID: 32
+    BrainrotType: 32
+    RarityType: 1
+    Rate: 0
+    VariantType: 3
+    Name: TungTungTung Sahur
+  - ID: 33
+    BrainrotType: 33
+    RarityType: 2
+    Rate: 2
+    VariantType: 0
+    Name: Bananita Dolphinita
+  - ID: 34
+    BrainrotType: 34
+    RarityType: 2
+    Rate: 0
+    VariantType: 1
+    Name: Bananita Dolphinita
+  - ID: 35
+    BrainrotType: 35
+    RarityType: 2
+    Rate: 0
+    VariantType: 2
+    Name: Bananita Dolphinita
+  - ID: 36
+    BrainrotType: 36
+    RarityType: 2
+    Rate: 0
+    VariantType: 3
+    Name: Bananita Dolphinita
+  - ID: 37
+    BrainrotType: 37
+    RarityType: 2
+    Rate: 2
+    VariantType: 0
+    Name: BrBrBr Patapim
+  - ID: 38
+    BrainrotType: 38
+    RarityType: 2
+    Rate: 0
+    VariantType: 1
+    Name: BrBrBr Patapim
+  - ID: 39
+    BrainrotType: 39
+    RarityType: 2
+    Rate: 0
+    VariantType: 2
+    Name: BrBrBr Patapim
+  - ID: 40
+    BrainrotType: 40
+    RarityType: 2
+    Rate: 0
+    VariantType: 3
+    Name: BrBrBr Patapim
+  - ID: 41
+    BrainrotType: 41
+    RarityType: 2
+    Rate: 2
+    VariantType: 0
+    Name: BrriDicus Bombicus
+  - ID: 42
+    BrainrotType: 42
+    RarityType: 2
+    Rate: 0
+    VariantType: 1
+    Name: BrriDicus Bombicus
+  - ID: 43
+    BrainrotType: 43
+    RarityType: 2
+    Rate: 0
+    VariantType: 2
+    Name: BrriDicus Bombicus
+  - ID: 44
+    BrainrotType: 44
+    RarityType: 2
+    Rate: 0
+    VariantType: 3
+    Name: BrriDicus Bombicus
+  - ID: 45
+    BrainrotType: 45
+    RarityType: 2
+    Rate: 2
+    VariantType: 0
+    Name: Cappuccino Assassino
+  - ID: 46
+    BrainrotType: 46
+    RarityType: 2
+    Rate: 0
+    VariantType: 1
+    Name: Cappuccino Assassino
+  - ID: 47
+    BrainrotType: 47
+    RarityType: 2
+    Rate: 0
+    VariantType: 2
+    Name: Cappuccino Assassino
+  - ID: 48
+    BrainrotType: 48
+    RarityType: 2
+    Rate: 0
+    VariantType: 3
+    Name: Cappuccino Assassino
+  - ID: 49
+    BrainrotType: 49
+    RarityType: 3
+    Rate: 0
+    VariantType: 0
+    Name: Ballerina Cappuccina
+  - ID: 50
+    BrainrotType: 50
+    RarityType: 3
+    Rate: 0
+    VariantType: 1
+    Name: Ballerina Cappuccina
+  - ID: 51
+    BrainrotType: 51
+    RarityType: 3
+    Rate: 0
+    VariantType: 2
+    Name: Ballerina Cappuccina
+  - ID: 52
+    BrainrotType: 52
+    RarityType: 3
+    Rate: 0
+    VariantType: 3
+    Name: Ballerina Cappuccina
+  - ID: 53
+    BrainrotType: 53
+    RarityType: 3
+    Rate: 0
+    VariantType: 0
+    Name: Burbaloni Loliloli
+  - ID: 54
+    BrainrotType: 54
+    RarityType: 3
+    Rate: 0
+    VariantType: 1
+    Name: Burbaloni Loliloli
+  - ID: 55
+    BrainrotType: 55
+    RarityType: 3
+    Rate: 0
+    VariantType: 2
+    Name: Burbaloni Loliloli
+  - ID: 56
+    BrainrotType: 56
+    RarityType: 3
+    Rate: 0
+    VariantType: 3
+    Name: Burbaloni Loliloli
+  - ID: 57
+    BrainrotType: 57
+    RarityType: 3
+    Rate: 0
+    VariantType: 0
+    Name: Chef Crabracada
+  - ID: 58
+    BrainrotType: 58
+    RarityType: 3
+    Rate: 0
+    VariantType: 1
+    Name: Chef Crabracada
+  - ID: 59
+    BrainrotType: 59
+    RarityType: 3
+    Rate: 0
+    VariantType: 2
+    Name: Chef Crabracada
+  - ID: 60
+    BrainrotType: 60
+    RarityType: 3
+    Rate: 0
+    VariantType: 3
+    Name: Chef Crabracada
+  - ID: 61
+    BrainrotType: 61
+    RarityType: 3
+    Rate: 0
+    VariantType: 0
+    Name: Glorbo Fruttodrillo
+  - ID: 62
+    BrainrotType: 62
+    RarityType: 3
+    Rate: 0
+    VariantType: 1
+    Name: Glorbo Fruttodrillo
+  - ID: 63
+    BrainrotType: 63
+    RarityType: 3
+    Rate: 0
+    VariantType: 2
+    Name: Glorbo Fruttodrillo
+  - ID: 64
+    BrainrotType: 64
+    RarityType: 3
+    Rate: 0
+    VariantType: 3
+    Name: Glorbo Fruttodrillo
+  - ID: 65
+    BrainrotType: 65
+    RarityType: 3
+    Rate: 0
+    VariantType: 0
+    Name: Chimpazini Bananini
+  - ID: 66
+    BrainrotType: 66
+    RarityType: 3
+    Rate: 0
+    VariantType: 1
+    Name: Chimpazini Bananini
+  - ID: 67
+    BrainrotType: 67
+    RarityType: 3
+    Rate: 0
+    VariantType: 2
+    Name: Chimpazini Bananini
+  - ID: 68
+    BrainrotType: 68
+    RarityType: 3
+    Rate: 0
+    VariantType: 3
+    Name: Chimpazini Bananini
+  - ID: 69
+    BrainrotType: 69
+    RarityType: 4
+    Rate: 0
+    VariantType: 0
+    Name: Bombardiro Crocodilo
+  - ID: 70
+    BrainrotType: 70
+    RarityType: 4
+    Rate: 0
+    VariantType: 1
+    Name: Bombardiro Crocodilo
+  - ID: 71
+    BrainrotType: 71
+    RarityType: 4
+    Rate: 0
+    VariantType: 2
+    Name: Bombardiro Crocodilo
+  - ID: 72
+    BrainrotType: 72
+    RarityType: 4
+    Rate: 0
+    VariantType: 3
+    Name: Bombardiro Crocodilo
+  - ID: 73
+    BrainrotType: 73
+    RarityType: 4
+    Rate: 0
+    VariantType: 0
+    Name: Orangutini Ananassini
+  - ID: 74
+    BrainrotType: 74
+    RarityType: 4
+    Rate: 0
+    VariantType: 1
+    Name: Orangutini Ananassini
+  - ID: 75
+    BrainrotType: 75
+    RarityType: 4
+    Rate: 0
+    VariantType: 2
+    Name: Orangutini Ananassini
+  - ID: 76
+    BrainrotType: 76
+    RarityType: 4
+    Rate: 0
+    VariantType: 3
+    Name: Orangutini Ananassini
+  - ID: 77
+    BrainrotType: 77
+    RarityType: 0
+    Rate: 0
+    VariantType: 0
+    Name: Pipi Kiwi
+  - ID: 78
+    BrainrotType: 78
+    RarityType: 0
+    Rate: 0
+    VariantType: 1
+    Name: Pipi Kiwi
+  - ID: 79
+    BrainrotType: 79
+    RarityType: 0
+    Rate: 0
+    VariantType: 2
+    Name: Pipi Kiwi
+  - ID: 80
+    BrainrotType: 80
+    RarityType: 0
+    Rate: 0
+    VariantType: 3
+    Name: Pipi Kiwi
+  - ID: 81
+    BrainrotType: 81
+    RarityType: 1
+    Rate: 0
+    VariantType: 0
+    Name: Bandito Bobritto
+  - ID: 82
+    BrainrotType: 82
+    RarityType: 1
+    Rate: 0
+    VariantType: 1
+    Name: Bandito Bobritto
+  - ID: 83
+    BrainrotType: 83
+    RarityType: 1
+    Rate: 0
+    VariantType: 2
+    Name: Bandito Bobritto
+  - ID: 84
+    BrainrotType: 84
+    RarityType: 1
+    Rate: 0
+    VariantType: 3
+    Name: Bandito Bobritto
+  - ID: 85
+    BrainrotType: 85
+    RarityType: 1
+    Rate: 0
+    VariantType: 0
+    Name: Cacto Hipoptamo
+  - ID: 86
+    BrainrotType: 86
+    RarityType: 1
+    Rate: 0
+    VariantType: 1
+    Name: Cacto Hipoptamo
+  - ID: 87
+    BrainrotType: 87
+    RarityType: 1
+    Rate: 0
+    VariantType: 2
+    Name: Cacto Hipoptamo
+  - ID: 88
+    BrainrotType: 88
+    RarityType: 1
+    Rate: 0
+    VariantType: 3
+    Name: Cacto Hipoptamo
+  - ID: 89
+    BrainrotType: 89
+    RarityType: 2
+    Rate: 0
+    VariantType: 0
+    Name: Tric Trac Baraboom
+  - ID: 90
+    BrainrotType: 90
+    RarityType: 2
+    Rate: 0
+    VariantType: 1
+    Name: Tric Trac Baraboom
+  - ID: 91
+    BrainrotType: 91
+    RarityType: 2
+    Rate: 0
+    VariantType: 2
+    Name: Tric Trac Baraboom
+  - ID: 92
+    BrainrotType: 92
+    RarityType: 2
+    Rate: 0
+    VariantType: 3
+    Name: Tric Trac Baraboom
+  - ID: 93
+    BrainrotType: 93
+    RarityType: 2
+    Rate: 0
+    VariantType: 0
+    Name: Perochello Lemonchello
+  - ID: 94
+    BrainrotType: 94
+    RarityType: 2
+    Rate: 0
+    VariantType: 1
+    Name: Perochello Lemonchello
+  - ID: 95
+    BrainrotType: 95
+    RarityType: 2
+    Rate: 0
+    VariantType: 2
+    Name: Perochello Lemonchello
+  - ID: 96
+    BrainrotType: 96
+    RarityType: 2
+    Rate: 0
+    VariantType: 3
+    Name: Perochello Lemonchello
+  - ID: 97
+    BrainrotType: 97
+    RarityType: 2
+    Rate: 0
+    VariantType: 0
+    Name: Bambini Crostini
+  - ID: 98
+    BrainrotType: 98
+    RarityType: 2
+    Rate: 0
+    VariantType: 1
+    Name: Bambini Crostini
+  - ID: 99
+    BrainrotType: 99
+    RarityType: 2
+    Rate: 0
+    VariantType: 2
+    Name: Bambini Crostini
+  - ID: 100
+    BrainrotType: 100
+    RarityType: 2
+    Rate: 0
+    VariantType: 3
+    Name: Bambini Crostini
+  - ID: 101
+    BrainrotType: 101
+    RarityType: 3
+    Rate: 0
+    VariantType: 0
+    Name: Lionel Cactuseli
+  - ID: 102
+    BrainrotType: 102
+    RarityType: 3
+    Rate: 0
+    VariantType: 1
+    Name: Lionel Cactuseli
+  - ID: 103
+    BrainrotType: 103
+    RarityType: 3
+    Rate: 0
+    VariantType: 2
+    Name: Lionel Cactuseli
+  - ID: 104
+    BrainrotType: 104
+    RarityType: 3
+    Rate: 0
+    VariantType: 3
+    Name: Lionel Cactuseli
+  - ID: 105
+    BrainrotType: 105
+    RarityType: 4
+    Rate: 0
+    VariantType: 0
+    Name: Pandaccini Bananini
+  - ID: 106
+    BrainrotType: 106
+    RarityType: 4
+    Rate: 0
+    VariantType: 1
+    Name: Pandaccini Bananini
+  - ID: 107
+    BrainrotType: 107
+    RarityType: 4
+    Rate: 0
+    VariantType: 2
+    Name: Pandaccini Bananini
+  - ID: 108
+    BrainrotType: 108
+    RarityType: 4
+    Rate: 0
+    VariantType: 3
+    Name: Pandaccini Bananini
+  - ID: 109
+    BrainrotType: 109
+    RarityType: 4
+    Rate: 0
+    VariantType: 0
+    Name: Saturmo Sarturnita
+  - ID: 110
+    BrainrotType: 110
+    RarityType: 4
+    Rate: 0
+    VariantType: 1
+    Name: La Vacca Saturmo Sarturnita
+  - ID: 111
+    BrainrotType: 111
+    RarityType: 4
+    Rate: 0
+    VariantType: 2
+    Name: La Vacca Saturmo Sarturnita
+  - ID: 112
+    BrainrotType: 112
+    RarityType: 4
+    Rate: 0
+    VariantType: 3
+    Name: La Vacca Saturmo Sarturnita
+  - ID: 113
+    BrainrotType: 113
+    RarityType: 4
+    Rate: 0
+    VariantType: 0
+    Name: Bombmbini Gusini
+  - ID: 114
+    BrainrotType: 114
+    RarityType: 4
+    Rate: 0
+    VariantType: 1
+    Name: Bombmbini Gusini
+  - ID: 115
+    BrainrotType: 115
+    RarityType: 4
+    Rate: 0
+    VariantType: 2
+    Name: Bombmbini Gusini
+  - ID: 116
+    BrainrotType: 116
+    RarityType: 4
+    Rate: 0
+    VariantType: 3
+    Name: Bombmbini Gusini
+  - ID: 117
+    BrainrotType: 117
+    RarityType: 2
+    Rate: 0
+    VariantType: 0
+    Name: SalaminoPenguino
+  - ID: 118
+    BrainrotType: 118
+    RarityType: 2
+    Rate: 0
+    VariantType: 1
+    Name: SalaminoPenguino
+  - ID: 119
+    BrainrotType: 119
+    RarityType: 2
+    Rate: 0
+    VariantType: 2
+    Name: SalaminoPenguino
+  - ID: 120
+    BrainrotType: 120
+    RarityType: 2
+    Rate: 0
+    VariantType: 3
+    Name: SalaminoPenguino
+  - ID: 121
+    BrainrotType: 121
+    RarityType: 2
+    Rate: 0
+    VariantType: 0
+    Name: KarkerkarKurkur
+  - ID: 122
+    BrainrotType: 122
+    RarityType: 2
+    Rate: 0
+    VariantType: 1
+    Name: KarkerkarKurkur
+  - ID: 123
+    BrainrotType: 123
+    RarityType: 2
+    Rate: 0
+    VariantType: 2
+    Name: KarkerkarKurkur
+  - ID: 124
+    BrainrotType: 124
+    RarityType: 2
+    Rate: 0
+    VariantType: 3
+    Name: KarkerkarKurkur
+  - ID: 125
+    BrainrotType: 125
+    RarityType: 3
+    Rate: 0
+    VariantType: 0
+    Name: StrawBerrelliFiamingelli
+  - ID: 126
+    BrainrotType: 126
+    RarityType: 3
+    Rate: 0
+    VariantType: 1
+    Name: StrawBerrelliFiamingelli
+  - ID: 127
+    BrainrotType: 127
+    RarityType: 3
+    Rate: 0
+    VariantType: 2
+    Name: StrawBerrelliFiamingelli
+  - ID: 128
+    BrainrotType: 128
+    RarityType: 3
+    Rate: 0
+    VariantType: 3
+    Name: StrawBerrelliFiamingelli
+  - ID: 129
+    BrainrotType: 129
+    RarityType: 3
+    Rate: 0
+    VariantType: 0
+    Name: BlueberriniOctopusini
+  - ID: 130
+    BrainrotType: 130
+    RarityType: 3
+    Rate: 0
+    VariantType: 1
+    Name: BlueberriniOctopusini
+  - ID: 131
+    BrainrotType: 131
+    RarityType: 3
+    Rate: 0
+    VariantType: 2
+    Name: BlueberriniOctopusini
+  - ID: 132
+    BrainrotType: 132
+    RarityType: 3
+    Rate: 0
+    VariantType: 3
+    Name: BlueberriniOctopusini
+  - ID: 133
+    BrainrotType: 133
+    RarityType: 4
+    Rate: 0
+    VariantType: 0
+    Name: ZibrazubraZibralini
+  - ID: 134
+    BrainrotType: 134
+    RarityType: 4
+    Rate: 0
+    VariantType: 1
+    Name: ZibrazubraZibralini
+  - ID: 135
+    BrainrotType: 135
+    RarityType: 4
+    Rate: 0
+    VariantType: 0
+    Name: ZibrazubraZibralini
+  - ID: 136
+    BrainrotType: 136
+    RarityType: 4
+    Rate: 0
+    VariantType: 1
+    Name: ZibrazubraZibralini
+  - ID: 137
+    BrainrotType: 137
+    RarityType: 4
+    Rate: 0
+    VariantType: 2
+    Name: TigriliniWatermelini
+  - ID: 138
+    BrainrotType: 138
+    RarityType: 4
+    Rate: 0
+    VariantType: 3
+    Name: TigriliniWatermelini
+  - ID: 139
+    BrainrotType: 139
+    RarityType: 4
+    Rate: 0
+    VariantType: 0
+    Name: TigriliniWatermelini
+  - ID: 140
+    BrainrotType: 140
+    RarityType: 4
+    Rate: 0
+    VariantType: 1
+    Name: TigriliniWatermelini
+  - ID: 141
+    BrainrotType: 141
+    RarityType: 4
+    Rate: 0
+    VariantType: 2
+    Name: ' LuckyBlock'
+  - ID: 142
+    BrainrotType: 142
+    RarityType: 4
+    Rate: 0
+    VariantType: 3
+    Name: ' LuckyBlock'
+  - ID: 143
+    BrainrotType: 143
+    RarityType: 4
+    Rate: 0
+    VariantType: 0
+    Name: ' LuckyBlock'
+  - ID: 144
+    BrainrotType: 144
+    RarityType: 4
+    Rate: 0
+    VariantType: 1
+    Name: ' LuckyBlock'
+  - ID: 145
+    BrainrotType: 145
+    RarityType: 4
+    Rate: 0
+    VariantType: 2
+    Name: GorilloWatermerlondrillo
+  - ID: 146
+    BrainrotType: 146
+    RarityType: 4
+    Rate: 0
+    VariantType: 3
+    Name: GorilloWatermerlondrillo
+  - ID: 147
+    BrainrotType: 147
+    RarityType: 4
+    Rate: 0
+    VariantType: 0
+    Name: GorilloWatermerlondrillo
+  - ID: 148
+    BrainrotType: 148
+    RarityType: 4
+    Rate: 0
+    VariantType: 1
+    Name: GorilloWatermerlondrillo
+  - ID: 149
+    BrainrotType: 149
+    RarityType: 4
+    Rate: 0
+    VariantType: 2
+    Name: FrigoCameri
+  - ID: 150
+    BrainrotType: 150
+    RarityType: 4
+    Rate: 0
+    VariantType: 3
+    Name: FrigoCameri
+  - ID: 151
+    BrainrotType: 151
+    RarityType: 4
+    Rate: 0
+    VariantType: 0
+    Name: FrigoCameri
+  - ID: 152
+    BrainrotType: 152
+    RarityType: 4
+    Rate: 0
+    VariantType: 1
+    Name: FrigoCameri
+  - ID: 153
+    BrainrotType: 153
+    RarityType: 5
+    Rate: 0
+    VariantType: 2
+    Name: TralaleroTralala
+  - ID: 154
+    BrainrotType: 154
+    RarityType: 5
+    Rate: 0
+    VariantType: 3
+    Name: TralaleroTralala
+  - ID: 155
+    BrainrotType: 155
+    RarityType: 5
+    Rate: 0
+    VariantType: 0
+    Name: TralaleroTralala
+  - ID: 156
+    BrainrotType: 156
+    RarityType: 5
+    Rate: 0
+    VariantType: 1
+    Name: TralaleroTralala
+  - ID: 157
+    BrainrotType: 157
+    RarityType: 5
+    Rate: 0
+    VariantType: 0
+    Name: PiccioneMacchina
+  - ID: 158
+    BrainrotType: 158
+    RarityType: 5
+    Rate: 0
+    VariantType: 1
+    Name: PiccioneMacchina
+  - ID: 159
+    BrainrotType: 159
+    RarityType: 5
+    Rate: 0
+    VariantType: 2
+    Name: PiccioneMacchina
+  - ID: 160
+    BrainrotType: 160
+    RarityType: 5
+    Rate: 0
+    VariantType: 3
+    Name: PiccioneMacchina
+  - ID: 161
+    BrainrotType: 161
+    RarityType: 5
+    Rate: 0
+    VariantType: 0
+    Name: OdinDinDinDin
+  - ID: 162
+    BrainrotType: 162
+    RarityType: 5
+    Rate: 0
+    VariantType: 1
+    Name: OdinDinDinDin
+  - ID: 163
+    BrainrotType: 163
+    RarityType: 5
+    Rate: 0
+    VariantType: 2
+    Name: OdinDinDinDin
+  - ID: 164
+    BrainrotType: 164
+    RarityType: 5
+    Rate: 0
+    VariantType: 3
+    Name: OdinDinDinDin
+  - ID: 165
+    BrainrotType: 165
+    RarityType: 5
+    Rate: 0
+    VariantType: 0
+    Name: CocoFantoElefanto
+  - ID: 166
+    BrainrotType: 166
+    RarityType: 5
+    Rate: 0
+    VariantType: 1
+    Name: CocoFantoElefanto
+  - ID: 167
+    BrainrotType: 167
+    RarityType: 5
+    Rate: 0
+    VariantType: 2
+    Name: CocoFantoElefanto
+  - ID: 168
+    BrainrotType: 168
+    RarityType: 5
+    Rate: 0
+    VariantType: 3
+    Name: CocoFantoElefanto
+  - ID: 169
+    BrainrotType: 169
+    RarityType: 5
+    Rate: 0
+    VariantType: 0
+    Name: PotHotspot
+  - ID: 170
+    BrainrotType: 170
+    RarityType: 5
+    Rate: 0
+    VariantType: 1
+    Name: PotHotspot
+  - ID: 171
+    BrainrotType: 171
+    RarityType: 5
+    Rate: 0
+    VariantType: 2
+    Name: PotHotspot
+  - ID: 172
+    BrainrotType: 172
+    RarityType: 5
+    Rate: 0
+    VariantType: 3
+    Name: PotHotspot
+  - ID: 173
+    BrainrotType: 173
+    RarityType: 6
+    Rate: 0
+    VariantType: 0
+    Name: LosTralaleritos
+  - ID: 174
+    BrainrotType: 174
+    RarityType: 6
+    Rate: 0
+    VariantType: 1
+    Name: LosTralaleritos
+  - ID: 175
+    BrainrotType: 175
+    RarityType: 6
+    Rate: 0
+    VariantType: 2
+    Name: LosTralaleritos
+  - ID: 176
+    BrainrotType: 176
+    RarityType: 6
+    Rate: 0
+    VariantType: 3
+    Name: LosTralaleritos
+  - ID: 177
+    BrainrotType: 177
+    RarityType: 6
+    Rate: 0
+    VariantType: 0
+    Name: LasTralaleritas
+  - ID: 178
+    BrainrotType: 178
+    RarityType: 6
+    Rate: 0
+    VariantType: 1
+    Name: LasTralaleritas
+  - ID: 179
+    BrainrotType: 179
+    RarityType: 6
+    Rate: 0
+    VariantType: 0
+    Name: LasTralaleritas
+  - ID: 180
+    BrainrotType: 180
+    RarityType: 6
+    Rate: 0
+    VariantType: 1
+    Name: LasTralaleritas
+  - ID: 181
+    BrainrotType: 181
+    RarityType: 6
+    Rate: 0
+    VariantType: 2
+    Name: LaGrandeCombinasion
+  - ID: 182
+    BrainrotType: 182
+    RarityType: 6
+    Rate: 0
+    VariantType: 3
+    Name: LaGrandeCombinasion
+  - ID: 183
+    BrainrotType: 183
+    RarityType: 6
+    Rate: 0
+    VariantType: 0
+    Name: LaGrandeCombinasion
+  - ID: 184
+    BrainrotType: 184
+    RarityType: 6
+    Rate: 0
+    VariantType: 1
+    Name: LaGrandeCombinasion

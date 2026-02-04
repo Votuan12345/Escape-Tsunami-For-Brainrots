@@ -1,0 +1,34 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class CharacterEvents : MonoBehaviour
+{
+    private ICharacterActor actor;
+
+    public Action<BrainrotController> OnHoldBrainron;
+    public Action OnDropBrainron;
+    public Action<HitInfo> OnHitTaken;
+
+    public virtual void Init(ICharacterActor actor)
+    {
+        this.actor = actor;
+    }
+
+    public virtual void OnAttackEnd()
+    {
+        actor.ResetAttack();
+    }
+
+    public virtual void OnMoveSfx()
+    {
+        if (!actor.IsPlayer) return;
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxMove, 0.9f);
+    }
+
+    public virtual void OnTakeDamage()
+    {
+        actor.TakeDamage();
+    }
+}

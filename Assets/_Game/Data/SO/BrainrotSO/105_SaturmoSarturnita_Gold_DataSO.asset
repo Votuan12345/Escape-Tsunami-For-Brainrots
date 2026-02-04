@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3665fd20d2ef44e890af55602c9483, type: 3}
+  m_Name: 105_SaturmoSarturnita_Gold_DataSO
+  m_EditorClassIdentifier: 
+  id: 105S
+  displayName: SaturmoSarturnita_Gold
+  rarity: 4
+  variant: 2
+  basePrice: 220000
+  moneyPerSecond: 11500
+  cup: 11505
+  weight: 630
+  noiseRadius: 17
+  lifeTimeSeconds: 120
+  prefab: {fileID: 219379317206074558, guid: e33da3f81515a3e44a91e02cbb0bfcee, type: 3}
+  icon: {fileID: 21300000, guid: d6f3f63cce6bb9e42b2074006d28ec18, type: 3}

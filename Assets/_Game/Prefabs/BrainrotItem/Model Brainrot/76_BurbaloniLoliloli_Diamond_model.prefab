@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &8816488199633766395
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 8e7aace44ee34d2409dbb7f611869972,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8e7aace44ee34d2409dbb7f611869972,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8e7aace44ee34d2409dbb7f611869972,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8e7aace44ee34d2409dbb7f611869972,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8e7aace44ee34d2409dbb7f611869972,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8e7aace44ee34d2409dbb7f611869972,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8e7aace44ee34d2409dbb7f611869972,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8e7aace44ee34d2409dbb7f611869972,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8e7aace44ee34d2409dbb7f611869972,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8e7aace44ee34d2409dbb7f611869972,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 8e7aace44ee34d2409dbb7f611869972,
+        type: 3}
+      propertyPath: m_Name
+      value: 76_BurbaloniLoliloli_Diamond_model
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: -498953081993618385, guid: 8e7aace44ee34d2409dbb7f611869972, type: 3}
+    - {fileID: -4823569937460912690, guid: 8e7aace44ee34d2409dbb7f611869972, type: 3}
+    - {fileID: 1088749655802251038, guid: 8e7aace44ee34d2409dbb7f611869972, type: 3}
+    - {fileID: -6557375118935032813, guid: 8e7aace44ee34d2409dbb7f611869972, type: 3}
+    - {fileID: -5063532981781970655, guid: 8e7aace44ee34d2409dbb7f611869972, type: 3}
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8e7aace44ee34d2409dbb7f611869972,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1488330022360720112}
+  m_SourcePrefab: {fileID: 100100000, guid: 8e7aace44ee34d2409dbb7f611869972, type: 3}
+--- !u!1 &8546456190003264170 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8e7aace44ee34d2409dbb7f611869972,
+    type: 3}
+  m_PrefabInstance: {fileID: 8816488199633766395}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1488330022360720112
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8546456190003264170}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: e5d4d0b29ce96894e93cdff766b1c0f1, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

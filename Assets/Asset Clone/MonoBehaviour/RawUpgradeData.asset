@@ -1,0 +1,455 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f625a8e91ba8c004394d709fbbc82ac, type: 3}
+  m_Name: RawUpgradeData
+  m_EditorClassIdentifier:
+  rawUpgrades:
+  - BaseLevel: 1
+    RequireCash: 1500
+    BrainrotType: 1
+    RequireBrainrotQty: 1
+    Benefit: 5
+    LockTime: 5
+    Luck: 5
+    OfflineEarn: 0
+  - BaseLevel: 1
+    RequireCash: 1500
+    BrainrotType: 9
+    RequireBrainrotQty: 1
+    Benefit: 5
+    LockTime: 5
+    Luck: 5
+    OfflineEarn: 0
+  - BaseLevel: 2
+    RequireCash: 3000
+    BrainrotType: 5
+    RequireBrainrotQty: 2
+    Benefit: 5
+    LockTime: 5
+    Luck: 0
+    OfflineEarn: 5
+  - BaseLevel: 2
+    RequireCash: 3000
+    BrainrotType: 13
+    RequireBrainrotQty: 1
+    Benefit: 5
+    LockTime: 5
+    Luck: 0
+    OfflineEarn: 5
+  - BaseLevel: 3
+    RequireCash: 6000
+    BrainrotType: 10
+    RequireBrainrotQty: 1
+    Benefit: 5
+    LockTime: 5
+    Luck: 0
+    OfflineEarn: 5
+  - BaseLevel: 3
+    RequireCash: 6000
+    BrainrotType: 13
+    RequireBrainrotQty: 2
+    Benefit: 5
+    LockTime: 5
+    Luck: 0
+    OfflineEarn: 5
+  - BaseLevel: 4
+    RequireCash: 10000
+    BrainrotType: 6
+    RequireBrainrotQty: 1
+    Benefit: 5
+    LockTime: 0
+    Luck: 5
+    OfflineEarn: 5
+  - BaseLevel: 4
+    RequireCash: 10000
+    BrainrotType: 9
+    RequireBrainrotQty: 2
+    Benefit: 5
+    LockTime: 0
+    Luck: 5
+    OfflineEarn: 5
+  - BaseLevel: 5
+    RequireCash: 15000
+    BrainrotType: 14
+    RequireBrainrotQty: 1
+    Benefit: 5
+    LockTime: 5
+    Luck: 0
+    OfflineEarn: 5
+  - BaseLevel: 5
+    RequireCash: 15000
+    BrainrotType: 17
+    RequireBrainrotQty: 1
+    Benefit: 5
+    LockTime: 5
+    Luck: 0
+    OfflineEarn: 5
+  - BaseLevel: 5
+    RequireCash: 15000
+    BrainrotType: 21
+    RequireBrainrotQty: 1
+    Benefit: 5
+    LockTime: 5
+    Luck: 0
+    OfflineEarn: 5
+  - BaseLevel: 6
+    RequireCash: 20000
+    BrainrotType: 18
+    RequireBrainrotQty: 1
+    Benefit: 0
+    LockTime: 5
+    Luck: 5
+    OfflineEarn: 5
+  - BaseLevel: 6
+    RequireCash: 20000
+    BrainrotType: 25
+    RequireBrainrotQty: 2
+    Benefit: 0
+    LockTime: 5
+    Luck: 5
+    OfflineEarn: 5
+  - BaseLevel: 6
+    RequireCash: 20000
+    BrainrotType: 29
+    RequireBrainrotQty: 1
+    Benefit: 0
+    LockTime: 5
+    Luck: 5
+    OfflineEarn: 5
+  - BaseLevel: 7
+    RequireCash: 25000
+    BrainrotType: 26
+    RequireBrainrotQty: 1
+    Benefit: 5
+    LockTime: 5
+    Luck: 0
+    OfflineEarn: 5
+  - BaseLevel: 7
+    RequireCash: 25000
+    BrainrotType: 21
+    RequireBrainrotQty: 2
+    Benefit: 5
+    LockTime: 5
+    Luck: 0
+    OfflineEarn: 5
+  - BaseLevel: 7
+    RequireCash: 25000
+    BrainrotType: 17
+    RequireBrainrotQty: 2
+    Benefit: 5
+    LockTime: 5
+    Luck: 0
+    OfflineEarn: 5
+  - BaseLevel: 8
+    RequireCash: 35000
+    BrainrotType: 22
+    RequireBrainrotQty: 1
+    Benefit: 5
+    LockTime: 0
+    Luck: 5
+    OfflineEarn: 5
+  - BaseLevel: 8
+    RequireCash: 35000
+    BrainrotType: 29
+    RequireBrainrotQty: 2
+    Benefit: 5
+    LockTime: 0
+    Luck: 5
+    OfflineEarn: 5
+  - BaseLevel: 8
+    RequireCash: 35000
+    BrainrotType: 33
+    RequireBrainrotQty: 1
+    Benefit: 5
+    LockTime: 0
+    Luck: 5
+    OfflineEarn: 5
+  - BaseLevel: 9
+    RequireCash: 50000
+    BrainrotType: 26
+    RequireBrainrotQty: 2
+    Benefit: 5
+    LockTime: 5
+    Luck: 0
+    OfflineEarn: 5
+  - BaseLevel: 9
+    RequireCash: 50000
+    BrainrotType: 37
+    RequireBrainrotQty: 1
+    Benefit: 5
+    LockTime: 5
+    Luck: 0
+    OfflineEarn: 5
+  - BaseLevel: 9
+    RequireCash: 50000
+    BrainrotType: 41
+    RequireBrainrotQty: 1
+    Benefit: 5
+    LockTime: 5
+    Luck: 0
+    OfflineEarn: 5
+  - BaseLevel: 10
+    RequireCash: 750000
+    BrainrotType: 30
+    RequireBrainrotQty: 1
+    Benefit: 5
+    LockTime: 0
+    Luck: 5
+    OfflineEarn: 5
+  - BaseLevel: 10
+    RequireCash: 750000
+    BrainrotType: 34
+    RequireBrainrotQty: 1
+    Benefit: 5
+    LockTime: 0
+    Luck: 5
+    OfflineEarn: 5
+  - BaseLevel: 10
+    RequireCash: 750000
+    BrainrotType: 45
+    RequireBrainrotQty: 1
+    Benefit: 5
+    LockTime: 0
+    Luck: 5
+    OfflineEarn: 5
+  - BaseLevel: 11
+    RequireCash: 100000
+    BrainrotType: 38
+    RequireBrainrotQty: 1
+    Benefit: 10
+    LockTime: 10
+    Luck: 0
+    OfflineEarn: 10
+  - BaseLevel: 11
+    RequireCash: 100000
+    BrainrotType: 41
+    RequireBrainrotQty: 2
+    Benefit: 10
+    LockTime: 10
+    Luck: 0
+    OfflineEarn: 10
+  - BaseLevel: 11
+    RequireCash: 100000
+    BrainrotType: 33
+    RequireBrainrotQty: 2
+    Benefit: 10
+    LockTime: 10
+    Luck: 0
+    OfflineEarn: 10
+  - BaseLevel: 12
+    RequireCash: 200000
+    BrainrotType: 42
+    RequireBrainrotQty: 1
+    Benefit: 10
+    LockTime: 0
+    Luck: 10
+    OfflineEarn: 10
+  - BaseLevel: 12
+    RequireCash: 200000
+    BrainrotType: 45
+    RequireBrainrotQty: 2
+    Benefit: 10
+    LockTime: 0
+    Luck: 10
+    OfflineEarn: 10
+  - BaseLevel: 12
+    RequireCash: 200000
+    BrainrotType: 49
+    RequireBrainrotQty: 1
+    Benefit: 10
+    LockTime: 0
+    Luck: 10
+    OfflineEarn: 10
+  - BaseLevel: 13
+    RequireCash: 350000
+    BrainrotType: 38
+    RequireBrainrotQty: 2
+    Benefit: 10
+    LockTime: 10
+    Luck: 0
+    OfflineEarn: 10
+  - BaseLevel: 13
+    RequireCash: 350000
+    BrainrotType: 45
+    RequireBrainrotQty: 1
+    Benefit: 10
+    LockTime: 10
+    Luck: 0
+    OfflineEarn: 10
+  - BaseLevel: 13
+    RequireCash: 350000
+    BrainrotType: 53
+    RequireBrainrotQty: 1
+    Benefit: 10
+    LockTime: 10
+    Luck: 0
+    OfflineEarn: 10
+  - BaseLevel: 14
+    RequireCash: 500000
+    BrainrotType: 49
+    RequireBrainrotQty: 2
+    Benefit: 10
+    LockTime: 0
+    Luck: 10
+    OfflineEarn: 10
+  - BaseLevel: 14
+    RequireCash: 500000
+    BrainrotType: 46
+    RequireBrainrotQty: 1
+    Benefit: 10
+    LockTime: 0
+    Luck: 10
+    OfflineEarn: 10
+  - BaseLevel: 14
+    RequireCash: 500000
+    BrainrotType: 57
+    RequireBrainrotQty: 1
+    Benefit: 10
+    LockTime: 0
+    Luck: 10
+    OfflineEarn: 10
+  - BaseLevel: 15
+    RequireCash: 750000
+    BrainrotType: 54
+    RequireBrainrotQty: 1
+    Benefit: 10
+    LockTime: 10
+    Luck: 0
+    OfflineEarn: 10
+  - BaseLevel: 15
+    RequireCash: 750000
+    BrainrotType: 45
+    RequireBrainrotQty: 2
+    Benefit: 10
+    LockTime: 10
+    Luck: 0
+    OfflineEarn: 10
+  - BaseLevel: 15
+    RequireCash: 750000
+    BrainrotType: 61
+    RequireBrainrotQty: 1
+    Benefit: 10
+    LockTime: 10
+    Luck: 0
+    OfflineEarn: 10
+  - BaseLevel: 16
+    RequireCash: 1500000
+    BrainrotType: 50
+    RequireBrainrotQty: 1
+    Benefit: 10
+    LockTime: 0
+    Luck: 10
+    OfflineEarn: 10
+  - BaseLevel: 16
+    RequireCash: 1500000
+    BrainrotType: 57
+    RequireBrainrotQty: 2
+    Benefit: 10
+    LockTime: 0
+    Luck: 10
+    OfflineEarn: 10
+  - BaseLevel: 16
+    RequireCash: 1500000
+    BrainrotType: 65
+    RequireBrainrotQty: 1
+    Benefit: 10
+    LockTime: 0
+    Luck: 10
+    OfflineEarn: 10
+  - BaseLevel: 17
+    RequireCash: 3000000
+    BrainrotType: 66
+    RequireBrainrotQty: 1
+    Benefit: 10
+    LockTime: 10
+    Luck: 0
+    OfflineEarn: 10
+  - BaseLevel: 17
+    RequireCash: 3000000
+    BrainrotType: 69
+    RequireBrainrotQty: 1
+    Benefit: 10
+    LockTime: 10
+    Luck: 0
+    OfflineEarn: 10
+  - BaseLevel: 17
+    RequireCash: 3000000
+    BrainrotType: 61
+    RequireBrainrotQty: 2
+    Benefit: 10
+    LockTime: 10
+    Luck: 0
+    OfflineEarn: 10
+  - BaseLevel: 18
+    RequireCash: 5000000
+    BrainrotType: 58
+    RequireBrainrotQty: 1
+    Benefit: 10
+    LockTime: 0
+    Luck: 10
+    OfflineEarn: 10
+  - BaseLevel: 18
+    RequireCash: 5000000
+    BrainrotType: 65
+    RequireBrainrotQty: 2
+    Benefit: 10
+    LockTime: 0
+    Luck: 10
+    OfflineEarn: 10
+  - BaseLevel: 18
+    RequireCash: 5000000
+    BrainrotType: 53
+    RequireBrainrotQty: 2
+    Benefit: 10
+    LockTime: 0
+    Luck: 10
+    OfflineEarn: 10
+  - BaseLevel: 19
+    RequireCash: 7500000
+    BrainrotType: 62
+    RequireBrainrotQty: 1
+    Benefit: 10
+    LockTime: 10
+    Luck: 0
+    OfflineEarn: 10
+  - BaseLevel: 19
+    RequireCash: 7500000
+    BrainrotType: 69
+    RequireBrainrotQty: 2
+    Benefit: 10
+    LockTime: 10
+    Luck: 0
+    OfflineEarn: 10
+  - BaseLevel: 19
+    RequireCash: 7500000
+    BrainrotType: 73
+    RequireBrainrotQty: 1
+    Benefit: 10
+    LockTime: 10
+    Luck: 0
+    OfflineEarn: 10
+  - BaseLevel: 20
+    RequireCash: 10000000
+    BrainrotType: 70
+    RequireBrainrotQty: 1
+    Benefit: 10
+    LockTime: 0
+    Luck: 10
+    OfflineEarn: 10
+  - BaseLevel: 20
+    RequireCash: 10000000
+    BrainrotType: 74
+    RequireBrainrotQty: 1
+    Benefit: 10
+    LockTime: 0
+    Luck: 10
+    OfflineEarn: 10

@@ -1,0 +1,2235 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ca9a67f11b568770c9dd84b3d6ba793, type: 3}
+  m_Name: RawBrainrotData
+  m_EditorClassIdentifier:
+  rawBrainrots:
+  - ID: 0
+    BrainrotType: 0
+    RarityType: 0
+    UnlockType: 2
+    Rate: 0
+    BuyCost: 0
+    Money: 0
+    SellPrice: 0
+    Cup: 0
+    VariantType: 0
+    Name: Noobini Pizzanini
+    Reward: 0
+  - ID: 1
+    BrainrotType: 1
+    RarityType: 0
+    UnlockType: 2
+    Rate: 200
+    BuyCost: 25
+    Money: 1
+    SellPrice: 12
+    Cup: 10
+    VariantType: 0
+    Name: Noobini Pizzanini
+    Reward: 1
+  - ID: 2
+    BrainrotType: 2
+    RarityType: 0
+    UnlockType: 2
+    Rate: 50
+    BuyCost: 50
+    Money: 2
+    SellPrice: 25
+    Cup: 15
+    VariantType: 1
+    Name: Noobini Pizzanini
+    Reward: 1
+  - ID: 3
+    BrainrotType: 3
+    RarityType: 0
+    UnlockType: 2
+    Rate: 15
+    BuyCost: 75
+    Money: 3
+    SellPrice: 37
+    Cup: 20
+    VariantType: 2
+    Name: Noobini Pizzanini
+    Reward: 2
+  - ID: 4
+    BrainrotType: 4
+    RarityType: 0
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 125
+    Money: 5
+    SellPrice: 62
+    Cup: 25
+    VariantType: 3
+    Name: Noobini Pizzanini
+    Reward: 2
+  - ID: 5
+    BrainrotType: 5
+    RarityType: 0
+    UnlockType: 2
+    Rate: 200
+    BuyCost: 250
+    Money: 3
+    SellPrice: 125
+    Cup: 15
+    VariantType: 0
+    Name: Fluriflura
+    Reward: 1
+  - ID: 6
+    BrainrotType: 6
+    RarityType: 0
+    UnlockType: 2
+    Rate: 50
+    BuyCost: 500
+    Money: 6
+    SellPrice: 250
+    Cup: 20
+    VariantType: 1
+    Name: Fluriflura
+    Reward: 1
+  - ID: 7
+    BrainrotType: 7
+    RarityType: 0
+    UnlockType: 2
+    Rate: 15
+    BuyCost: 750
+    Money: 9
+    SellPrice: 375
+    Cup: 25
+    VariantType: 2
+    Name: Fluriflura
+    Reward: 2
+  - ID: 8
+    BrainrotType: 8
+    RarityType: 0
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 1250
+    Money: 15
+    SellPrice: 625
+    Cup: 30
+    VariantType: 3
+    Name: Fluriflura
+    Reward: 2
+  - ID: 9
+    BrainrotType: 9
+    RarityType: 0
+    UnlockType: 2
+    Rate: 200
+    BuyCost: 500
+    Money: 5
+    SellPrice: 250
+    Cup: 20
+    VariantType: 0
+    Name: Lirili Larila
+    Reward: 1
+  - ID: 10
+    BrainrotType: 10
+    RarityType: 0
+    UnlockType: 2
+    Rate: 50
+    BuyCost: 1000
+    Money: 10
+    SellPrice: 500
+    Cup: 25
+    VariantType: 1
+    Name: Lirili Larila
+    Reward: 1
+  - ID: 11
+    BrainrotType: 11
+    RarityType: 0
+    UnlockType: 2
+    Rate: 15
+    BuyCost: 1500
+    Money: 15
+    SellPrice: 750
+    Cup: 30
+    VariantType: 2
+    Name: Lirili Larila
+    Reward: 2
+  - ID: 12
+    BrainrotType: 12
+    RarityType: 0
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 2500
+    Money: 25
+    SellPrice: 1250
+    Cup: 35
+    VariantType: 3
+    Name: Lirili Larila
+    Reward: 2
+  - ID: 13
+    BrainrotType: 13
+    RarityType: 0
+    UnlockType: 2
+    Rate: 200
+    BuyCost: 750
+    Money: 7
+    SellPrice: 375
+    Cup: 25
+    VariantType: 0
+    Name: Tim Cheese
+    Reward: 1
+  - ID: 14
+    BrainrotType: 14
+    RarityType: 0
+    UnlockType: 2
+    Rate: 50
+    BuyCost: 1500
+    Money: 14
+    SellPrice: 750
+    Cup: 30
+    VariantType: 1
+    Name: Tim Cheese
+    Reward: 1
+  - ID: 15
+    BrainrotType: 15
+    RarityType: 0
+    UnlockType: 2
+    Rate: 15
+    BuyCost: 2250
+    Money: 21
+    SellPrice: 1125
+    Cup: 35
+    VariantType: 2
+    Name: Tim Cheese
+    Reward: 2
+  - ID: 16
+    BrainrotType: 16
+    RarityType: 0
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 3750
+    Money: 35
+    SellPrice: 1875
+    Cup: 40
+    VariantType: 3
+    Name: Tim Cheese
+    Reward: 2
+  - ID: 17
+    BrainrotType: 17
+    RarityType: 1
+    UnlockType: 2
+    Rate: 125
+    BuyCost: 2000
+    Money: 18
+    SellPrice: 1000
+    Cup: 35
+    VariantType: 0
+    Name: Boneca Ambalabu
+    Reward: 1
+  - ID: 18
+    BrainrotType: 18
+    RarityType: 1
+    UnlockType: 2
+    Rate: 25
+    BuyCost: 4000
+    Money: 36
+    SellPrice: 2000
+    Cup: 40
+    VariantType: 1
+    Name: Boneca Ambalabu
+    Reward: 1
+  - ID: 19
+    BrainrotType: 19
+    RarityType: 1
+    UnlockType: 2
+    Rate: 7
+    BuyCost: 6000
+    Money: 54
+    SellPrice: 3000
+    Cup: 45
+    VariantType: 2
+    Name: Boneca Ambalabu
+    Reward: 2
+  - ID: 20
+    BrainrotType: 20
+    RarityType: 1
+    UnlockType: 2
+    Rate: 3
+    BuyCost: 10000
+    Money: 90
+    SellPrice: 5000
+    Cup: 50
+    VariantType: 3
+    Name: Boneca Ambalabu
+    Reward: 2
+  - ID: 21
+    BrainrotType: 21
+    RarityType: 1
+    UnlockType: 2
+    Rate: 125
+    BuyCost: 2500
+    Money: 21
+    SellPrice: 1250
+    Cup: 40
+    VariantType: 0
+    Name: TaTaTa Sahur
+    Reward: 1
+  - ID: 22
+    BrainrotType: 22
+    RarityType: 1
+    UnlockType: 2
+    Rate: 25
+    BuyCost: 5000
+    Money: 42
+    SellPrice: 2500
+    Cup: 45
+    VariantType: 1
+    Name: TaTaTa Sahur
+    Reward: 1
+  - ID: 23
+    BrainrotType: 23
+    RarityType: 1
+    UnlockType: 2
+    Rate: 7
+    BuyCost: 7500
+    Money: 63
+    SellPrice: 3750
+    Cup: 50
+    VariantType: 2
+    Name: TaTaTa Sahur
+    Reward: 2
+  - ID: 24
+    BrainrotType: 24
+    RarityType: 1
+    UnlockType: 2
+    Rate: 3
+    BuyCost: 12500
+    Money: 105
+    SellPrice: 6250
+    Cup: 55
+    VariantType: 3
+    Name: TaTaTa Sahur
+    Reward: 2
+  - ID: 25
+    BrainrotType: 25
+    RarityType: 1
+    UnlockType: 2
+    Rate: 125
+    BuyCost: 3000
+    Money: 25
+    SellPrice: 1500
+    Cup: 45
+    VariantType: 0
+    Name: Trippi Troppi
+    Reward: 1
+  - ID: 26
+    BrainrotType: 26
+    RarityType: 1
+    UnlockType: 2
+    Rate: 25
+    BuyCost: 6000
+    Money: 50
+    SellPrice: 3000
+    Cup: 50
+    VariantType: 1
+    Name: Trippi Troppi
+    Reward: 1
+  - ID: 27
+    BrainrotType: 27
+    RarityType: 1
+    UnlockType: 2
+    Rate: 7
+    BuyCost: 9000
+    Money: 75
+    SellPrice: 4500
+    Cup: 55
+    VariantType: 2
+    Name: Trippi Troppi
+    Reward: 2
+  - ID: 28
+    BrainrotType: 28
+    RarityType: 1
+    UnlockType: 2
+    Rate: 3
+    BuyCost: 15000
+    Money: 125
+    SellPrice: 7500
+    Cup: 60
+    VariantType: 3
+    Name: Trippi Troppi
+    Reward: 2
+  - ID: 29
+    BrainrotType: 29
+    RarityType: 1
+    UnlockType: 2
+    Rate: 125
+    BuyCost: 3500
+    Money: 30
+    SellPrice: 1750
+    Cup: 50
+    VariantType: 0
+    Name: Avocadini Guffo
+    Reward: 1
+  - ID: 30
+    BrainrotType: 30
+    RarityType: 1
+    UnlockType: 2
+    Rate: 25
+    BuyCost: 7000
+    Money: 60
+    SellPrice: 3500
+    Cup: 55
+    VariantType: 1
+    Name: Avocadini Guffo
+    Reward: 1
+  - ID: 31
+    BrainrotType: 31
+    RarityType: 1
+    UnlockType: 2
+    Rate: 7
+    BuyCost: 10500
+    Money: 90
+    SellPrice: 5250
+    Cup: 60
+    VariantType: 2
+    Name: Avocadini Guffo
+    Reward: 2
+  - ID: 32
+    BrainrotType: 32
+    RarityType: 1
+    UnlockType: 2
+    Rate: 3
+    BuyCost: 17500
+    Money: 150
+    SellPrice: 8750
+    Cup: 65
+    VariantType: 3
+    Name: Avocadini Guffo
+    Reward: 2
+  - ID: 33
+    BrainrotType: 33
+    RarityType: 2
+    UnlockType: 2
+    Rate: 30
+    BuyCost: 10000
+    Money: 100
+    SellPrice: 5000
+    Cup: 60
+    VariantType: 0
+    Name: Bananita Dolphinita
+    Reward: 1
+  - ID: 34
+    BrainrotType: 34
+    RarityType: 2
+    UnlockType: 2
+    Rate: 8
+    BuyCost: 20000
+    Money: 200
+    SellPrice: 10000
+    Cup: 65
+    VariantType: 1
+    Name: Bananita Dolphinita
+    Reward: 1
+  - ID: 35
+    BrainrotType: 35
+    RarityType: 2
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 30000
+    Money: 300
+    SellPrice: 15000
+    Cup: 70
+    VariantType: 2
+    Name: Bananita Dolphinita
+    Reward: 2
+  - ID: 36
+    BrainrotType: 36
+    RarityType: 2
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 50000
+    Money: 500
+    SellPrice: 25000
+    Cup: 75
+    VariantType: 3
+    Name: Bananita Dolphinita
+    Reward: 2
+  - ID: 37
+    BrainrotType: 37
+    RarityType: 2
+    UnlockType: 2
+    Rate: 30
+    BuyCost: 15000
+    Money: 120
+    SellPrice: 7500
+    Cup: 65
+    VariantType: 0
+    Name: BrBrBr Patapim
+    Reward: 1
+  - ID: 38
+    BrainrotType: 38
+    RarityType: 2
+    UnlockType: 2
+    Rate: 8
+    BuyCost: 30000
+    Money: 240
+    SellPrice: 15000
+    Cup: 70
+    VariantType: 1
+    Name: BrBrBr Patapim
+    Reward: 1
+  - ID: 39
+    BrainrotType: 39
+    RarityType: 2
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 45000
+    Money: 360
+    SellPrice: 22500
+    Cup: 75
+    VariantType: 2
+    Name: BrBrBr Patapim
+    Reward: 2
+  - ID: 40
+    BrainrotType: 40
+    RarityType: 2
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 75000
+    Money: 600
+    SellPrice: 37500
+    Cup: 80
+    VariantType: 3
+    Name: BrBrBr Patapim
+    Reward: 2
+  - ID: 41
+    BrainrotType: 41
+    RarityType: 2
+    UnlockType: 2
+    Rate: 30
+    BuyCost: 20000
+    Money: 145
+    SellPrice: 10000
+    Cup: 70
+    VariantType: 0
+    Name: BrriDicus Bombicus
+    Reward: 1
+  - ID: 42
+    BrainrotType: 42
+    RarityType: 2
+    UnlockType: 2
+    Rate: 8
+    BuyCost: 40000
+    Money: 290
+    SellPrice: 20000
+    Cup: 75
+    VariantType: 1
+    Name: BrriDicus Bombicus
+    Reward: 1
+  - ID: 43
+    BrainrotType: 43
+    RarityType: 2
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 60000
+    Money: 435
+    SellPrice: 30000
+    Cup: 80
+    VariantType: 2
+    Name: BrriDicus Bombicus
+    Reward: 2
+  - ID: 44
+    BrainrotType: 44
+    RarityType: 2
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 100000
+    Money: 725
+    SellPrice: 50000
+    Cup: 85
+    VariantType: 3
+    Name: BrriDicus Bombicus
+    Reward: 2
+  - ID: 45
+    BrainrotType: 45
+    RarityType: 2
+    UnlockType: 2
+    Rate: 30
+    BuyCost: 25000
+    Money: 175
+    SellPrice: 12500
+    Cup: 75
+    VariantType: 0
+    Name: Cappuccino Assassino
+    Reward: 1
+  - ID: 46
+    BrainrotType: 46
+    RarityType: 2
+    UnlockType: 2
+    Rate: 8
+    BuyCost: 50000
+    Money: 350
+    SellPrice: 25000
+    Cup: 80
+    VariantType: 1
+    Name: Cappuccino Assassino
+    Reward: 1
+  - ID: 47
+    BrainrotType: 47
+    RarityType: 2
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 75000
+    Money: 525
+    SellPrice: 37500
+    Cup: 85
+    VariantType: 2
+    Name: Cappuccino Assassino
+    Reward: 2
+  - ID: 48
+    BrainrotType: 48
+    RarityType: 2
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 125000
+    Money: 875
+    SellPrice: 62500
+    Cup: 90
+    VariantType: 3
+    Name: Cappuccino Assassino
+    Reward: 2
+  - ID: 49
+    BrainrotType: 49
+    RarityType: 3
+    UnlockType: 2
+    Rate: 10
+    BuyCost: 80000
+    Money: 600
+    SellPrice: 40000
+    Cup: 85
+    VariantType: 0
+    Name: Ballerina Cappuccina
+    Reward: 2
+  - ID: 50
+    BrainrotType: 50
+    RarityType: 3
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 160000
+    Money: 1200
+    SellPrice: 80000
+    Cup: 90
+    VariantType: 1
+    Name: Ballerina Cappuccina
+    Reward: 2
+  - ID: 51
+    BrainrotType: 51
+    RarityType: 3
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 240000
+    Money: 1800
+    SellPrice: 120000
+    Cup: 95
+    VariantType: 2
+    Name: Ballerina Cappuccina
+    Reward: 3
+  - ID: 52
+    BrainrotType: 52
+    RarityType: 3
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 400000
+    Money: 3000
+    SellPrice: 200000
+    Cup: 100
+    VariantType: 3
+    Name: Ballerina Cappuccina
+    Reward: 3
+  - ID: 53
+    BrainrotType: 53
+    RarityType: 3
+    UnlockType: 2
+    Rate: 10
+    BuyCost: 120000
+    Money: 720
+    SellPrice: 60000
+    Cup: 90
+    VariantType: 0
+    Name: Burbaloni Loliloli
+    Reward: 2
+  - ID: 54
+    BrainrotType: 54
+    RarityType: 3
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 240000
+    Money: 1440
+    SellPrice: 120000
+    Cup: 95
+    VariantType: 1
+    Name: Burbaloni Loliloli
+    Reward: 2
+  - ID: 55
+    BrainrotType: 55
+    RarityType: 3
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 360000
+    Money: 2160
+    SellPrice: 180000
+    Cup: 100
+    VariantType: 2
+    Name: Burbaloni Loliloli
+    Reward: 3
+  - ID: 56
+    BrainrotType: 56
+    RarityType: 3
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 600000
+    Money: 3600
+    SellPrice: 300000
+    Cup: 105
+    VariantType: 3
+    Name: Burbaloni Loliloli
+    Reward: 3
+  - ID: 57
+    BrainrotType: 57
+    RarityType: 3
+    UnlockType: 2
+    Rate: 10
+    BuyCost: 180000
+    Money: 860
+    SellPrice: 90000
+    Cup: 95
+    VariantType: 0
+    Name: Chef Crabracada
+    Reward: 2
+  - ID: 58
+    BrainrotType: 58
+    RarityType: 3
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 360000
+    Money: 1720
+    SellPrice: 180000
+    Cup: 100
+    VariantType: 1
+    Name: Chef Crabracada
+    Reward: 2
+  - ID: 59
+    BrainrotType: 59
+    RarityType: 3
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 540000
+    Money: 2580
+    SellPrice: 270000
+    Cup: 105
+    VariantType: 2
+    Name: Chef Crabracada
+    Reward: 3
+  - ID: 60
+    BrainrotType: 60
+    RarityType: 3
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 900000
+    Money: 4300
+    SellPrice: 450000
+    Cup: 110
+    VariantType: 3
+    Name: Chef Crabracada
+    Reward: 3
+  - ID: 61
+    BrainrotType: 61
+    RarityType: 3
+    UnlockType: 2
+    Rate: 10
+    BuyCost: 270000
+    Money: 1000
+    SellPrice: 135000
+    Cup: 100
+    VariantType: 0
+    Name: Glorbo Fruttodrillo
+    Reward: 2
+  - ID: 62
+    BrainrotType: 62
+    RarityType: 3
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 540000
+    Money: 2000
+    SellPrice: 270000
+    Cup: 105
+    VariantType: 1
+    Name: Glorbo Fruttodrillo
+    Reward: 2
+  - ID: 63
+    BrainrotType: 63
+    RarityType: 3
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 810000
+    Money: 3000
+    SellPrice: 405000
+    Cup: 110
+    VariantType: 2
+    Name: Glorbo Fruttodrillo
+    Reward: 3
+  - ID: 64
+    BrainrotType: 64
+    RarityType: 3
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 1350000
+    Money: 5000
+    SellPrice: 675000
+    Cup: 115
+    VariantType: 3
+    Name: Glorbo Fruttodrillo
+    Reward: 3
+  - ID: 65
+    BrainrotType: 65
+    RarityType: 3
+    UnlockType: 2
+    Rate: 10
+    BuyCost: 400000
+    Money: 1200
+    SellPrice: 200000
+    Cup: 110
+    VariantType: 0
+    Name: Chimpazini Bananini
+    Reward: 2
+  - ID: 66
+    BrainrotType: 66
+    RarityType: 3
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 800000
+    Money: 2400
+    SellPrice: 400000
+    Cup: 115
+    VariantType: 1
+    Name: Chimpazini Bananini
+    Reward: 2
+  - ID: 67
+    BrainrotType: 67
+    RarityType: 3
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 1200000
+    Money: 3600
+    SellPrice: 600000
+    Cup: 120
+    VariantType: 2
+    Name: Chimpazini Bananini
+    Reward: 3
+  - ID: 68
+    BrainrotType: 68
+    RarityType: 3
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 2000000
+    Money: 6000
+    SellPrice: 1000000
+    Cup: 125
+    VariantType: 3
+    Name: Chimpazini Bananini
+    Reward: 3
+  - ID: 69
+    BrainrotType: 69
+    RarityType: 4
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 1200000
+    Money: 2800
+    SellPrice: 600000
+    Cup: 120
+    VariantType: 0
+    Name: Bombardiro Crocodilo
+    Reward: 2
+  - ID: 70
+    BrainrotType: 70
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 2400000
+    Money: 5600
+    SellPrice: 1200000
+    Cup: 125
+    VariantType: 1
+    Name: Bombardiro Crocodilo
+    Reward: 2
+  - ID: 71
+    BrainrotType: 71
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 3600000
+    Money: 8400
+    SellPrice: 1800000
+    Cup: 130
+    VariantType: 2
+    Name: Bombardiro Crocodilo
+    Reward: 3
+  - ID: 72
+    BrainrotType: 72
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 6000000
+    Money: 14000
+    SellPrice: 3000000
+    Cup: 135
+    VariantType: 3
+    Name: Bombardiro Crocodilo
+    Reward: 3
+  - ID: 73
+    BrainrotType: 73
+    RarityType: 4
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 1800000
+    Money: 3500
+    SellPrice: 900000
+    Cup: 130
+    VariantType: 0
+    Name: Orangutini Ananassini
+    Reward: 2
+  - ID: 74
+    BrainrotType: 74
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 3600000
+    Money: 7000
+    SellPrice: 1800000
+    Cup: 135
+    VariantType: 1
+    Name: Orangutini Ananassini
+    Reward: 2
+  - ID: 75
+    BrainrotType: 75
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 5400000
+    Money: 10500
+    SellPrice: 2700000
+    Cup: 140
+    VariantType: 2
+    Name: Orangutini Ananassini
+    Reward: 3
+  - ID: 76
+    BrainrotType: 76
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 9000000
+    Money: 17500
+    SellPrice: 4500000
+    Cup: 150
+    VariantType: 3
+    Name: Orangutini Ananassini
+    Reward: 3
+  - ID: 77
+    BrainrotType: 77
+    RarityType: 0
+    UnlockType: 2
+    Rate: 175
+    BuyCost: 1000
+    Money: 9
+    SellPrice: 500
+    Cup: 25
+    VariantType: 0
+    Name: Pipi Kiwi
+    Reward: 1
+  - ID: 78
+    BrainrotType: 78
+    RarityType: 0
+    UnlockType: 2
+    Rate: 35
+    BuyCost: 2000
+    Money: 18
+    SellPrice: 1000
+    Cup: 30
+    VariantType: 1
+    Name: Pipi Kiwi
+    Reward: 1
+  - ID: 79
+    BrainrotType: 79
+    RarityType: 0
+    UnlockType: 2
+    Rate: 10
+    BuyCost: 3000
+    Money: 27
+    SellPrice: 1500
+    Cup: 35
+    VariantType: 2
+    Name: Pipi Kiwi
+    Reward: 2
+  - ID: 80
+    BrainrotType: 80
+    RarityType: 0
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 5000
+    Money: 45
+    SellPrice: 2500
+    Cup: 40
+    VariantType: 3
+    Name: Pipi Kiwi
+    Reward: 2
+  - ID: 81
+    BrainrotType: 81
+    RarityType: 1
+    UnlockType: 2
+    Rate: 125
+    BuyCost: 4500
+    Money: 45
+    SellPrice: 2250
+    Cup: 50
+    VariantType: 0
+    Name: Bandito Bobritto
+    Reward: 1
+  - ID: 82
+    BrainrotType: 82
+    RarityType: 1
+    UnlockType: 2
+    Rate: 25
+    BuyCost: 9000
+    Money: 90
+    SellPrice: 4500
+    Cup: 55
+    VariantType: 1
+    Name: Bandito Bobritto
+    Reward: 1
+  - ID: 83
+    BrainrotType: 83
+    RarityType: 1
+    UnlockType: 2
+    Rate: 7
+    BuyCost: 13500
+    Money: 135
+    SellPrice: 6750
+    Cup: 60
+    VariantType: 2
+    Name: Bandito Bobritto
+    Reward: 2
+  - ID: 84
+    BrainrotType: 84
+    RarityType: 1
+    UnlockType: 2
+    Rate: 3
+    BuyCost: 22500
+    Money: 225
+    SellPrice: 11250
+    Cup: 65
+    VariantType: 3
+    Name: Bandito Bobritto
+    Reward: 2
+  - ID: 85
+    BrainrotType: 85
+    RarityType: 1
+    UnlockType: 2
+    Rate: 125
+    BuyCost: 5000
+    Money: 50
+    SellPrice: 2500
+    Cup: 50
+    VariantType: 0
+    Name: Cacto Hipoptamo
+    Reward: 1
+  - ID: 86
+    BrainrotType: 86
+    RarityType: 1
+    UnlockType: 2
+    Rate: 25
+    BuyCost: 10000
+    Money: 100
+    SellPrice: 5000
+    Cup: 55
+    VariantType: 1
+    Name: Cacto Hipoptamo
+    Reward: 1
+  - ID: 87
+    BrainrotType: 87
+    RarityType: 1
+    UnlockType: 2
+    Rate: 7
+    BuyCost: 15000
+    Money: 150
+    SellPrice: 7500
+    Cup: 60
+    VariantType: 2
+    Name: Cacto Hipoptamo
+    Reward: 2
+  - ID: 88
+    BrainrotType: 88
+    RarityType: 1
+    UnlockType: 2
+    Rate: 3
+    BuyCost: 25000
+    Money: 250
+    SellPrice: 12500
+    Cup: 65
+    VariantType: 3
+    Name: Cacto Hipoptamo
+    Reward: 2
+  - ID: 89
+    BrainrotType: 89
+    RarityType: 2
+    UnlockType: 2
+    Rate: 30
+    BuyCost: 30000
+    Money: 210
+    SellPrice: 15000
+    Cup: 75
+    VariantType: 0
+    Name: Tric Trac Baraboom
+    Reward: 1
+  - ID: 90
+    BrainrotType: 90
+    RarityType: 2
+    UnlockType: 2
+    Rate: 8
+    BuyCost: 60000
+    Money: 420
+    SellPrice: 30000
+    Cup: 80
+    VariantType: 1
+    Name: Tric Trac Baraboom
+    Reward: 1
+  - ID: 91
+    BrainrotType: 91
+    RarityType: 2
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 90000
+    Money: 630
+    SellPrice: 45000
+    Cup: 85
+    VariantType: 2
+    Name: Tric Trac Baraboom
+    Reward: 2
+  - ID: 92
+    BrainrotType: 92
+    RarityType: 2
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 150000
+    Money: 1050
+    SellPrice: 75000
+    Cup: 90
+    VariantType: 3
+    Name: Tric Trac Baraboom
+    Reward: 2
+  - ID: 93
+    BrainrotType: 93
+    RarityType: 2
+    UnlockType: 2
+    Rate: 30
+    BuyCost: 35000
+    Money: 250
+    SellPrice: 17500
+    Cup: 75
+    VariantType: 0
+    Name: Perochello Lemonchello
+    Reward: 1
+  - ID: 94
+    BrainrotType: 94
+    RarityType: 2
+    UnlockType: 2
+    Rate: 8
+    BuyCost: 70000
+    Money: 500
+    SellPrice: 35000
+    Cup: 80
+    VariantType: 1
+    Name: Perochello Lemonchello
+    Reward: 1
+  - ID: 95
+    BrainrotType: 95
+    RarityType: 2
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 105000
+    Money: 750
+    SellPrice: 52500
+    Cup: 85
+    VariantType: 2
+    Name: Perochello Lemonchello
+    Reward: 2
+  - ID: 96
+    BrainrotType: 96
+    RarityType: 2
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 175000
+    Money: 1250
+    SellPrice: 87500
+    Cup: 90
+    VariantType: 3
+    Name: Perochello Lemonchello
+    Reward: 2
+  - ID: 97
+    BrainrotType: 97
+    RarityType: 2
+    UnlockType: 2
+    Rate: 30
+    BuyCost: 40000
+    Money: 300
+    SellPrice: 20000
+    Cup: 75
+    VariantType: 0
+    Name: Bambini Crostini
+    Reward: 1
+  - ID: 98
+    BrainrotType: 98
+    RarityType: 2
+    UnlockType: 2
+    Rate: 8
+    BuyCost: 80000
+    Money: 600
+    SellPrice: 40000
+    Cup: 80
+    VariantType: 1
+    Name: Bambini Crostini
+    Reward: 1
+  - ID: 99
+    BrainrotType: 99
+    RarityType: 2
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 120000
+    Money: 900
+    SellPrice: 60000
+    Cup: 85
+    VariantType: 2
+    Name: Bambini Crostini
+    Reward: 2
+  - ID: 100
+    BrainrotType: 100
+    RarityType: 2
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 200000
+    Money: 1500
+    SellPrice: 100000
+    Cup: 90
+    VariantType: 3
+    Name: Bambini Crostini
+    Reward: 2
+  - ID: 101
+    BrainrotType: 101
+    RarityType: 3
+    UnlockType: 2
+    Rate: 10
+    BuyCost: 600000
+    Money: 1400
+    SellPrice: 300000
+    Cup: 110
+    VariantType: 0
+    Name: Lionel Cactuseli
+    Reward: 2
+  - ID: 102
+    BrainrotType: 102
+    RarityType: 3
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 1200000
+    Money: 2800
+    SellPrice: 600000
+    Cup: 115
+    VariantType: 1
+    Name: Lionel Cactuseli
+    Reward: 2
+  - ID: 103
+    BrainrotType: 103
+    RarityType: 3
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 1800000
+    Money: 4200
+    SellPrice: 900000
+    Cup: 120
+    VariantType: 2
+    Name: Lionel Cactuseli
+    Reward: 3
+  - ID: 104
+    BrainrotType: 104
+    RarityType: 3
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 3000000
+    Money: 7000
+    SellPrice: 1500000
+    Cup: 125
+    VariantType: 3
+    Name: Lionel Cactuseli
+    Reward: 3
+  - ID: 105
+    BrainrotType: 105
+    RarityType: 4
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 2700000
+    Money: 4000
+    SellPrice: 1350000
+    Cup: 130
+    VariantType: 0
+    Name: Pandaccini Bananini
+    Reward: 2
+  - ID: 106
+    BrainrotType: 106
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 5400000
+    Money: 8000
+    SellPrice: 2700000
+    Cup: 135
+    VariantType: 1
+    Name: Pandaccini Bananini
+    Reward: 2
+  - ID: 107
+    BrainrotType: 107
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 8100000
+    Money: 12000
+    SellPrice: 4050000
+    Cup: 140
+    VariantType: 2
+    Name: Pandaccini Bananini
+    Reward: 3
+  - ID: 108
+    BrainrotType: 108
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 13500000
+    Money: 20000
+    SellPrice: 6750000
+    Cup: 150
+    VariantType: 3
+    Name: Pandaccini Bananini
+    Reward: 3
+  - ID: 109
+    BrainrotType: 109
+    RarityType: 4
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 4000000
+    Money: 5000
+    SellPrice: 2000000
+    Cup: 130
+    VariantType: 0
+    Name: Saturmo Sarturnita
+    Reward: 2
+  - ID: 110
+    BrainrotType: 110
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 8000000
+    Money: 10000
+    SellPrice: 4000000
+    Cup: 135
+    VariantType: 1
+    Name: Saturmo Sarturnita
+    Reward: 2
+  - ID: 111
+    BrainrotType: 111
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 12000000
+    Money: 15000
+    SellPrice: 6000000
+    Cup: 140
+    VariantType: 2
+    Name: Saturmo Sarturnita
+    Reward: 3
+  - ID: 112
+    BrainrotType: 112
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 20000000
+    Money: 25000
+    SellPrice: 10000000
+    Cup: 150
+    VariantType: 3
+    Name: Saturmo Sarturnita
+    Reward: 3
+  - ID: 113
+    BrainrotType: 113
+    RarityType: 4
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 6000000
+    Money: 5500
+    SellPrice: 3000000
+    Cup: 130
+    VariantType: 0
+    Name: Bombmbini Gusini
+    Reward: 2
+  - ID: 114
+    BrainrotType: 114
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 12000000
+    Money: 11000
+    SellPrice: 6000000
+    Cup: 135
+    VariantType: 1
+    Name: Bombmbini Gusini
+    Reward: 2
+  - ID: 115
+    BrainrotType: 115
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 18000000
+    Money: 16500
+    SellPrice: 9000000
+    Cup: 140
+    VariantType: 2
+    Name: Bombmbini Gusini
+    Reward: 3
+  - ID: 116
+    BrainrotType: 116
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 30000000
+    Money: 27500
+    SellPrice: 15000000
+    Cup: 150
+    VariantType: 3
+    Name: Bombmbini Gusini
+    Reward: 3
+  - ID: 117
+    BrainrotType: 117
+    RarityType: 2
+    UnlockType: 2
+    Rate: 30
+    BuyCost: 45000
+    Money: 350
+    SellPrice: 22500
+    Cup: 75
+    VariantType: 0
+    Name: Salamino Penguino
+    Reward: 1
+  - ID: 118
+    BrainrotType: 118
+    RarityType: 2
+    UnlockType: 2
+    Rate: 8
+    BuyCost: 90000
+    Money: 700
+    SellPrice: 45000
+    Cup: 80
+    VariantType: 1
+    Name: Salamino Penguino
+    Reward: 1
+  - ID: 119
+    BrainrotType: 119
+    RarityType: 2
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 135000
+    Money: 1050
+    SellPrice: 67500
+    Cup: 85
+    VariantType: 2
+    Name: Salamino Penguino
+    Reward: 2
+  - ID: 120
+    BrainrotType: 120
+    RarityType: 2
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 225000
+    Money: 1750
+    SellPrice: 112500
+    Cup: 90
+    VariantType: 3
+    Name: Salamino Penguino
+    Reward: 2
+  - ID: 121
+    BrainrotType: 121
+    RarityType: 2
+    UnlockType: 2
+    Rate: 30
+    BuyCost: 50000
+    Money: 400
+    SellPrice: 25000
+    Cup: 75
+    VariantType: 0
+    Name: Karkerkar Kurkur
+    Reward: 1
+  - ID: 122
+    BrainrotType: 122
+    RarityType: 2
+    UnlockType: 2
+    Rate: 8
+    BuyCost: 100000
+    Money: 800
+    SellPrice: 50000
+    Cup: 80
+    VariantType: 1
+    Name: Karkerkar Kurkur
+    Reward: 1
+  - ID: 123
+    BrainrotType: 123
+    RarityType: 2
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 150000
+    Money: 1200
+    SellPrice: 75000
+    Cup: 85
+    VariantType: 2
+    Name: Karkerkar Kurkur
+    Reward: 2
+  - ID: 124
+    BrainrotType: 124
+    RarityType: 2
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 250000
+    Money: 2000
+    SellPrice: 125000
+    Cup: 90
+    VariantType: 3
+    Name: Karkerkar Kurkur
+    Reward: 2
+  - ID: 125
+    BrainrotType: 125
+    RarityType: 3
+    UnlockType: 2
+    Rate: 10
+    BuyCost: 700000
+    Money: 1600
+    SellPrice: 350000
+    Cup: 110
+    VariantType: 0
+    Name: Strawberrelli Fiamingelli
+    Reward: 2
+  - ID: 126
+    BrainrotType: 126
+    RarityType: 3
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 1400000
+    Money: 3200
+    SellPrice: 700000
+    Cup: 115
+    VariantType: 1
+    Name: Strawberrelli Fiamingelli
+    Reward: 2
+  - ID: 127
+    BrainrotType: 127
+    RarityType: 3
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 2100000
+    Money: 4800
+    SellPrice: 1050000
+    Cup: 120
+    VariantType: 2
+    Name: Strawberrelli Fiamingelli
+    Reward: 3
+  - ID: 128
+    BrainrotType: 128
+    RarityType: 3
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 3500000
+    Money: 8000
+    SellPrice: 1750000
+    Cup: 125
+    VariantType: 3
+    Name: Strawberrelli Fiamingelli
+    Reward: 3
+  - ID: 129
+    BrainrotType: 129
+    RarityType: 3
+    UnlockType: 2
+    Rate: 10
+    BuyCost: 900000
+    Money: 1800
+    SellPrice: 450000
+    Cup: 110
+    VariantType: 0
+    Name: Blueberrini Octopusini
+    Reward: 2
+  - ID: 130
+    BrainrotType: 130
+    RarityType: 3
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 1800000
+    Money: 3600
+    SellPrice: 900000
+    Cup: 115
+    VariantType: 1
+    Name: Blueberrini Octopusini
+    Reward: 2
+  - ID: 131
+    BrainrotType: 131
+    RarityType: 3
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 2700000
+    Money: 5400
+    SellPrice: 1350000
+    Cup: 120
+    VariantType: 2
+    Name: Blueberrini Octopusini
+    Reward: 3
+  - ID: 132
+    BrainrotType: 132
+    RarityType: 3
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 4500000
+    Money: 9000
+    SellPrice: 2250000
+    Cup: 125
+    VariantType: 3
+    Name: Blueberrini Octopusini
+    Reward: 3
+  - ID: 133
+    BrainrotType: 133
+    RarityType: 4
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 700000
+    Money: 6000
+    SellPrice: 350000
+    Cup: 130
+    VariantType: 0
+    Name: Zibrazubra Zibralini
+    Reward: 3
+  - ID: 134
+    BrainrotType: 134
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 1400000
+    Money: 12000
+    SellPrice: 700000
+    Cup: 135
+    VariantType: 1
+    Name: Zibrazubra Zibralini
+    Reward: 3
+  - ID: 135
+    BrainrotType: 135
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 2100000
+    Money: 18000
+    SellPrice: 1050000
+    Cup: 140
+    VariantType: 2
+    Name: Zibrazubra Zibralini
+    Reward: 4
+  - ID: 136
+    BrainrotType: 136
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 3500000
+    Money: 30000
+    SellPrice: 1750000
+    Cup: 150
+    VariantType: 3
+    Name: Zibrazubra Zibralini
+    Reward: 4
+  - ID: 137
+    BrainrotType: 137
+    RarityType: 4
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 900000
+    Money: 6500
+    SellPrice: 450000
+    Cup: 130
+    VariantType: 0
+    Name: Tigrilini Watermelini
+    Reward: 3
+  - ID: 138
+    BrainrotType: 138
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 1800000
+    Money: 13000
+    SellPrice: 900000
+    Cup: 135
+    VariantType: 1
+    Name: Tigrilini Watermelini
+    Reward: 3
+  - ID: 139
+    BrainrotType: 139
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 2700000
+    Money: 19500
+    SellPrice: 1350000
+    Cup: 140
+    VariantType: 2
+    Name: Tigrilini Watermelini
+    Reward: 4
+  - ID: 140
+    BrainrotType: 140
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 4500000
+    Money: 32500
+    SellPrice: 2250000
+    Cup: 150
+    VariantType: 3
+    Name: Tigrilini Watermelini
+    Reward: 4
+  - ID: 141
+    BrainrotType: 141
+    RarityType: 4
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 12000000
+    Money: 7000
+    SellPrice: 6000000
+    Cup: 130
+    VariantType: 0
+    Name: ' Lucky Block'
+    Reward: 3
+  - ID: 142
+    BrainrotType: 142
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 24000000
+    Money: 14000
+    SellPrice: 12000000
+    Cup: 135
+    VariantType: 1
+    Name: ' Lucky Block'
+    Reward: 3
+  - ID: 143
+    BrainrotType: 143
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 36000000
+    Money: 21000
+    SellPrice: 18000000
+    Cup: 140
+    VariantType: 2
+    Name: ' Lucky Block'
+    Reward: 4
+  - ID: 144
+    BrainrotType: 144
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 60000000
+    Money: 35000
+    SellPrice: 30000000
+    Cup: 150
+    VariantType: 3
+    Name: ' Lucky Block'
+    Reward: 4
+  - ID: 145
+    BrainrotType: 145
+    RarityType: 4
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 14000000
+    Money: 7500
+    SellPrice: 7000000
+    Cup: 130
+    VariantType: 0
+    Name: Gorillo Watermerlondrillo
+    Reward: 3
+  - ID: 146
+    BrainrotType: 146
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 28000000
+    Money: 15000
+    SellPrice: 14000000
+    Cup: 135
+    VariantType: 1
+    Name: Gorillo Watermerlondrillo
+    Reward: 3
+  - ID: 147
+    BrainrotType: 147
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 42000000
+    Money: 22500
+    SellPrice: 21000000
+    Cup: 140
+    VariantType: 2
+    Name: Gorillo Watermerlondrillo
+    Reward: 4
+  - ID: 148
+    BrainrotType: 148
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 70000000
+    Money: 37500
+    SellPrice: 35000000
+    Cup: 150
+    VariantType: 3
+    Name: Gorillo Watermerlondrillo
+    Reward: 4
+  - ID: 149
+    BrainrotType: 149
+    RarityType: 4
+    UnlockType: 2
+    Rate: 5
+    BuyCost: 16000000
+    Money: 8000
+    SellPrice: 8000000
+    Cup: 130
+    VariantType: 0
+    Name: Frigo Cameri
+    Reward: 3
+  - ID: 150
+    BrainrotType: 150
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 32000000
+    Money: 16000
+    SellPrice: 16000000
+    Cup: 135
+    VariantType: 1
+    Name: Frigo Cameri
+    Reward: 3
+  - ID: 151
+    BrainrotType: 151
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 48000000
+    Money: 24000
+    SellPrice: 24000000
+    Cup: 140
+    VariantType: 2
+    Name: Frigo Cameri
+    Reward: 4
+  - ID: 152
+    BrainrotType: 152
+    RarityType: 4
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 80000000
+    Money: 40000
+    SellPrice: 40000000
+    Cup: 150
+    VariantType: 3
+    Name: Frigo Cameri
+    Reward: 4
+  - ID: 153
+    BrainrotType: 153
+    RarityType: 5
+    UnlockType: 2
+    Rate: 3
+    BuyCost: 20000000
+    Money: 12000
+    SellPrice: 10000000
+    Cup: 150
+    VariantType: 0
+    Name: Tralalero Tralala
+    Reward: 4
+  - ID: 154
+    BrainrotType: 154
+    RarityType: 5
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 40000000
+    Money: 24000
+    SellPrice: 20000000
+    Cup: 150
+    VariantType: 1
+    Name: Tralalero Tralala
+    Reward: 4
+  - ID: 155
+    BrainrotType: 155
+    RarityType: 5
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 60000000
+    Money: 36000
+    SellPrice: 30000000
+    Cup: 150
+    VariantType: 2
+    Name: Tralalero Tralala
+    Reward: 5
+  - ID: 156
+    BrainrotType: 156
+    RarityType: 5
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 100000000
+    Money: 60000
+    SellPrice: 50000000
+    Cup: 150
+    VariantType: 3
+    Name: Tralalero Tralala
+    Reward: 5
+  - ID: 157
+    BrainrotType: 157
+    RarityType: 5
+    UnlockType: 2
+    Rate: 3
+    BuyCost: 22000000
+    Money: 15000
+    SellPrice: 11000000
+    Cup: 150
+    VariantType: 0
+    Name: Piccione Macchina
+    Reward: 4
+  - ID: 158
+    BrainrotType: 158
+    RarityType: 5
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 44000000
+    Money: 30000
+    SellPrice: 22000000
+    Cup: 150
+    VariantType: 1
+    Name: Piccione Macchina
+    Reward: 4
+  - ID: 159
+    BrainrotType: 159
+    RarityType: 5
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 66000000
+    Money: 45000
+    SellPrice: 33000000
+    Cup: 150
+    VariantType: 2
+    Name: Piccione Macchina
+    Reward: 5
+  - ID: 160
+    BrainrotType: 160
+    RarityType: 5
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 110000000
+    Money: 75000
+    SellPrice: 55000000
+    Cup: 150
+    VariantType: 3
+    Name: Piccione Macchina
+    Reward: 5
+  - ID: 161
+    BrainrotType: 161
+    RarityType: 5
+    UnlockType: 2
+    Rate: 3
+    BuyCost: 24000000
+    Money: 18000
+    SellPrice: 12000000
+    Cup: 150
+    VariantType: 0
+    Name: OdinDinDinDin
+    Reward: 4
+  - ID: 162
+    BrainrotType: 162
+    RarityType: 5
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 48000000
+    Money: 36000
+    SellPrice: 24000000
+    Cup: 150
+    VariantType: 1
+    Name: OdinDinDinDin
+    Reward: 4
+  - ID: 163
+    BrainrotType: 163
+    RarityType: 5
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 72000000
+    Money: 54000
+    SellPrice: 36000000
+    Cup: 150
+    VariantType: 2
+    Name: OdinDinDinDin
+    Reward: 5
+  - ID: 164
+    BrainrotType: 164
+    RarityType: 5
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 120000000
+    Money: 90000
+    SellPrice: 60000000
+    Cup: 150
+    VariantType: 3
+    Name: OdinDinDinDin
+    Reward: 5
+  - ID: 165
+    BrainrotType: 165
+    RarityType: 5
+    UnlockType: 2
+    Rate: 3
+    BuyCost: 26000000
+    Money: 21000
+    SellPrice: 13000000
+    Cup: 150
+    VariantType: 0
+    Name: CocoFanto Elefanto
+    Reward: 4
+  - ID: 166
+    BrainrotType: 166
+    RarityType: 5
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 52000000
+    Money: 42000
+    SellPrice: 26000000
+    Cup: 150
+    VariantType: 1
+    Name: CocoFanto Elefanto
+    Reward: 4
+  - ID: 167
+    BrainrotType: 167
+    RarityType: 5
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 78000000
+    Money: 63000
+    SellPrice: 39000000
+    Cup: 150
+    VariantType: 2
+    Name: CocoFanto Elefanto
+    Reward: 5
+  - ID: 168
+    BrainrotType: 168
+    RarityType: 5
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 130000000
+    Money: 105000
+    SellPrice: 65000000
+    Cup: 150
+    VariantType: 3
+    Name: CocoFanto Elefanto
+    Reward: 5
+  - ID: 169
+    BrainrotType: 169
+    RarityType: 5
+    UnlockType: 2
+    Rate: 3
+    BuyCost: 28000000
+    Money: 24000
+    SellPrice: 14000000
+    Cup: 150
+    VariantType: 0
+    Name: Pot Hotspot
+    Reward: 4
+  - ID: 170
+    BrainrotType: 170
+    RarityType: 5
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 56000000
+    Money: 48000
+    SellPrice: 28000000
+    Cup: 150
+    VariantType: 1
+    Name: Pot Hotspot
+    Reward: 4
+  - ID: 171
+    BrainrotType: 171
+    RarityType: 5
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 84000000
+    Money: 72000
+    SellPrice: 42000000
+    Cup: 150
+    VariantType: 2
+    Name: Pot Hotspot
+    Reward: 5
+  - ID: 172
+    BrainrotType: 172
+    RarityType: 5
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 140000000
+    Money: 120000
+    SellPrice: 70000000
+    Cup: 150
+    VariantType: 3
+    Name: Pot Hotspot
+    Reward: 5
+  - ID: 173
+    BrainrotType: 173
+    RarityType: 6
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 31000000
+    Money: 27000
+    SellPrice: 15500000
+    Cup: 150
+    VariantType: 0
+    Name: Los Tralaleritos
+    Reward: 4
+  - ID: 174
+    BrainrotType: 174
+    RarityType: 6
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 62000000
+    Money: 54000
+    SellPrice: 31000000
+    Cup: 150
+    VariantType: 1
+    Name: Los Tralaleritos
+    Reward: 4
+  - ID: 175
+    BrainrotType: 175
+    RarityType: 6
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 93000000
+    Money: 81000
+    SellPrice: 46500000
+    Cup: 150
+    VariantType: 2
+    Name: Los Tralaleritos
+    Reward: 5
+  - ID: 176
+    BrainrotType: 176
+    RarityType: 6
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 155000000
+    Money: 135000
+    SellPrice: 77500000
+    Cup: 150
+    VariantType: 3
+    Name: Los Tralaleritos
+    Reward: 5
+  - ID: 177
+    BrainrotType: 177
+    RarityType: 6
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 34000000
+    Money: 31000
+    SellPrice: 17000000
+    Cup: 150
+    VariantType: 0
+    Name: Las Tralaleritas
+    Reward: 4
+  - ID: 178
+    BrainrotType: 178
+    RarityType: 6
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 68000000
+    Money: 62000
+    SellPrice: 34000000
+    Cup: 150
+    VariantType: 1
+    Name: Las Tralaleritas
+    Reward: 4
+  - ID: 179
+    BrainrotType: 179
+    RarityType: 6
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 102000000
+    Money: 93000
+    SellPrice: 51000000
+    Cup: 150
+    VariantType: 2
+    Name: Las Tralaleritas
+    Reward: 5
+  - ID: 180
+    BrainrotType: 180
+    RarityType: 6
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 170000000
+    Money: 155000
+    SellPrice: 85000000
+    Cup: 150
+    VariantType: 3
+    Name: Las Tralaleritas
+    Reward: 5
+  - ID: 181
+    BrainrotType: 181
+    RarityType: 6
+    UnlockType: 2
+    Rate: 2
+    BuyCost: 36000000
+    Money: 35000
+    SellPrice: 18000000
+    Cup: 150
+    VariantType: 0
+    Name: LaGrande Combinasion
+    Reward: 4
+  - ID: 182
+    BrainrotType: 182
+    RarityType: 6
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 72000000
+    Money: 70000
+    SellPrice: 36000000
+    Cup: 150
+    VariantType: 1
+    Name: LaGrande Combinasion
+    Reward: 4
+  - ID: 183
+    BrainrotType: 183
+    RarityType: 6
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 108000000
+    Money: 105000
+    SellPrice: 54000000
+    Cup: 150
+    VariantType: 2
+    Name: LaGrande Combinasion
+    Reward: 5
+  - ID: 184
+    BrainrotType: 184
+    RarityType: 6
+    UnlockType: 2
+    Rate: 1
+    BuyCost: 180000000
+    Money: 175000
+    SellPrice: 90000000
+    Cup: 150
+    VariantType: 3
+    Name: LaGrande Combinasion
+    Reward: 5
