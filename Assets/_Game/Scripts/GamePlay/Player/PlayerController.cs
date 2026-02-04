@@ -5,6 +5,7 @@ using Sirenix.OdinInspector;
 using System;
 using UnityEngine;
 using Cysharp.Text;
+using UnityEngine.Serialization;
 
 namespace Game.Player
 {
@@ -19,6 +20,7 @@ namespace Game.Player
         [SerializeField] private CameraController cameraController;
         [SerializeField] private Animator _animator;
         [SerializeField] private Transform checkGround;
+        [SerializeField] private Transform checkAutoJump;
         [SerializeField] private CharacterCarryController carryController;
         [SerializeField] private CharacterInteractDetector interactDetector;
         [SerializeField] private CharacterEvents events;
@@ -29,9 +31,10 @@ namespace Game.Player
         [SerializeField] private PlayerFitoutManager fitoutManager;
         [SerializeField] private HouseController myHouse;
         [SerializeField] private GameObject smokeEffect;
-
+        [SerializeField] private CharacterClimbDetector _climbDetector;
+        
         [Header("Movement")]
-        public float MoveSpeed = 6f;
+        public float BaseSpeed = 6f;
         public float SprintSpeed = 20f;
         public float RotationSmoothTime = 0.12f;
         public float SpeedChangeRate = 10f;
@@ -52,8 +55,10 @@ namespace Game.Player
         public float AttackDelay = 0.3f;
         public Transform OriginAttack;
 
+        [Header(("Climb"))] public float ClimbSpeed = 4f;
+            
         [Header("Carry Strength")]
-        [SerializeField] private float baseStrength = 30f;
+        [SerializeField] private float baseStrength = 40f;
         [SerializeField] private float logFactor = 25f;
         [SerializeField] private float linearFactor = 4.0f;
         [SerializeField] private float minMultiplier = 0.3f;
@@ -62,7 +67,9 @@ namespace Game.Player
         #region private + public ref
         private CharacterCarryStrength carryStrength;
         private CharacterController _controller;
-
+        private SpeedLevelSystem speedLevelSystem;
+        
+        [ShowInInspector, ReadOnly]
         private float _speed;
         private float _rotationVelocity;
 
@@ -81,17 +88,19 @@ namespace Game.Player
         private InGameUI inGameUI;
         private TutorialManager tutorialManager;
 
+        public CharacterClimbDetector ClimbDetector => _climbDetector;
         public PlayerBuffStats BuffStats { get; private set; }
         public PlayerStateMachine PlayerFSM { get; protected set; }
         public PlayerActionController ActionController { get; private set; }
         public PlayerInputHandler Input => input;
         public float VerticalVelocity => _verticalVelocity;
         public CharacterCarryController CarryController => carryController;
-        StateMachine ICharacterActor.FSM => PlayerFSM;
+        StateMachine ICharacterActor.Fsm => PlayerFSM;
         public CharacterEvents Events => events;
         public CharacterInteractDetector InteractDetector => interactDetector;
         public PlayerHitReaction HitReaction => hitReaction;
         public PlayerWeaponManager WeaponManager => weaponManager;
+        public Transform Transform => transform;
         public bool CanAttack { get; set; } = true;
         public string OwnerId => id;
         public BrainrotController CurrentBrainrot => carryController.CurrentBrainrot;
@@ -102,6 +111,7 @@ namespace Game.Player
         public bool IsSell { get; protected set; } = false;
         public bool IsPlayer { get; set; }
         public ActorZone CurrentActorZone { get; set; }
+        public CharacterController CharacterController => _controller;
         public Transform MyHouse => myHouse.transform;
         public GameObject SmokeEffect => smokeEffect;
         public bool IsPlayerHome => true;
@@ -140,9 +150,11 @@ namespace Game.Player
             ActionController = new PlayerActionController(this, _animator);
             intentResolver = new PlayerIntentResolver(this, input);
             carryStrength = new CharacterCarryStrength(PlayerData.StrengthLevel, baseStrength, logFactor, linearFactor, minMultiplier);
+            speedLevelSystem = new SpeedLevelSystem(PlayerData.SpeedLevel, BaseSpeed);
             BuffStats = new PlayerBuffStats();
 
             GameManager.Instance.OnChangeStrengthLevel += ChangeStrengthLevel;
+            GameManager.Instance.OnChangeSpeedLevel += ChangeSpeedLevel;
             GameManager.Instance.OnEquipInventory += UpdateEquipInventory;
             GameManager.Instance.OnEquipOutfit += UpdateEquipFitout;
             GameManager.Instance.OnBuffCoin += HandleBuffCoin;
@@ -203,7 +215,14 @@ namespace Game.Player
         {
             ApplyGravity();
         }
+        
+        public void TickClimb(Vector3 ladderUp, float inputY)
+        {
+            Vector3 climbMove = inputY * ladderUp * ClimbSpeed * Time.deltaTime;
 
+            _controller.Move(climbMove);
+        }
+        
         #endregion
 
         #region ===== INTERNAL LOGIC =====
@@ -224,14 +243,13 @@ namespace Game.Player
         public bool CheckAutoJump(out RaycastHit hit)
         {
             return Physics.SphereCast(
-                checkGround.position,
+                checkAutoJump.position,
                 GroundedRadius,
                 transform.forward,
                 out hit,
                 castDistance,
                 GroundLayers,
                 QueryTriggerInteraction.Ignore);
-
         }
         
 #if UNITY_EDITOR        
@@ -239,6 +257,9 @@ namespace Game.Player
         {
             Gizmos.color = Color.blue;
             Gizmos.DrawWireSphere(checkGround.position, GroundedRadius);
+            
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(checkAutoJump.position, GroundedRadius);
         }
 #endif
 
@@ -255,9 +276,9 @@ namespace Game.Player
 
         private void MoveNormal(Vector2 moveInput, bool sprint, bool analogMovement)
         {
-            float baseSpeed = sprint ? SprintSpeed : MoveSpeed;
-            float targetSpeed = baseSpeed * _carryMultiplier * BuffStats.MoveSpeedMultiplier;
-
+            float speed = sprint ? SprintSpeed : speedLevelSystem.GetSpeed();
+            float targetSpeed = speed * _carryMultiplier * BuffStats.MoveSpeedMultiplier;
+            
             if (moveInput == Vector2.zero)
                 targetSpeed = 0f;
 
@@ -268,7 +289,7 @@ namespace Game.Player
             ).magnitude;
 
             float inputMagnitude = analogMovement ? moveInput.magnitude : 1f;
-
+ 
             _speed = Mathf.Lerp(
                 currentSpeed,
                 targetSpeed * inputMagnitude,
@@ -362,9 +383,9 @@ namespace Game.Player
         #region Can Input
         public bool CanHold()
         {
-            if (PlayerFSM.CurrentState == PlayerFSM.HitState)
+            if (PlayerFSM.CurrentState == PlayerFSM.HitState || PlayerFSM.CurrentState == PlayerFSM.ClimbState)
                 return false;
-
+            
             var brainrot = interactDetector.CurrentTarget;
             if (brainrot == null)
                 return false;
@@ -380,7 +401,7 @@ namespace Game.Player
 
         public bool CanDrop()
         {
-            if (PlayerFSM.CurrentState == PlayerFSM.HitState)
+            if (PlayerFSM.CurrentState == PlayerFSM.HitState || PlayerFSM.CurrentState == PlayerFSM.ClimbState)
                 return false;
 
             if (!carryController.HasBrainrot)
@@ -392,7 +413,7 @@ namespace Game.Player
 
         public bool CanSell()
         {
-            if (PlayerFSM.CurrentState == PlayerFSM.HitState)
+            if (PlayerFSM.CurrentState == PlayerFSM.HitState || PlayerFSM.CurrentState == PlayerFSM.ClimbState)
                 return false;
 
             if (currentSellSlot != null && !IsSell)
@@ -641,7 +662,12 @@ namespace Game.Player
         {
             carryStrength.UpdateLevel(strength);
         }
-
+        
+        private void ChangeSpeedLevel(int speedLevel)
+        {
+            speedLevelSystem.LevelUp();
+        }
+        
         private void UpdateEquipInventory(InventoryDataSO dataSO, bool isRequipment)
         {
             switch (dataSO.Type)

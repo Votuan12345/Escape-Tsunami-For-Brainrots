@@ -413,7 +413,7 @@ GameObject:
   - component: {fileID: 5553449991950012880}
   - component: {fileID: 6042582533561349562}
   - component: {fileID: 6719348857297075017}
-  m_Layer: 11
+  m_Layer: 10
   m_Name: NPC
   m_TagString: NPC
   m_Icon: {fileID: 0}
@@ -536,13 +536,12 @@ MonoBehaviour:
   hitReaction: {fileID: 6719348857297075017}
   npcWeaponManager: {fileID: 696804950143195153}
   attackController: {fileID: 110146164743012068}
-  dumpRegistry: {fileID: 0}
   wanderPointManager: {fileID: 0}
   fitoutManager: {fileID: 464687395666834430}
   moveSpeed: 10
   rotateSpeed: 10
   reachDistance: 0.5
-  baseStrength: 30
+  baseStrength: 40
   logFactor: 25
   linearFactor: 4
   minMultiplier: 0.3
@@ -551,7 +550,7 @@ MonoBehaviour:
   scanInterval: 0.2
   targetLayer:
     serializedVersion: 2
-    m_Bits: 2560
+    m_Bits: 512
 --- !u!114 &5553449991950012880
 MonoBehaviour:
   m_ObjectHideFlags: 0

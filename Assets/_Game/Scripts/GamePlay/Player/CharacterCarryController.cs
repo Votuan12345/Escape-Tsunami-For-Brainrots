@@ -17,7 +17,7 @@ public class CharacterCarryController : MonoBehaviour
     {
         this.actor = actor;
 
-        isPlayer = actor.transform.CompareTag(GameConst.PlayerTag);
+        isPlayer = actor.Transform.CompareTag(GameConst.PlayerTag);
 
         actor.Events.OnHoldBrainron += Pick;
         actor.Events.OnDropBrainron += Drop;
@@ -48,7 +48,7 @@ public class CharacterCarryController : MonoBehaviour
         }
 
         _currentBrainrot = target;
-        target.Pick(actor.transform, carryPoint, isPlayer);
+        target.Pick(actor.Transform, carryPoint, isPlayer);
 
         OnPicked?.Invoke(target);
     }
@@ -58,7 +58,7 @@ public class CharacterCarryController : MonoBehaviour
         if (!HasBrainrot) return;
 
         var dropped = _currentBrainrot;
-        _currentBrainrot.Drop();
+        _currentBrainrot.Drop(actor);
         _currentBrainrot = null;
 
         OnDropped?.Invoke(dropped);

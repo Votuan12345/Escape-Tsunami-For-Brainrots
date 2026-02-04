@@ -6,10 +6,10 @@ public class CharacterAttackController : MonoBehaviour
     [SerializeField] protected float VerticalForce = 30f;
 
     protected AttackExecutor attack;
-    protected IHouseOwnerActor actor;
+    protected ICharacterActor actor;
     protected Transform actorTransform;
 
-    public virtual void Init(IHouseOwnerActor actor, Transform actorTransform)
+    public virtual void Init(ICharacterActor actor, Transform actorTransform)
     {
         this.actor = actor;
         this.actorTransform = actorTransform;

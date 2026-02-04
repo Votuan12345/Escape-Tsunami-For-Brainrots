@@ -1,3 +1,4 @@
+using UnityEngine;
 
 public class PlayerFallState : PlayerBaseState
 {
@@ -21,9 +22,23 @@ public class PlayerFallState : PlayerBaseState
             player.Input.AnalogMovement
         );
 
+        Vector2 move = player.Input.Move;
+        
+        if (move.y > 0.1f)
+        {
+            if (player.ClimbDetector.TryDetectClimb(
+                    player.transform,
+                    out var info))
+            {
+                sm.ClimbState.SetClimbInfo(info);
+                sm.ChangeState(sm.ClimbState);
+                return;
+            }
+        }
+        
         if (player.Grounded)
         {
-            if(player.Input.Move.sqrMagnitude > 0.01f)
+            if(move.sqrMagnitude > 0.01f)
             {
                 sm.ChangeState(sm.RunState);
             }

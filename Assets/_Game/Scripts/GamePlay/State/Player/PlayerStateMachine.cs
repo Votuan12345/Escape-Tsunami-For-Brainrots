@@ -9,7 +9,8 @@ public class PlayerStateMachine : StateMachine
     public readonly PlayerJumpState JumpState;
     public readonly PlayerFallState FallState;
     public readonly PlayerHitState HitState;
-
+    public readonly PlayerClimbState ClimbState;
+    
     public readonly PlayerController player;
     public readonly Animator animator;
 
@@ -23,5 +24,6 @@ public class PlayerStateMachine : StateMachine
         JumpState = new PlayerJumpState(this);
         FallState = new PlayerFallState(this);
         HitState = new PlayerHitState(this);
+        ClimbState = new PlayerClimbState(this);
     }
 }

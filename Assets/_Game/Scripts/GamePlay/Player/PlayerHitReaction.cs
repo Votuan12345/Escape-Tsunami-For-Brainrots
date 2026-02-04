@@ -23,6 +23,11 @@ public class PlayerHitReaction : MonoBehaviour, IHitReceiver
 
     public void ApplyHit(HitInfo hit)
     {
+        if(player.PlayerFSM.CurrentState == player.PlayerFSM.HitState)
+        {
+            return;
+        }
+        
         Vector3 dir = hit.AttackDirection;
         dir.y = 0f;
         dir.Normalize();

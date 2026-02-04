@@ -5,7 +5,6 @@ public enum CharacterIntent
     Hold,
     Drop,
     Sell,
-    ReturnToMap
 }
 
 public struct CharacterIntentData

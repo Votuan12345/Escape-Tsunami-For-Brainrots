@@ -5,7 +5,7 @@ public class PlayerAttackController : CharacterAttackController
     private PlayerAttackExecutor playerAttack;
     public IConeAttackSource CurrentConeSource => playerAttack?.CurrentSource;
 
-    public override void Init(IHouseOwnerActor actor, Transform actorTransform)
+    public override void Init(ICharacterActor actor, Transform actorTransform)
     {
         base.Init(actor, actorTransform);
         playerAttack = new PlayerAttackExecutor(actorTransform);

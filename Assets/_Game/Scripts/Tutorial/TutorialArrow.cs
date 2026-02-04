@@ -9,9 +9,9 @@ public class TutorialArrow : MonoBehaviour
     [SerializeField] private GameObject arrowPrefab;
 
     [Header("Settings")]
-    [SerializeField] private float spacing = 1.5f;
+    [SerializeField] private float spacing = 0.8f;
     [SerializeField] private float heightOffset = 0.3f;
-    [SerializeField] private float arrowScale = 0.4f;
+    [SerializeField] private float arrowScale = 0.25f;
     [SerializeField] private int maxArrowCount = 30;
     [SerializeField] private float stopDistance = 0.5f;
 

@@ -5,7 +5,7 @@ public class NpcChaseCombatState : NpcChaseBaseState
     public NpcChaseCombatState(NpcStateMachine sm) : base(sm) { }
 
     protected override Transform GetTargetTransform()
-        => npc.Blackboard.CombatTarget?.transform;
+        => npc.Blackboard.CombatTarget?.Transform;
 
     protected override bool CanChase()
         => npc.Blackboard.CombatTarget != null;

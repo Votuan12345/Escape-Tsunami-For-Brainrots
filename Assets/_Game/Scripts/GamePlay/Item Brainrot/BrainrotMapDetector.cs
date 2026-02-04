@@ -16,27 +16,29 @@ public class BrainrotMapDetector : MonoBehaviour
         this.zoneCounter = zoneCounter;
     }
 
+    // out map
     private void OnTriggerEnter(Collider other)
     {
-        if (!other.CompareTag(GameConst.MapZoneTag)) return;
+        if (!other.CompareTag(GameConst.OutMapTag)) return;
 
         zoneCounter++;
         if (zoneCounter == 1)
         {
-            brainrot.OnEnterMap();
+            brainrot.OnExitMap();
         }
         else zoneCounter = 1;
     }
 
+    // in map
     private void OnTriggerExit(Collider other)
     {
-        if (!other.CompareTag(GameConst.MapZoneTag)) return;
+        if (!other.CompareTag(GameConst.OutMapTag)) return;
 
         zoneCounter--;
         if (zoneCounter <= 0)
         {
             zoneCounter = 0;
-            brainrot.OnExitMap();
+            brainrot.OnEnterMap();
         }
     }
 }

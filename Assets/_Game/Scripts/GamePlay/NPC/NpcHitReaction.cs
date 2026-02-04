@@ -24,9 +24,14 @@ public class NpcHitReaction : MonoBehaviour, IHitReceiver
 
     public void ApplyHit(HitInfo hit)
     {
+        if(npc.FSM.CurrentState == npc.FSM.HitState)
+        {
+            return;
+        }
+        
         if(hit.Attacker != null)
         {
-            if (hit.Attacker.IsPlayerHome)
+            if (hit.Attacker.IsPlayer)
             {
                 AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxHit);
             }

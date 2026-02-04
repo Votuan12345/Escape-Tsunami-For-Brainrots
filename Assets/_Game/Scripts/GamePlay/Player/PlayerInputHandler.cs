@@ -31,6 +31,8 @@ namespace Game.Input
         public FloatingJoystick MoveJoystick;
 
         private Vector2 _swipeLook;
+        
+        [ShowInInspector]
         private bool IsMobileBuild;
         private LeanFinger _lookFinger;
         private bool _canSwipeLook;

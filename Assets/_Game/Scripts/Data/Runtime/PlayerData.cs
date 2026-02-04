@@ -12,7 +12,7 @@ public class PlayerData
 
     [SerializeField] private int money;
     [SerializeField] private int strengthLevel;
-
+    [SerializeField] private int speedLevel;
     [SerializeField] private int cup;
 
     [SerializeField] private List<string> brainrotsCollected;
@@ -31,6 +31,12 @@ public class PlayerData
     public string EquippedOutfitId => equippedOutfitId;
     public bool TutorialPickupBrainrotDone { get => tutorialPickupBrainrotDone; set => tutorialPickupBrainrotDone = value; }
 
+    public int SpeedLevel
+    {
+        get => speedLevel;
+        set => speedLevel = value;
+    }
+
     public PlayerData()
     {
         money = 0;
@@ -41,7 +47,8 @@ public class PlayerData
         isVibrateOn = true;
         equippedOutfitId = "";
         tutorialPickupBrainrotDone = false;
-
+        speedLevel = 1;
+        
         brainrotsCollected = new List<string>();
         equippedInventories = new List<EquippedInventory>();
     }
@@ -63,7 +70,12 @@ public class PlayerData
     {
         strengthLevel = Mathf.Max(1, value);
     }
-
+    
+    public void SetSpeedLevel(int value)
+    {
+        speedLevel = Mathf.Max(1, value);
+    }
+    
     public void SetMoney(int value)
     {
         money = Mathf.Max(0, value);

@@ -58,7 +58,7 @@ public class NpcCombatScanner
             if (!IsValidTarget(actor))
                 continue;
 
-            float sqrDist = (actor.transform.position - npc.transform.position).sqrMagnitude;
+            float sqrDist = (actor.Transform.position - npc.transform.position).sqrMagnitude;
             if (sqrDist < bestSqrDist)
             {
                 bestSqrDist = sqrDist;
@@ -77,7 +77,7 @@ public class NpcCombatScanner
         if (actor == null)
             return false;
 
-        if (actor.transform == npc.transform)
+        if (actor.Transform == npc.transform)
             return false;
 
         if (actor.CurrentActorZone == ActorZone.HouseInterior)

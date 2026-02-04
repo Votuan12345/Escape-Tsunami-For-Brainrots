@@ -19,7 +19,8 @@ public class GameManager : Singleton<GameManager>
     public event Action<InventoryDataSO, bool> OnEquipInventory;
     public event Action<string> OnEquipOutfit;
     public event Action<float, bool> OnBuffCoin;
-
+    public event Action<int> OnChangeSpeedLevel;
+    
     public TutorialManager TutorialManager => tutorialManager;
     public VibrationManager VibrationManager => vibrationManager;
     public RankingManager RankingManager => rankingManager;
@@ -29,7 +30,7 @@ public class GameManager : Singleton<GameManager>
     protected override void Awake()
     {
         base.Awake();
-        GameLogger.EnableLogging = false;
+        GameLogger.EnableLogging = true;
     }
 
     private void Start()
@@ -98,7 +99,7 @@ public class GameManager : Singleton<GameManager>
             playerData.UnequipInventory(config.Type);
         }
 
-        if(config.Type == InventoryType.Weapon)
+        if (config.Type == InventoryType.Weapon)
         {
             UIManager.Instance.InGameUI.EnableAttackButton(isRequipment);
         }

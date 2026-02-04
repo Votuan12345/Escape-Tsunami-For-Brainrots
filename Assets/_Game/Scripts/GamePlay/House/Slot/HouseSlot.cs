@@ -10,7 +10,6 @@ public class HouseSlot : MonoBehaviour
     [SerializeField] private Transform brainrotPoint;
     [SerializeField] private bool isReverse;
     [SerializeField] private HouseSlotMoneyView moneyView;
-    [SerializeField] private HouseSlotAdsUnlock slotAdsUnlock;
 
     [Header("Runtime")]
     [SerializeField, ReadOnly] private HouseSlotState state = HouseSlotState.Locked;
@@ -33,7 +32,7 @@ public class HouseSlot : MonoBehaviour
     public BrainrotController CurrentBrainrot { get; private set; }
 
         // ===== Events =====
-    public event Action<HouseSlot> OnUnlocked;
+    //public event Action<HouseSlot> OnUnlocked;
     public event Action<HouseSlot> OnBrainrotPlaced;
     public event Action<HouseSlot> OnBrainrotRemoved;
 
@@ -53,7 +52,6 @@ public class HouseSlot : MonoBehaviour
         }
 
         moneyView.Init(this, CurrentBrainrot);
-        slotAdsUnlock?.ShowLockIcon(!IsUnlocked);
     }
 
     #region Unlock
@@ -65,8 +63,6 @@ public class HouseSlot : MonoBehaviour
 
         state = HouseSlotState.Empty;
         SlotData.State = state;
-
-        OnUnlocked?.Invoke(this);
     }
 
     #endregion

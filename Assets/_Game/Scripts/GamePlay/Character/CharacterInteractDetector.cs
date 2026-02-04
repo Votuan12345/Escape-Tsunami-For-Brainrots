@@ -54,7 +54,7 @@ public class CharacterInteractDetector : MonoBehaviour
 
         _currentTarget = brainrot;
 
-        if (actor.transform.CompareTag(GameConst.PlayerTag))
+        if (actor.Transform.CompareTag(GameConst.PlayerTag))
         {
             _currentTarget.Pickup.ShowEffect(true);
         }
@@ -65,7 +65,7 @@ public class CharacterInteractDetector : MonoBehaviour
         if (_currentTarget == null)
             return;
 
-        if (actor.transform.CompareTag(GameConst.PlayerTag))
+        if (actor.Transform.CompareTag(GameConst.PlayerTag))
         {
             _currentTarget.Pickup.ShowEffect(false);
         }

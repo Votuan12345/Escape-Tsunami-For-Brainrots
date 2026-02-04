@@ -3,11 +3,11 @@ using UnityEngine;
 public interface ICharacterActor
 {
     bool IsPlayer { get; set; }
-    Transform transform { get; }
+    Transform Transform { get; }
     bool CanAttack { get; set; }
     ActorZone CurrentActorZone { get; set; }
     CharacterCarryController CarryController { get; }
-    StateMachine FSM { get; }
+    StateMachine Fsm { get; }
     CharacterInteractDetector InteractDetector { get; }
     void ResetAttack();
     CharacterActionController ActionController { get; }

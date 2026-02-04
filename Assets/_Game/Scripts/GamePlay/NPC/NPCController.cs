@@ -22,17 +22,16 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
     [SerializeField] private NpcHitReaction hitReaction;
     [SerializeField] private NpcWeaponManager npcWeaponManager;
     [SerializeField] private CharacterAttackController attackController;
-    [SerializeField] private BrainrotDumpRegistry dumpRegistry;
     [SerializeField] private WanderPointManager wanderPointManager;
     [SerializeField] private NpcFitoutManager fitoutManager;
 
     [Header("Move")]
-    [SerializeField] private float moveSpeed = 10f;
+    [SerializeField] private float baseSpeed = 6f;
     [SerializeField] private float rotateSpeed = 10f;
     [SerializeField] private float reachDistance = 0.5f;
 
     [Header("Strength")]
-    [SerializeField] private float baseStrength = 30f;
+    [SerializeField] private float baseStrength = 40f;
     [SerializeField] private float logFactor = 25f;
     [SerializeField] private float linearFactor = 4.0f;
     [SerializeField] private float minMultiplier = 0.3f;
@@ -48,10 +47,13 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
     #endregion
 
     #region private, Ref Public
+    private CharacterCarryStrength carryStrength;
+    private SpeedLevelSystem speedLevelSystem;
+    
     public float CarryMultiplier { get; private set; } = 1f;
 
     public WanderPointManager WanderPointManager => wanderPointManager;
-    private CharacterCarryStrength carryStrength;
+
     public NpcStateMachine FSM { get; private set; }
     public NpcActionController ActionController { get; private set; }
     public NpcBrain Brain { get; private set; }
@@ -63,12 +65,11 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
     public bool CanAttack { get; set; } = true;
     public CharacterInteractDetector InteractDetector => interactDetector;
     public CharacterEvents Events => events;
-    StateMachine ICharacterActor.FSM => FSM;
+    StateMachine ICharacterActor.Fsm => FSM;
     public NpcMovementController Movement => movement;
     public string OwnerId => id;
     CharacterActionController ICharacterActor.ActionController => ActionController;
     public AttackTrigger AttackTrigger { get; set; }
-    public BrainrotDumpRegistry DumpRegistry => dumpRegistry; 
     public HouseSlot CurrentSellSlot => currentSellSlot;
     public NpcHitReaction HitReaction => hitReaction;
     public CharacterAttackController AttackController => attackController;
@@ -77,7 +78,8 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
     public ActorZone CurrentActorZone { get ; set; }
     public NpcCombatScanner CombatScanner { get; private set; }
     public bool IsPlayerHome => false;
-
+    public Transform Transform => transform;
+    
     private HouseSlot currentStealSlot;
     private HouseSlot currentSellSlot;
     private NpcIntentResolver intentResolver;
@@ -119,10 +121,11 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
         hitReaction.Init(this, rb);
 
         carryStrength = new CharacterCarryStrength(playerData.StrengthLevel, baseStrength, logFactor, linearFactor, minMultiplier);
-
+        speedLevelSystem = new SpeedLevelSystem(1, baseSpeed);
+        
         GameManager.Instance.OnChangeStrengthLevel += ChangeStrengthLevel;
 
-        movement.Init(moveSpeed, reachDistance, rotateSpeed);
+        movement.Init(speedLevelSystem.GetSpeed(), reachDistance, rotateSpeed);
         events.Init(this);
 
         npcWeaponManager.Init(this);
@@ -185,13 +188,13 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
     public void SetCarryMultiplier(float weight)
     {
         CarryMultiplier = carryStrength.CalculateMultiplier(weight);
-        movement.SetMoveSpeed(moveSpeed * CarryMultiplier);
+        movement.SetMoveSpeed(speedLevelSystem.GetSpeed() * CarryMultiplier);
     }
 
     public void ClearCarryMultiplier()
     {
         CarryMultiplier = 1f;
-        movement.SetMoveSpeed(moveSpeed);
+        movement.SetMoveSpeed(speedLevelSystem.GetSpeed());
     }
     #endregion
 

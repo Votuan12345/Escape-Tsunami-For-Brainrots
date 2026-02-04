@@ -4,7 +4,6 @@ public class NpcActionController : CharacterActionController
 {
     public readonly NpcHoldBrainrotAction holdBrainrotAction;
     public readonly NpcDropBrainrotAction dropBrainrotAction;
-    public readonly ReturnBrainrotToMapAction returnMapAction;
 
     private readonly NpcController npc;
 
@@ -15,7 +14,6 @@ public class NpcActionController : CharacterActionController
 
         holdBrainrotAction = new NpcHoldBrainrotAction(npc, this, animator);
         dropBrainrotAction = new NpcDropBrainrotAction(npc, this, animator);
-        returnMapAction = new ReturnBrainrotToMapAction(npc, this, animator);
     }
 
     public void HandleIntent(CharacterIntentData intent)
@@ -29,10 +27,6 @@ public class NpcActionController : CharacterActionController
             case CharacterIntent.Drop:
                 EndCurrent();
                 TryStart(dropBrainrotAction);
-                break;
-
-            case CharacterIntent.ReturnToMap:
-                TryStart(returnMapAction);
                 break;
         }
     }

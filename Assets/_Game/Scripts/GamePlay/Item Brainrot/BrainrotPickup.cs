@@ -6,7 +6,7 @@ public class BrainrotPickup : MonoBehaviour
 {
     [Header("Noise")]
     [ShowInInspector, ReadOnly] private float wakeRadius;
-
+    
     private Transform barinrotOriginParent;
     private HighlightEffect effect;
     private BrainrotController brainrot;
@@ -48,7 +48,7 @@ public class BrainrotPickup : MonoBehaviour
         brainrot.transform.localRotation = Quaternion.identity;
     }
 
-    public void Detach()
+    public void Detach(ICharacterActor actor)
     {
         brainrot.transform.SetParent(barinrotOriginParent);
         brainrot.transform.localPosition = new Vector3(
@@ -57,8 +57,7 @@ public class BrainrotPickup : MonoBehaviour
             brainrot.transform.localPosition.z
         );
         
-        var pos = brainrot.transform.position;
-        pos.y = barinrotOriginParent.position.y;
+        var pos = actor.Transform.position;
         brainrot.transform.position = pos;
 
         EnableCollider(true);

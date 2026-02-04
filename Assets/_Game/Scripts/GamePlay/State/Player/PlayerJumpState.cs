@@ -23,6 +23,19 @@ public class PlayerJumpState : PlayerBaseState
         player.TickGravity();
 
         Vector2 move = player.Input.Move;
+        
+        if (move.y > 0.1f)
+        {
+            if (player.ClimbDetector.TryDetectClimb(
+                    player.transform,
+                    out var info))
+            {
+                sm.ClimbState.SetClimbInfo(info);
+                sm.ChangeState(sm.ClimbState);
+                return;
+            }
+        }
+        
         player.TickMove(move, false, player.Input.AnalogMovement);
 
         if (player.VerticalVelocity < 0 && !player.Grounded)

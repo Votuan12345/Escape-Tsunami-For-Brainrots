@@ -15,7 +15,6 @@ public class NpcBlackboard
     // === Targets ===
     public BrainrotController TargetOutsideBrainrot { get; private set; }
     public Vector3? TargetDropOutsidePoint { get; private set; }
-    public BrainrotDumpPoint TargetDumpPoint { get; set; }
     public HouseSlot TargetSellSlot {  get; private set; }
 
     // === Flags ===
@@ -66,7 +65,6 @@ public class NpcBlackboard
     {
         TargetOutsideBrainrot = null;
         TargetDropOutsidePoint = null;
-        TargetDumpPoint = null;
         TargetSellSlot = null;
     }
 

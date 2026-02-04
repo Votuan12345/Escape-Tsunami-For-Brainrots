@@ -26,7 +26,6 @@ public class BrainrotController : MonoBehaviour
     public BrainrotLifetime Lifetime { get; private set; }
     public BrainrotSlotBinder SlotBinder { get; private set; }
     public BrainrotCarryable Carryable { get; private set; }
-    public BrainrotDumpPoint DumpPoint { get; private set; }
     public HouseController OriginHouse { get; private set; }
     public HouseSlot LastSlot { get; private set; }
     public Collider Collider => _collider;
@@ -113,7 +112,7 @@ public class BrainrotController : MonoBehaviour
 
         View.ResetView();
         Pickup.ResetPickup(true);
-        MapDetector.ResetMapDetector(1);
+        MapDetector.ResetMapDetector(0);
 
         FSM.ChangeState(FSM.WorldIdleState, true);
     }
@@ -133,7 +132,6 @@ public class BrainrotController : MonoBehaviour
 
         OriginHouse = slot.House;
         LastSlot = slot;
-        DumpPoint = null;
 
         Money.Reset(BrainrotDataSO.MoneyPerSecond);
         Money.SetCurrentMoney(slotData.GeneratedMoney);
@@ -146,7 +144,7 @@ public class BrainrotController : MonoBehaviour
 
         View.ResetView();
         Pickup.ResetPickup(false);
-        MapDetector.ResetMapDetector(0);
+        MapDetector.ResetMapDetector(1);
 
         SlotBinder.Attach(
             slot.BrainrotPoint,
@@ -173,7 +171,6 @@ public class BrainrotController : MonoBehaviour
 
         OriginHouse = null;
         LastSlot = null;
-        DumpPoint = null;
 
         // ===== DISABLE SYSTEMS =====
         Lifetime.Reset(BrainrotDataSO.LifeTimeSeconds);
@@ -182,7 +179,7 @@ public class BrainrotController : MonoBehaviour
         Carryable.Reset(BrainrotDataSO.Rarity);
         Ownership.Reset();
         Pickup.ResetPickup(false);
-        MapDetector.ResetMapDetector(0);
+        MapDetector.ResetMapDetector(1);
 
         Events.Reset();
 
@@ -227,33 +224,14 @@ public class BrainrotController : MonoBehaviour
 
         FSM.ChangeState(FSM.CarriedState);
         Events.OnPick?.Invoke(this);
-
-        if (DumpPoint != null)
-        {
-            DumpPoint.ResetBrainrotDropped();
-            DumpPoint = null;
-        }
     }
 
-    public void Drop()
+    public void Drop(ICharacterActor actor)
     {
-        Carryable.Drop();
-        Pickup.Detach();
-
-        FSM.ChangeState(FSM.DroppedState);
-    }
-
-    public void ReturnToMap(BrainrotDumpPoint brainrotDump)
-    {
-        this.DumpPoint = brainrotDump;
+        if(actor == null) return;
         
-        IsSecured = false;
-
-        OriginHouse = null;
-        LastSlot = null;
-
         Carryable.Drop();
-        Pickup.Detach();
+        Pickup.Detach(actor);
 
         FSM.ChangeState(FSM.DroppedState);
     }
@@ -321,12 +299,6 @@ public class BrainrotController : MonoBehaviour
             Events.OnRemovedFromSpawn?.Invoke(this);
         }
 
-        if (DumpPoint != null)
-        {
-            DumpPoint.ResetBrainrotDropped();
-            DumpPoint = null;
-        }
-
         Events.OnInvalidated?.Invoke(this);
 
         despawnTween?.Kill();
@@ -354,7 +326,6 @@ public class BrainrotController : MonoBehaviour
 
         OriginHouse = null;
         LastSlot = null;
-        DumpPoint = null;
     }
 
     #region Optimizer

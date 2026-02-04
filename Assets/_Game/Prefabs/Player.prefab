@@ -45,6 +45,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   carryPoint: {fileID: 3215833666658971122}
+--- !u!1 &979780231434496475
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7218728097020307408}
+  m_Layer: 7
+  m_Name: CheckAutoJump
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7218728097020307408
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 979780231434496475}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.896, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2520054462922580614}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1327739988729418109
 GameObject:
   m_ObjectHideFlags: 0
@@ -5436,7 +5467,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 301552898162696664}
+  - {fileID: 7218728097020307408}
   - {fileID: 4046148174176115822}
+  - {fileID: 5770684858106630904}
   - {fileID: 924816338524473815}
   - {fileID: 18281374532465177}
   - {fileID: 8830593006963093962}
@@ -5491,6 +5524,7 @@ MonoBehaviour:
   cameraController: {fileID: 0}
   _animator: {fileID: 3946369906027040830}
   checkGround: {fileID: 4046148174176115822}
+  checkAutoJump: {fileID: 7218728097020307408}
   carryController: {fileID: 5024062895580474555}
   interactDetector: {fileID: 2600524198676407330}
   events: {fileID: 1074286998450615622}
@@ -5501,12 +5535,13 @@ MonoBehaviour:
   fitoutManager: {fileID: 3469284561125873156}
   myHouse: {fileID: 0}
   smokeEffect: {fileID: 2805677506553974147}
-  MoveSpeed: 5
+  _climbDetector: {fileID: 3650292802353667858}
+  MoveSpeed: 6
   SprintSpeed: 20
   RotationSmoothTime: 0.12
   SpeedChangeRate: 10
   JumpHeight: 2.5
-  Gravity: -15
+  Gravity: -13
   JumpTimeout: 0.1
   FallTimeout: 0.15
   Grounded: 0
@@ -5517,7 +5552,8 @@ MonoBehaviour:
   castDistance: 0.15
   AttackDelay: 0.3
   OriginAttack: {fileID: 7670715615273086668}
-  baseStrength: 30
+  ClimbSpeed: 4
+  baseStrength: 40
   logFactor: 25
   linearFactor: 4
   minMultiplier: 0.3
@@ -5591,6 +5627,57 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2520054462922580614}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8886717612843109525
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5770684858106630904}
+  - component: {fileID: 3650292802353667858}
+  m_Layer: 7
+  m_Name: ClimbDetector
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5770684858106630904
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8886717612843109525}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.89, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2520054462922580614}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3650292802353667858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8886717612843109525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd806ddc8a9c1c24abde7418607052a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  origin: {fileID: 5770684858106630904}
+  checkDistance: 0.4
+  maxFacingAngle: 35
+  ladderLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  drawGizmos: 1
 --- !u!1001 &7140980243798918578
 PrefabInstance:
   m_ObjectHideFlags: 0

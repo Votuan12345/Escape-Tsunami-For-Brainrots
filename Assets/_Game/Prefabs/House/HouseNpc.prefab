@@ -180,7 +180,7 @@ GameObject:
   - component: {fileID: 4311821977380764523}
   m_Layer: 6
   m_Name: Ladder1
-  m_TagString: Untagged
+  m_TagString: Ladder
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -404,6 +404,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3440224853108877634}
+  - component: {fileID: 7252956511581467923}
   m_Layer: 0
   m_Name: HouseNpc
   m_TagString: PlayerHouse
@@ -428,6 +429,21 @@ Transform:
   - {fileID: 1608569571318080652}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7252956511581467923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3001114684224310084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbee79a7f9320884dbf5dafa66bb0be2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nameTxt: {fileID: 0}
+  slotManager: {fileID: 127098343497557057}
+  configSO: {fileID: 0}
 --- !u!1 &3536317938878494068
 GameObject:
   m_ObjectHideFlags: 0
@@ -437,7 +453,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3054306673889530920}
-  - component: {fileID: 7045744324961599611}
   - component: {fileID: 127098343497557057}
   m_Layer: 0
   m_Name: House
@@ -464,21 +479,6 @@ Transform:
   - {fileID: 8851830418391797073}
   m_Father: {fileID: 3440224853108877634}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7045744324961599611
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3536317938878494068}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dbee79a7f9320884dbf5dafa66bb0be2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  nameTxt: {fileID: 0}
-  slotManager: {fileID: 127098343497557057}
-  configSO: {fileID: 11400000, guid: 76865be4708d3514e9ade006df1b534d, type: 2}
 --- !u!114 &127098343497557057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -522,6 +522,11 @@ MonoBehaviour:
   - {fileID: 7579679021183919656}
   - {fileID: 920120510192362680}
   - {fileID: 6130795778132124559}
+  floors:
+  - {fileID: 4770765585761367651}
+  - {fileID: 3975954507236718762}
+  - {fileID: 3580427977575173873}
+  unlockAdsTrigger: {fileID: 0}
 --- !u!1 &3580427977575173873
 GameObject:
   m_ObjectHideFlags: 0
@@ -534,7 +539,7 @@ GameObject:
   - component: {fileID: 7268749995987044720}
   - component: {fileID: 2677980124649180749}
   - component: {fileID: 526067183366097728}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Floor3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -646,7 +651,7 @@ GameObject:
   - component: {fileID: 1690856783337253733}
   - component: {fileID: 8733313231330044440}
   - component: {fileID: 5761900581182407636}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Floor2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -887,7 +892,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1221264103277471496
 Transform:
@@ -918,12 +923,12 @@ GameObject:
   - component: {fileID: 8355437448981513775}
   - component: {fileID: 1846377487375045350}
   - component: {fileID: 13632001007074156}
-  m_Layer: 6
+  m_Layer: 8
   m_Name: san_tang_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &7720978943384876410
 Transform:
@@ -1225,6 +1230,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1608569571318080652}
   - component: {fileID: 6070757910725239366}
+  - component: {fileID: 8489601887082891161}
   m_Layer: 0
   m_Name: HouseTrigger
   m_TagString: Untagged
@@ -1268,6 +1274,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 11.5, y: 11, z: 10}
   m_Center: {x: 0, y: 0.75178254, z: -0.0057287216}
+--- !u!114 &8489601887082891161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7833366187053037452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52ad547d1a43f6f4e858cb2279838d7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  slotManager: {fileID: 127098343497557057}
 --- !u!1 &7945514900849773535
 GameObject:
   m_ObjectHideFlags: 0
@@ -1280,9 +1299,9 @@ GameObject:
   - component: {fileID: 5682222660846617296}
   - component: {fileID: 1970594208579542194}
   - component: {fileID: 7090800484705070438}
-  m_Layer: 12
+  m_Layer: 6
   m_Name: Ladder
-  m_TagString: Untagged
+  m_TagString: Ladder
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -4285,4 +4304,28 @@ PrefabInstance:
     - target: {fileID: 4469763947674303170, guid: 50f54c6fff4c5db4282d4f2ed568e887,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value:
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 50f54c6fff4c5db4282d4f2ed568e887, type: 3}
+--- !u!114 &1655358304015973598 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8018722757326979362, guid: 50f54c6fff4c5db4282d4f2ed568e887,
+    type: 3}
+  m_PrefabInstance: {fileID: 8768854029172063740}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7871f0b9016acfc4eaba5b403416c45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &5167582498774107966 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4469763947674303170, guid: 50f54c6fff4c5db4282d4f2ed568e887,
+    type: 3}
+  m_PrefabInstance: {fileID: 8768854029172063740}
+  m_PrefabAsset: {fileID: 0}
