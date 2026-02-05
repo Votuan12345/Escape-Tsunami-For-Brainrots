@@ -11,6 +11,9 @@ public class NpcMovementController : MonoBehaviour
 
     private float reachDistance;
     private float rotateSpeed;
+    
+    public OffMeshLinkData LinkData {  get; private set; }
+    public NavMeshAgent Agent => agent;
 
     private void Reset()
     {
@@ -36,7 +39,7 @@ public class NpcMovementController : MonoBehaviour
 
         agent.speed = baseSpeed;
         agent.stoppingDistance = reachDistance;
-
+        agent.autoTraverseOffMeshLink = false;
     }
 
     private void Update()
@@ -120,5 +123,10 @@ public class NpcMovementController : MonoBehaviour
     public void SetMoveSpeed(float speed)
     {
         agent.speed = speed;
+    }
+
+    public void UpdateLinkData()
+    {
+        this.LinkData = agent.currentOffMeshLinkData;
     }
 }

@@ -11,12 +11,12 @@ NavMeshProjectSettings:
     cost: 1
   - name: Jump
     cost: 2
-  - name: Fall
+  - name: JumpArea
+    cost: 1.2
+  - name: DropArea
     cost: 1
-  - name: 
-    cost: 1
-  - name: 
-    cost: 1
+  - name: JumpUpArea
+    cost: 1.5
   - name: 
     cost: 1
   - name: 

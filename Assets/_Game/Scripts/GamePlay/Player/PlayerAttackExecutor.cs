@@ -47,7 +47,7 @@ public class PlayerAttackExecutor
             var col = overlapBuffer[i];
             if (col == null)
                 continue;
-
+ 
             Transform target = col.transform;
 
             if (target == owner)
@@ -61,6 +61,7 @@ public class PlayerAttackExecutor
             // Cone check
             if (Vector3.Dot(forward, dir) < cosHalfAngle)
                 continue;
+
 
             if (!target.TryGetComponent<IHitReceiver>(out var receiver))
                 continue;

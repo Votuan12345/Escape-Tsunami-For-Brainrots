@@ -209,8 +209,6 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
         interactDetector.ClearCurrentTarget();
 
         Brain.CompleteGoal();
-
-        GameLogger.Log("brain in home: " + gameObject.name);
     }
 
     public void AbortCurrentGoal()

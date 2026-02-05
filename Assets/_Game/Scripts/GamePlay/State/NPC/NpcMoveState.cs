@@ -1,3 +1,5 @@
+using UnityEngine;
+
 public class NpcMoveState : NpcBaseState
 {
     public NpcMoveState(NpcStateMachine sm) : base(sm) { }
@@ -29,6 +31,13 @@ public class NpcMoveState : NpcBaseState
         if (npc.HasReachedTarget())
         {
             sm.ChangeState(sm.IdleState);
+            return;
+        }
+
+        if (npc.Movement.Agent.isOnOffMeshLink)
+        {
+            npc.Movement.UpdateLinkData();
+            sm.ChangeState(sm.OffMeshTraversalState);
             return;
         }
     }

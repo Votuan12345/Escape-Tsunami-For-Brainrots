@@ -43,12 +43,12 @@ public class NpcBrain : INpcBrain
         CurrentGoal = goal;
         Status = NpcGoalStatus.InProgress;
 
-        GameLogger.Log($"{npc.name}: [NpcBrain] StartGoal: {goal}");
+        //GameLogger.Log($"{npc.name}: [NpcBrain] StartGoal: {goal}");
     }
 
     public void CompleteGoal()
     {
-        GameLogger.Log($"{npc.name}: [NpcBrain] CompleteGoal: {CurrentGoal}");
+        //GameLogger.Log($"{npc.name}: [NpcBrain] CompleteGoal: {CurrentGoal}");
 
         npc.Blackboard.ClearTargets();
         CurrentGoal = NpcGoal.None;
@@ -85,7 +85,7 @@ public class NpcBrain : INpcBrain
 
     public void ForceSetGoal(NpcGoal goal)
     {
-        GameLogger.Log($"{npc.name}: [NpcBrain] ForceGoal: {goal}");
+        //GameLogger.Log($"{npc.name}: [NpcBrain] ForceGoal: {goal}");
 
         npc.Blackboard.ClearTargets();
 

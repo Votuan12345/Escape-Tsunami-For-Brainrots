@@ -8,6 +8,7 @@ public class NpcStateMachine : StateMachine
     public readonly NpcAttackState AttackState;
     public readonly NpcChaseThiefState ChaseThiefState;
     public readonly NpcChaseCombatState ChaseCombatState;
+    public readonly NpcOffMeshTraversalState OffMeshTraversalState;
 
     public readonly NpcController npc;
     public readonly Animator animator;
@@ -23,5 +24,6 @@ public class NpcStateMachine : StateMachine
         AttackState = new NpcAttackState(this);
         ChaseThiefState = new NpcChaseThiefState(this);
         ChaseCombatState = new NpcChaseCombatState(this);
+        OffMeshTraversalState = new NpcOffMeshTraversalState(this, npc.Movement.Agent);
     }
 }
