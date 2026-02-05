@@ -243,10 +243,25 @@ public class BrainrotSpawnManager : MonoBehaviour
         if (brainrotActives.Count == 0)
             return null;
 
-        randomBuffer.Clear();
-        randomBuffer.AddRange(brainrotActives);
+        // randomBuffer.Clear();
+        // randomBuffer.AddRange(brainrotActives);
+        //
+        // return randomBuffer[UnityEngine.Random.Range(0, randomBuffer.Count)];
+        
+        BrainrotController result = null;
+        int count = 0;
 
-        return randomBuffer[UnityEngine.Random.Range(0, randomBuffer.Count)];
+        foreach (var b in brainrotActives)
+        {
+            if (b.BrainrotDataSO.Rarity != BrainrotRarity.Common && b.BrainrotDataSO.Rarity != BrainrotRarity.Rare)
+                continue;
+
+            count++;
+            if (UnityEngine.Random.Range(0, count) == 0)
+                result = b;
+        }
+
+        return result;
     }
 
     public bool HasAnyActive()
@@ -270,7 +285,7 @@ public class BrainrotSpawnManager : MonoBehaviour
         return brainrot;
     }
 
-    public BrainrotController SpawnForAds(string brainrotId, Vector3 pos)
+    public BrainrotController SpawnForAds(string brainrotId, Vector3 pos, Quaternion localRotation)
     {
         var dataSO = database.Get(brainrotId);
         if (dataSO == null) return null;
@@ -279,7 +294,8 @@ public class BrainrotSpawnManager : MonoBehaviour
         var brainrot = pool.Get();
 
         brainrot.transform.position = pos;
-
+        brainrot.transform.localRotation = localRotation;
+        
         brainrot.InitAsAdsFake(b => pool.Release(b));
 
         return brainrot;

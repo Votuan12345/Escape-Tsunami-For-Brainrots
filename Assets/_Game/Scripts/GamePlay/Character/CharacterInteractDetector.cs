@@ -23,9 +23,13 @@ public class CharacterInteractDetector : MonoBehaviour
             }
         }
 
-        if (other.CompareTag(GameConst.MapZoneTag))
+        if (other.CompareTag(GameConst.OutMapTag))
         {
-            actor.CurrentActorZone = ActorZone.BossMap;
+            actor.CurrentActorZone = ActorZone.None;
+        }
+        else if (other.CompareTag(GameConst.SafeZoneTag))
+        {
+            actor.CurrentActorZone = ActorZone.RoomVip;
         }
     }
 
@@ -38,10 +42,10 @@ public class CharacterInteractDetector : MonoBehaviour
                 ClearCurrentTarget();
             }
         }
-
-        if(other.CompareTag(GameConst.MapZoneTag))
+        
+        if (other.CompareTag(GameConst.SafeZoneTag) || other.CompareTag(GameConst.OutMapTag))
         {
-            actor.CurrentActorZone = ActorZone.None;
+            actor.CurrentActorZone = ActorZone.BossMap;
         }
     }
 
@@ -60,9 +64,10 @@ public class CharacterInteractDetector : MonoBehaviour
         }
     }
 
+    // ReSharper disable Unity.PerformanceAnalysis
     public void ClearCurrentTarget()
     {
-        if (_currentTarget == null)
+        if (!_currentTarget)
             return;
 
         if (actor.Transform.CompareTag(GameConst.PlayerTag))

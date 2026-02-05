@@ -26,4 +26,5 @@ public enum ActorZone
     None,
     HouseInterior,
     BossMap,
+    RoomVip
 }

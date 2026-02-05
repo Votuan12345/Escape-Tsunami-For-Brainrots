@@ -14,11 +14,6 @@ public class BrainrotAdsFakeState : BrainrotBaseState
         OnView();
     }
 
-    public override void OnExit()
-    {
-        base.OnExit();
-    }
-
     public override void OnView()
     {
         brainrot.View.ShowModelView(true);

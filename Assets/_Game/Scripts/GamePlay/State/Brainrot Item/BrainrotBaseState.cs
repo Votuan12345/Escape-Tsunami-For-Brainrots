@@ -10,7 +10,7 @@ public abstract class BrainrotBaseState : IState
     {
         this.sm = sm;
         this.brainrot = sm.brainrot;
-        this.animator = sm.animator;
+        this.animator = sm.Animator;
     }
 
     public virtual void OnEnter() { }

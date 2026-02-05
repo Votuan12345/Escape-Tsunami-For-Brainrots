@@ -1,4 +1,6 @@
 
+using System;
+
 namespace Game.Camera
 {
     using UnityEngine;
@@ -9,10 +11,19 @@ namespace Game.Camera
         [Header("Virtual Cameras")]
         [SerializeField] private CinemachineVirtualCamera cameraFollow;
         [SerializeField] private CinemachineVirtualCamera cameraShop;
-
+        
         [Header("Priority Settings")]
         [SerializeField] private int activePriority = 10;
         [SerializeField] private int inactivePriority = 0;
+        
+        private Cinemachine3rdPersonFollow _3RdPersonFollow;
+        private Vector3 _oldDampingCameraFollow;
+
+        private void Awake()
+        {
+            _3RdPersonFollow = cameraFollow.GetCinemachineComponent<Cinemachine3rdPersonFollow>();
+            _oldDampingCameraFollow = _3RdPersonFollow.Damping;
+        }
 
         private void Start()
         {
@@ -60,6 +71,22 @@ namespace Game.Camera
                     SwitchToCameraShop();
                     break;
             }
+        }
+
+        public void ForceCameraPosition()
+        {
+            //cameraFollow.OnTargetObjectWarped(target, endPos - startPos);
+            //.ForceCameraPosition(pos, rot);
+        }
+
+        public void SetDampingCameraFollow(Vector3 damping)
+        {
+            _3RdPersonFollow.Damping = damping;
+        }
+
+        public void ResetDampingCameraFollow()
+        {
+            _3RdPersonFollow.Damping = _oldDampingCameraFollow;
         }
     }
 

@@ -7,4 +7,5 @@ public static class GameConst
     public const string HouseTag = "House";
     public const string OutMapTag = "OutMap";
     public const string LadderTag = "Ladder";
+    public const string SafeZoneTag = "SafeZone";
 }

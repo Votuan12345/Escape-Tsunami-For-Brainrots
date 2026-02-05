@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class NpcHitState : NpcBaseState
 {
-    private const float stopThreshold = 0.05f;
-    private bool isEndHit;
+    private const float StopThreshold = 0.05f;
+    private bool _isEndHit;
 
     public NpcHitState(NpcStateMachine sm) : base(sm)
     {
@@ -12,7 +12,7 @@ public class NpcHitState : NpcBaseState
     public override void OnEnter()
     {
         npc.Movement.PauseNavMesh();
-        isEndHit = false;
+        _isEndHit = false;
 
 
         animator.SetBool(IsAttack, false);
@@ -20,22 +20,21 @@ public class NpcHitState : NpcBaseState
         animator.SetBool(IsHit, true);
     }
 
+    // ReSharper disable Unity.PerformanceAnalysis
     public override void OnUpdate()
     {
         npc.HitReaction.Tick();
 
-        if (!npc.HitReaction.IsActive && !isEndHit)
+        if (!npc.HitReaction.IsActive && !_isEndHit)
         {
-            isEndHit = true;
+            _isEndHit = true;
             npc.EndHit();
             return;
         }
 
-        if (npc.HitReaction.IsNearlyStopped(stopThreshold) && !isEndHit)
-        {
-            isEndHit = true;
-            npc.EndHit();
-        }
+        if (!npc.HitReaction.IsNearlyStopped(StopThreshold) || _isEndHit) return;
+        _isEndHit = true;
+        npc.EndHit();
     }
 
     public override void OnExit()

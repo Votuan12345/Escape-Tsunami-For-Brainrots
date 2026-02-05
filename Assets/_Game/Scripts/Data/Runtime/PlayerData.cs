@@ -17,9 +17,10 @@ public class PlayerData
 
     [SerializeField] private List<string> brainrotsCollected;
     [SerializeField] private List<EquippedInventory> equippedInventories;
+    [SerializeField] private List<string> roomVips;
     [SerializeField] private string equippedOutfitId;
     [SerializeField] bool tutorialPickupBrainrotDone;
-
+    
     public bool IsSoundOn { get => isSoundOn; set => isSoundOn = value; }
     public bool IsMusicOn { get => isMusicOn; set => isMusicOn = value; }
     public bool IsVibrateOn { get => isVibrateOn; set => isVibrateOn = value; }
@@ -30,7 +31,8 @@ public class PlayerData
     public IReadOnlyList<EquippedInventory> EquippedInventories => equippedInventories;
     public string EquippedOutfitId => equippedOutfitId;
     public bool TutorialPickupBrainrotDone { get => tutorialPickupBrainrotDone; set => tutorialPickupBrainrotDone = value; }
-
+    public List<string> RoomVips => roomVips;
+    
     public int SpeedLevel
     {
         get => speedLevel;
@@ -51,6 +53,7 @@ public class PlayerData
         
         brainrotsCollected = new List<string>();
         equippedInventories = new List<EquippedInventory>();
+        roomVips = new List<string>();
     }
 
     public PlayerData(bool isSoundOn, bool isMusicOn, bool isVibrateOn, int money, int strengthLevel, 
@@ -89,7 +92,16 @@ public class PlayerData
 
         return true;
     }
+    
+    public bool UpdateRoomVipCollected(string roomVipId)
+    {
+        if (roomVips.Contains(roomVipId)) return false;
 
+        roomVips.Add(roomVipId);
+
+        return true;
+    }
+    
     public bool HasBrainrot(string id)
     {
         return brainrotsCollected.Contains(id);

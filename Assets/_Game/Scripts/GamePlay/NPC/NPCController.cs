@@ -24,7 +24,8 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
     [SerializeField] private CharacterAttackController attackController;
     [SerializeField] private WanderPointManager wanderPointManager;
     [SerializeField] private NpcFitoutManager fitoutManager;
-
+    [SerializeField] private Transform deadPoint;
+    
     [Header("Move")]
     [SerializeField] private float baseSpeed = 6f;
     [SerializeField] private float rotateSpeed = 10f;
@@ -263,6 +264,9 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
     public async UniTask DelayEndHit()
     {
         await UniTask.Delay(TimeSpan.FromSeconds(1f));
+
+        transform.position = deadPoint.position;
+        
         FSM.ChangeState(FSM.IdleState);
     }
 

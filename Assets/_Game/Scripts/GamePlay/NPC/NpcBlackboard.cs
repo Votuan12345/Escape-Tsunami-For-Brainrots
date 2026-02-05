@@ -35,7 +35,7 @@ public class NpcBlackboard
     // === Combat / Chase ===
     public ICharacterActor CombatTarget { get; private set; }
     public float CombatTimer { get; private set; }
-    public float MaxCombatTime = 10f;
+    private const float MaxCombatTime = 10f;
 
     // Flags Set Target
     public bool HasSetOutsideTarget { get; set; }
@@ -68,7 +68,7 @@ public class NpcBlackboard
         TargetSellSlot = null;
     }
 
-    public void ResetMoveFlags()
+    private void ResetMoveFlags()
     {
         HasAvailableSlot = false;
         HasSetOutsideTarget = false;
@@ -100,9 +100,9 @@ public class NpcBlackboard
 
     private void CanOutsideBrainrot()
     {
-        if (TargetOutsideBrainrot != null)
+        if (TargetOutsideBrainrot)
         {
-            float rate = UnityEngine.Random.Range(0f, 1f);
+            var rate = UnityEngine.Random.Range(0f, 1f);
             HasBrainrotOutside = rate >= 0.35f ? true : false;
         }
 
@@ -115,20 +115,20 @@ public class NpcBlackboard
 
         TargetSellSlot = npc.House.SlotManager.GetSlotSell();
 
-        if(TargetSellSlot == null)
+        if(!TargetSellSlot)
         {
             return;
         }
 
-        if (!HasAvailableSlot )
+        if (!HasAvailableSlot)
         {
             CanSell = true;
             return;
         }
 
-        float ran = UnityEngine.Random.Range(0f, 1f);
+        var ran = UnityEngine.Random.Range(0f, 1f);
 
-        if(ran >= 0.85f)
+        if(ran >= 0.8f)
         {
             CanSell = true;
         }

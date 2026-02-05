@@ -3,19 +3,20 @@ using UnityEngine;
 public class BrainrotStateMachine : StateMachine
 {
     public readonly BrainrotController brainrot;
-    public readonly Animator animator;
+    public readonly Animator Animator;
 
-    public BrainrotWorldIdleState WorldIdleState;
-    public BrainrotCarriedState CarriedState;
-    public BrainrotInHomeState InHomeState;
-    public BrainrotDroppedState DroppedState;
-    public BrainrotSecuredState SecuredState;
-    public BrainrotAdsFakeState AdsFakeState;
-
+    public readonly BrainrotWorldIdleState WorldIdleState;
+    public readonly BrainrotCarriedState CarriedState;
+    public readonly BrainrotInHomeState InHomeState;
+    public readonly BrainrotDroppedState DroppedState;
+    public readonly BrainrotSecuredState SecuredState;
+    public readonly BrainrotAdsFakeState AdsFakeState;
+    public readonly BrainrotAdsCarried AdsCarriedState;
+    
     public BrainrotStateMachine(BrainrotController brainrot, Animator animator)
     {
         this.brainrot = brainrot;
-        this.animator = animator;
+        this.Animator = animator;
 
         WorldIdleState = new BrainrotWorldIdleState(this);
         CarriedState = new BrainrotCarriedState(this);
@@ -23,5 +24,6 @@ public class BrainrotStateMachine : StateMachine
         DroppedState = new BrainrotDroppedState(this);
         SecuredState = new BrainrotSecuredState(this);
         AdsFakeState = new BrainrotAdsFakeState(this);
+        AdsCarriedState = new BrainrotAdsCarried(this);
     }
 }

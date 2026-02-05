@@ -6,29 +6,31 @@ public class PlayerHitReaction : MonoBehaviour, IHitReceiver
     [SerializeField] private float damping = 10f;
     [SerializeField] private float hitGravity = -100f;
     [SerializeField] private float speedMultiplier = 0.5f;
+    [SerializeField] private float stopThreshold = 0.05f;
 
-    private PlayerController player;
+    private PlayerController _player;
 
-    private Vector3 externalVelocity;
-    private bool active;
+    private Vector3 _externalVelocity;
+    private bool _active;
 
-    public Vector3 ExternalVelocity => externalVelocity;
-
-    public Transform MyHouse { get => player.MyHouse; }
+    public Vector3 ExternalVelocity => _externalVelocity;
+    public bool Active => _active;
+    
+    public Transform MyHouse => _player.MyHouse;
 
     public void Init(PlayerController player)
     {
-        this.player = player;
+        this._player = player;
     }
 
     public void ApplyHit(HitInfo hit)
     {
-        if(player.PlayerFSM.CurrentState == player.PlayerFSM.HitState)
+        if (_player.PlayerFsm.CurrentState == _player.PlayerFsm.HitState)
         {
             return;
         }
         
-        Vector3 dir = hit.AttackDirection;
+        var dir = hit.AttackDirection;
         dir.y = 0f;
         dir.Normalize();
 
@@ -37,44 +39,56 @@ public class PlayerHitReaction : MonoBehaviour, IHitReceiver
         //if (player.Grounded)
         //    externalVelocity.y = hit.VerticalForce;
 
-        externalVelocity = dir * hit.HorizontalForce * speedMultiplier;
+        _externalVelocity = dir * hit.HorizontalForce * speedMultiplier;
 
-        if (player.Grounded)
+        if (_player.Grounded)
         {
-            externalVelocity.y = hit.VerticalForce;
+            _externalVelocity.y = hit.VerticalForce;
         }
 
-        active = true;
-        player.Events.OnHitTaken?.Invoke(hit);
+        _active = true;
+        _player.Events.OnHitTaken?.Invoke(hit);
     }
 
     public Vector3 ConsumeDisplacement()
     {
-        if (!active) return Vector3.zero;
+        if (!_active) return Vector3.zero;
 
-        externalVelocity.y += hitGravity * Time.deltaTime;
+        _externalVelocity.y += hitGravity * Time.deltaTime;
 
-        //externalVelocity = Vector3.Lerp(
-        //    externalVelocity,
-        //    Vector3.zero,
-        //    Time.deltaTime * damping
-        //);
+        var adjustedDamping = damping * speedMultiplier;
 
-        //return externalVelocity * Time.deltaTime;
-
-        float adjustedDamping = damping * speedMultiplier;
-
-        externalVelocity = Vector3.Lerp(
-            externalVelocity,
+        _externalVelocity = Vector3.Lerp(
+            _externalVelocity,
             Vector3.zero,
             Time.deltaTime * adjustedDamping
         );
 
-        return externalVelocity * Time.deltaTime;
+        CheckEndHit();
+        
+        return _externalVelocity * Time.deltaTime;
+    }
+
+    private bool CheckEndHit()
+    {
+        if (!_active) return false;
+
+        if (_externalVelocity.sqrMagnitude <= stopThreshold * stopThreshold)
+        {
+            EndHit();
+            return true;
+        }
+
+        return false;
+    }
+
+    public bool IsNearlyStopped(float threshold)
+    {
+        return _externalVelocity.sqrMagnitude <= threshold * threshold;
     }
 
     public void EndHit()
     {
-        active = false;
+        _active = false;
     }
 }

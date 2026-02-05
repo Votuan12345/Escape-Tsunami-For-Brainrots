@@ -4,7 +4,7 @@ using System;
 
 public class WaveEntity : MonoBehaviour
 {
-    [SerializeField] private float hitHorizontalForce = 100f;
+    [SerializeField] private float hitHorizontalForce = 400f;
     
     private Transform start;
     private Transform end;
@@ -57,9 +57,11 @@ public class WaveEntity : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.TryGetComponent(out IHitReceiver actor))
-        {
-            actor.ApplyHit(new HitInfo(transform.forward, hitHorizontalForce, 0f, null));
-        }
+        if(!other.TryGetComponent(out ICharacterActor actor)) return;
+        if (!other.TryGetComponent(out IHitReceiver hit)) return;
+        
+        if(actor.CurrentActorZone != ActorZone.BossMap) return;
+        
+        hit.ApplyHit(new HitInfo(-transform.right, hitHorizontalForce, 0f, null));
     }
 }

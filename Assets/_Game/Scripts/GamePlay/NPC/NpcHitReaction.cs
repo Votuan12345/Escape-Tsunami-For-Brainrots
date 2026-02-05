@@ -9,7 +9,7 @@ public class NpcHitReaction : MonoBehaviour, IHitReceiver
 
     private Rigidbody rb;
     private NpcController npc;
-    private Vector3 velocity;
+    private Vector3 _velocity;
     private bool active;
 
     public bool IsActive => active;
@@ -37,12 +37,12 @@ public class NpcHitReaction : MonoBehaviour, IHitReceiver
             }
         }
 
-        Vector3 dir = hit.AttackDirection;
+        var dir = hit.AttackDirection;
         dir.y = 0f;
         dir.Normalize();
 
         //velocity = dir * hit.HorizontalForce;
-        velocity = dir * hit.HorizontalForce * speedMultiplier;
+        _velocity = dir * hit.HorizontalForce * speedMultiplier;
         active = true;
 
         npc.Events.OnHitTaken?.Invoke(hit);
@@ -52,19 +52,19 @@ public class NpcHitReaction : MonoBehaviour, IHitReceiver
     {
         if (!active) return;
 
-        float adjustedDamping = damping * speedMultiplier;
+        var adjustedDamping = damping * speedMultiplier;
 
-        velocity = Vector3.Lerp(
-            velocity,
+        _velocity = Vector3.Lerp(
+            _velocity,
             Vector3.zero,
             Time.deltaTime * adjustedDamping
         );
 
-        Vector3 displacement = velocity * Time.deltaTime;
+        Vector3 displacement = _velocity * Time.deltaTime;
 
         rb.MovePosition(rb.position + displacement);
 
-        if (velocity.sqrMagnitude <= stopThreshold * stopThreshold)
+        if (_velocity.sqrMagnitude <= stopThreshold * stopThreshold)
         {
             EndHit();
         }
@@ -72,12 +72,12 @@ public class NpcHitReaction : MonoBehaviour, IHitReceiver
 
     public bool IsNearlyStopped(float threshold)
     {
-        return velocity.sqrMagnitude <= threshold * threshold;
+        return _velocity.sqrMagnitude <= threshold * threshold;
     }
 
     public void EndHit()
     {
         active = false;
-        velocity = Vector3.zero;
+        _velocity = Vector3.zero;
     }
 }

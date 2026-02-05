@@ -64,7 +64,12 @@ public class GameManager : Singleton<GameManager>
             OnAddBrainrotCollected?.Invoke(brainrotId);
         }
     }
-
+    
+    public void UpdateRoomVipCollected(string roomVipId)
+    {
+        playerData.UpdateRoomVipCollected(roomVipId);
+    }
+    
     public void UpdateCup(int amount)
     {
         if (amount == 0) return;

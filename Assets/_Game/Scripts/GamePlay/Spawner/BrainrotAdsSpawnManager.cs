@@ -64,14 +64,14 @@ public class BrainrotAdsSpawnManager : MonoBehaviour
             if (string.IsNullOrEmpty(id))
                 continue;
 
-            SpawnForAds(id, p.spawnPoint.position);
+            SpawnForAds(id, p.spawnPoint.position, p.localRot);
             p.spawned = true;
         }
     }
 
-    public void SpawnForAds(string brainrotId, Vector3 pos)
+    public void SpawnForAds(string brainrotId, Vector3 pos, Quaternion localRot)
     {
-        var brainrot = brainrotSpawner.SpawnForAds(brainrotId, pos);
+        var brainrot = brainrotSpawner.SpawnForAds(brainrotId, pos, localRot);
         if (brainrot == null)
             return;
 

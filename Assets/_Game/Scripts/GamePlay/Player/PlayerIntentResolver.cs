@@ -15,7 +15,7 @@ public class PlayerIntentResolver : CharacterIntentResolver
 
     public override CharacterIntentData Resolve()
     {
-        if (player.PlayerFSM.CurrentState == player.PlayerFSM.HitState)
+        if (player.PlayerFsm.CurrentState == player.PlayerFsm.HitState)
             return default;
 
         if (input.Attack && player.CanAttack)

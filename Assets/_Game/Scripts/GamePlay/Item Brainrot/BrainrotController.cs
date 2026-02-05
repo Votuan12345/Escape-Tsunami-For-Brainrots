@@ -5,11 +5,9 @@ using UnityEngine;
 
 public class BrainrotController : MonoBehaviour
 {
-    [Header("Refs")]
-    public BrainrotDataSO BrainrotDataSO;
+    [Header("Refs")] public BrainrotDataSO BrainrotDataSO;
 
-    [Header("Components")]
-    public BrainrotView View;
+    [Header("Components")] public BrainrotView View;
     public BrainrotPickup Pickup;
     public BrainrotMapDetector MapDetector;
     public Animator Animator;
@@ -17,6 +15,7 @@ public class BrainrotController : MonoBehaviour
     public GameObject EffectOb;
 
     #region Getter, Setter
+
     public string Id => BrainrotDataSO.Id;
     public int Cup => BrainrotDataSO.Cup;
     public BrainrotMoneyAccumulator Money { get; private set; }
@@ -34,6 +33,7 @@ public class BrainrotController : MonoBehaviour
     public bool IsSecured { get; set; } = false;
     public bool IsManagedBySpawner { get; private set; }
     public bool IsAdsFake { get; private set; }
+    public bool IsBrainrotAds { get; private set; }
 
     #endregion
 
@@ -42,8 +42,8 @@ public class BrainrotController : MonoBehaviour
     private bool isDespawning;
     private Collider _collider;
     private bool isRegistered;
-    private Vector3 originalScale;  
-    
+    private Vector3 originalScale;
+
     private void Awake()
     {
         _collider = GetComponent<Collider>();
@@ -96,6 +96,7 @@ public class BrainrotController : MonoBehaviour
     }
 
     #region Init
+
     public void Init(Action<BrainrotController> onReturn)
     {
         isDespawning = false;
@@ -129,7 +130,8 @@ public class BrainrotController : MonoBehaviour
 
         IsSecured = true;
         IsAdsFake = false;
-
+        IsBrainrotAds = false;
+        
         OriginHouse = slot.House;
         LastSlot = slot;
 
@@ -164,7 +166,8 @@ public class BrainrotController : MonoBehaviour
         IsManagedBySpawner = false;
         IsSecured = false;
         IsAdsFake = true;
-
+        IsBrainrotAds = true;
+        
         // ===== RESET CORE =====
         despawnTween?.Kill();
         transform.localScale = originalScale != Vector3.zero ? originalScale : Vector3.one;
@@ -203,6 +206,7 @@ public class BrainrotController : MonoBehaviour
     }
 
     #region Pick/Drop
+
     public bool CanPick()
     {
         if (!gameObject.activeSelf) return false;
@@ -212,6 +216,7 @@ public class BrainrotController : MonoBehaviour
         return false;
     }
 
+    // ReSharper disable Unity.PerformanceAnalysis
     public void Pick(Transform carrier, Transform attachPoint, bool isPlayer)
     {
         Carryable.Pick(carrier);
@@ -221,26 +226,33 @@ public class BrainrotController : MonoBehaviour
         {
             Pickup.ShowEffect(false);
         }
-
-        FSM.ChangeState(FSM.CarriedState);
+        
+        if (!IsBrainrotAds)
+        {
+            FSM.ChangeState(FSM.CarriedState);            
+        }
+        else
+        {
+            FSM.ChangeState(FSM.AdsCarriedState);     
+        }
+        
         Events.OnPick?.Invoke(this);
     }
 
     public void Drop(ICharacterActor actor)
     {
-        if(actor == null) return;
-        
+        if (actor == null) return;
+
         Carryable.Drop();
         Pickup.Detach(actor);
 
         FSM.ChangeState(FSM.DroppedState);
     }
-    
+
     #endregion
 
     public void OnEnterMap()
     {
-
     }
 
     public void OnExitMap()
@@ -275,6 +287,7 @@ public class BrainrotController : MonoBehaviour
     }
 
     #region Despawn
+
     private void ReturnToPool()
     {
         despawnTween = null;
@@ -320,7 +333,8 @@ public class BrainrotController : MonoBehaviour
         IsManagedBySpawner = true;
         IsSecured = false;
         IsAdsFake = false;
-
+        IsBrainrotAds = false;
+        
         despawnTween?.Kill();
         transform.localScale = originalScale;
 
@@ -381,7 +395,7 @@ public class BrainrotController : MonoBehaviour
 
     private void OptimizeEffect(bool optimize)
     {
-        if(EffectOb == null) return;
+        if (EffectOb == null) return;
 
         if (EffectOb.activeSelf != !optimize)
         {
@@ -428,7 +442,7 @@ public class BrainrotController : MonoBehaviour
         skinnedMesh = GetComponentInChildren<SkinnedMeshRenderer>();
 
         Transform child = transform.Find("vfx_golden");
-        if(child != null) EffectOb = child.gameObject;
+        if (child != null) EffectOb = child.gameObject;
     }
 }
 
@@ -439,4 +453,3 @@ public enum BrainrotInvalidateReason
     RemovedByGameRule,
     Sold
 }
-

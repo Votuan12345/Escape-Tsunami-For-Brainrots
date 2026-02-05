@@ -3,6 +3,7 @@ using Game.Camera;
 using Game.Input;
 using Sirenix.OdinInspector;
 using System;
+using System.Threading;
 using UnityEngine;
 using Cysharp.Text;
 using UnityEngine.Serialization;
@@ -13,12 +14,12 @@ namespace Game.Player
     public class PlayerController : MonoBehaviour, IHouseOwnerActor, IBrainrotSeller, ICharacterActor, ICharacterId
     {
         #region Field
-        [ShowInInspector, ReadOnly] private string id;
+        [ShowInInspector, ReadOnly] private string _id;
 
         [Header("References")]
         [SerializeField] private PlayerInputHandler input;
         [SerializeField] private CameraController cameraController;
-        [SerializeField] private Animator _animator;
+        [SerializeField] private Animator animator;
         [SerializeField] private Transform checkGround;
         [SerializeField] private Transform checkAutoJump;
         [SerializeField] private CharacterCarryController carryController;
@@ -31,13 +32,16 @@ namespace Game.Player
         [SerializeField] private PlayerFitoutManager fitoutManager;
         [SerializeField] private HouseController myHouse;
         [SerializeField] private GameObject smokeEffect;
-        [SerializeField] private CharacterClimbDetector _climbDetector;
+        [SerializeField] private GameObject resurrectionEffect;
+        
+        [FormerlySerializedAs("_climbDetector")] [SerializeField] private CharacterClimbDetector climbDetector;
+        [SerializeField] private Transform deadPoint;
         
         [Header("Movement")]
-        public float BaseSpeed = 6f;
-        public float SprintSpeed = 20f;
-        public float RotationSmoothTime = 0.12f;
-        public float SpeedChangeRate = 10f;
+        public float baseSpeed = 6f;
+        public float sprintSpeed = 20f;
+        public float rotationSmoothTime = 0.12f;
+        public float speedChangeRate = 10f;
 
         [Header("Jump & Gravity")]
         public float JumpHeight = 2.5f;
@@ -65,9 +69,9 @@ namespace Game.Player
         #endregion
 
         #region private + public ref
-        private CharacterCarryStrength carryStrength;
+        private CharacterCarryStrength _carryStrength;
         private CharacterController _controller;
-        private SpeedLevelSystem speedLevelSystem;
+        private SpeedLevelSystem _speedLevelSystem;
         
         [ShowInInspector, ReadOnly]
         private float _speed;
@@ -75,34 +79,35 @@ namespace Game.Player
 
         [ShowInInspector, ReadOnly]
         private float _verticalVelocity;
-        private float _terminalVelocity = -53f;
+
+        private const float TerminalVelocity = -53f;
 
         private float _jumpTimeoutDelta;
         private float _fallTimeoutDelta;
 
         private float _carryMultiplier = 1f;
 
-        private PlayerIntentResolver intentResolver;
-        private HouseSlot currentStealSlot;
-        private HouseSlot currentSellSlot;
-        private InGameUI inGameUI;
-        private TutorialManager tutorialManager;
+        private PlayerIntentResolver _intentResolver;
+        private HouseSlot _currentStealSlot;
+        private HouseSlot _currentSellSlot;
+        private InGameUI _inGameUI;
+        private TutorialManager _tutorialManager;
 
-        public CharacterClimbDetector ClimbDetector => _climbDetector;
+        public CharacterClimbDetector ClimbDetector => climbDetector;
         public PlayerBuffStats BuffStats { get; private set; }
-        public PlayerStateMachine PlayerFSM { get; protected set; }
+        public PlayerStateMachine PlayerFsm { get; private set; }
         public PlayerActionController ActionController { get; private set; }
         public PlayerInputHandler Input => input;
         public float VerticalVelocity => _verticalVelocity;
         public CharacterCarryController CarryController => carryController;
-        StateMachine ICharacterActor.Fsm => PlayerFSM;
+        StateMachine ICharacterActor.Fsm => PlayerFsm;
         public CharacterEvents Events => events;
         public CharacterInteractDetector InteractDetector => interactDetector;
         public PlayerHitReaction HitReaction => hitReaction;
         public PlayerWeaponManager WeaponManager => weaponManager;
         public Transform Transform => transform;
         public bool CanAttack { get; set; } = true;
-        public string OwnerId => id;
+        public string OwnerId => _id;
         public BrainrotController CurrentBrainrot => carryController.CurrentBrainrot;
         CharacterActionController ICharacterActor.ActionController => ActionController;
         public PlayerAttackController AttackController => attackController;
@@ -116,7 +121,7 @@ namespace Game.Player
         public GameObject SmokeEffect => smokeEffect;
         public bool IsPlayerHome => true;
         #endregion
-
+        
         #region Init
         private void Awake()
         {
@@ -135,22 +140,23 @@ namespace Game.Player
             carryController.OnPicked -= HandleCarryPicked;
             carryController.OnDropped -= HandleCarryDropped;
         }
-
+        
+        
         private void Start()
         {
             PlayerData = DataManager.Instance.PlayerData;
-            inGameUI = UIManager.Instance.InGameUI;
-            tutorialManager = GameManager.Instance.TutorialManager;
+            _inGameUI = UIManager.Instance.InGameUI;
+            _tutorialManager = GameManager.Instance.TutorialManager;
 
             _jumpTimeoutDelta = JumpTimeout;
             _fallTimeoutDelta = FallTimeout;
             Money = PlayerData.Money;
 
-            PlayerFSM = new PlayerStateMachine(this, _animator);
-            ActionController = new PlayerActionController(this, _animator);
-            intentResolver = new PlayerIntentResolver(this, input);
-            carryStrength = new CharacterCarryStrength(PlayerData.StrengthLevel, baseStrength, logFactor, linearFactor, minMultiplier);
-            speedLevelSystem = new SpeedLevelSystem(PlayerData.SpeedLevel, BaseSpeed);
+            PlayerFsm = new PlayerStateMachine(this, animator);
+            ActionController = new PlayerActionController(this, animator);
+            _intentResolver = new PlayerIntentResolver(this, input);
+            _carryStrength = new CharacterCarryStrength(PlayerData.StrengthLevel, baseStrength, logFactor, linearFactor, minMultiplier);
+            _speedLevelSystem = new SpeedLevelSystem(PlayerData.SpeedLevel, baseSpeed);
             BuffStats = new PlayerBuffStats();
 
             GameManager.Instance.OnChangeStrengthLevel += ChangeStrengthLevel;
@@ -170,30 +176,31 @@ namespace Game.Player
             fitoutManager.Init(PlayerData);
 
             events.OnHitTaken += HitTaken;
-            PlayerFSM.ChangeState(PlayerFSM.IdleState);
+            PlayerFsm.ChangeState(PlayerFsm.IdleState);
+            resurrectionEffect.SetActive(false);
         }
 
         public void SetId(string id)
         {
-            this.id = id;
+            this._id = id;
         }
 
         #endregion
         private void Update()
         {
             int priceBrainrot = 0;
-            if (currentSellSlot != null)
+            if (_currentSellSlot)
             {
-                if (currentSellSlot.CurrentBrainrot != null)
-                    priceBrainrot = Mathf.FloorToInt(currentSellSlot.CurrentBrainrot.Price);
+                if (_currentSellSlot.CurrentBrainrot)
+                    priceBrainrot = Mathf.FloorToInt(_currentSellSlot.CurrentBrainrot.Price);
             }
 
-            inGameUI.UpdateUI(CanHold(), CanDrop(), CanSell(), priceBrainrot);
+            _inGameUI.UpdateUI(CanHold(), CanDrop(), CanSell(), priceBrainrot);
 
-            var intent = intentResolver.Resolve();
+            var intent = _intentResolver.Resolve();
             ActionController.HandleIntent(intent);
 
-            PlayerFSM.OnUpdate();
+            PlayerFsm.OnUpdate();
             ActionController.Tick();
 
             UpdateGrounded();
@@ -218,7 +225,7 @@ namespace Game.Player
         
         public void TickClimb(Vector3 ladderUp, float inputY)
         {
-            Vector3 climbMove = inputY * ladderUp * ClimbSpeed * Time.deltaTime;
+            var climbMove = ladderUp * (inputY * ClimbSpeed * Time.deltaTime);
 
             _controller.Move(climbMove);
         }
@@ -233,7 +240,7 @@ namespace Game.Player
                 checkGround.position,
                 GroundedRadius,
                 Vector3.down,
-                out RaycastHit hit,
+                out var hit,
                 castDistance,
                 GroundLayers,
                 QueryTriggerInteraction.Ignore
@@ -265,7 +272,7 @@ namespace Game.Player
 
         private void MoveInternal(Vector2 moveInput, bool sprint, bool analogMovement)
         {
-            if (PlayerFSM.CurrentState == PlayerFSM.HitState)
+            if (PlayerFsm.CurrentState == PlayerFsm.HitState)
             {
                 MoveHitOnly();
                 return;
@@ -276,56 +283,56 @@ namespace Game.Player
 
         private void MoveNormal(Vector2 moveInput, bool sprint, bool analogMovement)
         {
-            float speed = sprint ? SprintSpeed : speedLevelSystem.GetSpeed();
-            float targetSpeed = speed * _carryMultiplier * BuffStats.MoveSpeedMultiplier;
+            var speed = sprint ? sprintSpeed : _speedLevelSystem.GetSpeed();
+            var targetSpeed = speed * _carryMultiplier * BuffStats.MoveSpeedMultiplier;
             
             if (moveInput == Vector2.zero)
                 targetSpeed = 0f;
 
-            float currentSpeed = new Vector3(
+            var currentSpeed = new Vector3(
                 _controller.velocity.x,
                 0,
                 _controller.velocity.z
             ).magnitude;
 
-            float inputMagnitude = analogMovement ? moveInput.magnitude : 1f;
+            var inputMagnitude = analogMovement ? moveInput.magnitude : 1f;
  
             _speed = Mathf.Lerp(
                 currentSpeed,
                 targetSpeed * inputMagnitude,
-                Time.deltaTime * SpeedChangeRate
+                Time.deltaTime * speedChangeRate
             );
             _speed = Mathf.Round(_speed * 1000f) / 1000f;
 
-            Vector3 inputDir = new Vector3(moveInput.x, 0, moveInput.y).normalized;
+            var inputDir = new Vector3(moveInput.x, 0, moveInput.y).normalized;
 
             if (moveInput != Vector2.zero)
             {
-                float targetRotation =
+                var targetRotation =
                     Mathf.Atan2(inputDir.x, inputDir.z) * Mathf.Rad2Deg +
                     cameraController.CurrentYaw;
 
-                float rotation = Mathf.SmoothDampAngle(
+                var rotation = Mathf.SmoothDampAngle(
                     transform.eulerAngles.y,
                     targetRotation,
                     ref _rotationVelocity,
-                    RotationSmoothTime
+                    rotationSmoothTime
                 );
 
                 transform.rotation = Quaternion.Euler(0, rotation, 0);
             }
 
-            Vector3 moveDir = transform.forward;
+            var moveDir = transform.forward;
 
             _controller.Move(
                 moveDir * (_speed * Time.deltaTime) +
-                Vector3.up * _verticalVelocity * Time.deltaTime
+                Vector3.up * (_verticalVelocity * Time.deltaTime)
             );
         }
 
         public void MoveHitOnly()
         {
-            Vector3 hitMove = hitReaction.ConsumeDisplacement();
+            var hitMove = hitReaction.ConsumeDisplacement();
 
             _controller.Move(hitMove);
         }
@@ -360,7 +367,7 @@ namespace Game.Player
                     _fallTimeoutDelta -= Time.deltaTime;
             }
 
-            if (_verticalVelocity > _terminalVelocity)
+            if (_verticalVelocity > TerminalVelocity)
             {
                 _verticalVelocity += Gravity * Time.deltaTime;
             }
@@ -369,12 +376,13 @@ namespace Game.Player
         #endregion
 
         #region Carry Multiplier
-        public void SetCarryMultiplier(float weight)
+
+        private void SetCarryMultiplier(float weight)
         {
-            _carryMultiplier = carryStrength.CalculateMultiplier(weight);
+            _carryMultiplier = _carryStrength.CalculateMultiplier(weight);
         }
 
-        public void ClearCarryMultiplier()
+        private void ClearCarryMultiplier()
         {
             _carryMultiplier = 1f;
         }
@@ -383,25 +391,22 @@ namespace Game.Player
         #region Can Input
         public bool CanHold()
         {
-            if (PlayerFSM.CurrentState == PlayerFSM.HitState || PlayerFSM.CurrentState == PlayerFSM.ClimbState)
+            if (PlayerFsm.CurrentState == PlayerFsm.HitState || PlayerFsm.CurrentState == PlayerFsm.ClimbState)
                 return false;
             
             var brainrot = interactDetector.CurrentTarget;
-            if (brainrot == null)
+            if (brainrot is null)
                 return false;
 
             if (!brainrot.CanPick())
                 return false;
 
-            if (carryController.HasBrainrot)
-                return false;
-
-            return true;
+            return !carryController.HasBrainrot;
         }
 
         public bool CanDrop()
         {
-            if (PlayerFSM.CurrentState == PlayerFSM.HitState || PlayerFSM.CurrentState == PlayerFSM.ClimbState)
+            if (PlayerFsm.CurrentState == PlayerFsm.HitState || PlayerFsm.CurrentState == PlayerFsm.ClimbState)
                 return false;
 
             if (!carryController.HasBrainrot)
@@ -413,18 +418,11 @@ namespace Game.Player
 
         public bool CanSell()
         {
-            if (PlayerFSM.CurrentState == PlayerFSM.HitState || PlayerFSM.CurrentState == PlayerFSM.ClimbState)
+            if (PlayerFsm.CurrentState == PlayerFsm.HitState || PlayerFsm.CurrentState == PlayerFsm.ClimbState)
                 return false;
 
-            if (currentSellSlot != null && !IsSell)
-            {
-                if (currentSellSlot.IsOccupied && currentSellSlot.CurrentBrainrot != null)
-                {
-                    return true;
-                }
-            }
-
-            return false;
+            if (_currentSellSlot is null || IsSell) return false;
+            return _currentSellSlot.IsOccupied && _currentSellSlot.CurrentBrainrot is not null;
         }
         #endregion
 
@@ -474,7 +472,7 @@ namespace Game.Player
                     ActionController.EndCurrent();
                     ActionController.TryStart(ActionController.dropBrainrotAction);
 
-                    tutorialManager.OnDropBrainrot();
+                    _tutorialManager.OnDropBrainrot();
                 }
                 else carryController.CurrentBrainrot.Invalidate(BrainrotInvalidateReason.RemovedByGameRule, false);
             }
@@ -487,6 +485,7 @@ namespace Game.Player
             }
         }
 
+        // ReSharper disable Unity.PerformanceAnalysis
         public void OnBrainrotPlacedInHouse()
         {
             UpdateBrainrotCollected(carryController.CurrentBrainrot.Id);
@@ -495,28 +494,30 @@ namespace Game.Player
             carryController.CarryInHouse();
             interactDetector.ClearCurrentTarget();
 
-            tutorialManager.OnBrainrotPlacedToHouse();
+            _tutorialManager.OnBrainrotPlacedToHouse();
         }
         #endregion
 
         #region Collect
+        // ReSharper disable Unity.PerformanceAnalysis
         public void CollectMoney(float amount)
         {
-            float finalAmount = amount * BuffStats.MoneyMultiplier;
-            int money = Mathf.FloorToInt(finalAmount);
+            var finalAmount = amount * BuffStats.MoneyMultiplier;
+            var money = Mathf.FloorToInt(finalAmount);
 
             Money += money;
             GameManager.Instance.UpdateMoney(money);
             AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxCollectMoney);
         }
-
-        private void UpdateBrainrotCollected(string id)
+        
+        private static void UpdateBrainrotCollected(string idBrainrot)
         {
-            GameManager.Instance.UpdateBrainrotCollected(id);
+            GameManager.Instance.UpdateBrainrotCollected(idBrainrot);
             AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxBrainrotCollected);
         }
 
-        private void UpdatePlayerCup(int amount)
+        // ReSharper disable Unity.PerformanceAnalysis
+        private static void UpdatePlayerCup(int amount)
         {
             GameManager.Instance.UpdateCup(amount);
             AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxCollectMoney);
@@ -527,17 +528,17 @@ namespace Game.Player
         #region Steal
         public void SetStealTarget(HouseSlot slot)
         {
-            currentStealSlot = slot;
+            _currentStealSlot = slot;
         }
 
         public void ClearStealTarget()
         {
-            currentStealSlot = null;
+            _currentStealSlot = null;
         }
 
         public HouseSlot GetStealTarget()
         {
-            return currentStealSlot;
+            return _currentStealSlot;
         }
         #endregion
 
@@ -546,50 +547,77 @@ namespace Game.Player
         {
             ResetVerticalVelocity();
             CanAttack = true;
-            PlayerFSM.ChangeState(PlayerFSM.HitState);
+            PlayerFsm.ChangeState(PlayerFsm.HitState);
             SetDropActionWhenHitState();
         }
 
+        // ReSharper disable Unity.PerformanceAnalysis
         public void EndHit()
         {
             hitReaction.EndHit();
-
+            
             DelayEndHit().Forget();
         }
 
         private async UniTask DelayEndHit()
         {
             await UniTask.Delay(TimeSpan.FromSeconds(0.5f));
-
+            
+            _controller.enabled = false;
+            GameManager.Instance.CameraSwitcher.SetDampingCameraFollow(Vector3.zero);
+            transform.position = deadPoint.position;
+    
+            await UniTask.Yield();
+            _controller.enabled = true;
+            resurrectionEffect.SetActive(true);
+            ResurrectionEffectOff().Forget();
+            
+            await UniTask.Yield();
+            GameManager.Instance.CameraSwitcher.ResetDampingCameraFollow();
+            
             if (Grounded)
-                PlayerFSM.ChangeState(PlayerFSM.IdleState);
+                PlayerFsm.ChangeState(PlayerFsm.IdleState);
             else
-                PlayerFSM.ChangeState(PlayerFSM.FallState);
+                PlayerFsm.ChangeState(PlayerFsm.FallState);
         }
+        
+        private async UniTask ResurrectionEffectOff()
+        {
+            var token = this.GetCancellationTokenOnDestroy();
+
+            try
+            {
+                await UniTask.Delay(TimeSpan.FromSeconds(2f), cancellationToken: token);
+                resurrectionEffect.SetActive(false);
+            }
+            catch (OperationCanceledException) { }
+        }
+        
         #endregion
 
         #region Sell
         public void SetSellSlot(HouseSlot slot)
         {
-            currentSellSlot = slot;
+            _currentSellSlot = slot;
         }
 
         public void ClearSellSlot(HouseSlot slot)
         {
-            if (currentSellSlot == slot)
-                currentSellSlot = null;
+            if (_currentSellSlot == slot)
+                _currentSellSlot = null;
         }
 
+        // ReSharper disable Unity.PerformanceAnalysis
         public void TrySell()
         {
-            if (currentSellSlot == null || IsSell)
+            if (_currentSellSlot is null || IsSell)
                 return;
 
             IsSell = true;
 
-            var brainrot = currentSellSlot.CurrentBrainrot;
+            var brainrot = _currentSellSlot.CurrentBrainrot;
 
-            if (BrainrotSellResolver.TrySell(this, currentSellSlot))
+            if (BrainrotSellResolver.TrySell(this, _currentSellSlot))
             {
                 CollectMoney(brainrot.Price);
             }
@@ -614,13 +642,13 @@ namespace Game.Player
         #region listener action
         public void HandleCarryPicked(BrainrotController brainrot)
         {
-            SetCarryMultiplier(brainrot.Weight);
+            SetCarryMultiplier(brainrot.IsBrainrotAds ? 0f : brainrot.Weight);
 
             if (!carryController.HasBrainrot) return;
             brainrot.Events.OnSecured += HandleBrainrotSecured;
             brainrot.Events.OnInvalidated += HandleBrainrotInvalidated;
 
-            tutorialManager.OnBrainrotPicked(brainrot);
+            _tutorialManager.OnBrainrotPicked(brainrot);
         }
 
         public void HandleCarryDropped(BrainrotController brainrot)
@@ -630,20 +658,22 @@ namespace Game.Player
             brainrot.Events.OnSecured -= HandleBrainrotSecured;
             brainrot.Events.OnInvalidated -= HandleBrainrotInvalidated;
 
-            tutorialManager.OnDropBrainrot();
+            _tutorialManager.OnDropBrainrot();
         }
 
-        public void HandleBrainrotSecured()
+        private void HandleBrainrotSecured()
         {
             if (carryController.HasBrainrot)
             {
                 UpdatePlayerCup(carryController.CurrentBrainrot.Cup);
             }
-
+            
+            GameLogger.Log("Check cup collected after secured");
             ClearCarryMultiplier();
         }
 
-        public void HandleBrainrotInvalidated(BrainrotController brainrot)
+        // ReSharper disable Unity.PerformanceAnalysis
+        private void HandleBrainrotInvalidated(BrainrotController brainrot)
         {
             if (!carryController.HasBrainrot) return;
             if (carryController.CurrentBrainrot != brainrot) return;
@@ -655,44 +685,48 @@ namespace Game.Player
             carryController.Drop();
             interactDetector.ClearCurrentTarget();
 
-            tutorialManager.OnResetBrainrot(brainrot);
+            _tutorialManager.OnResetBrainrot(brainrot);
         }
 
         private void ChangeStrengthLevel(int strength)
         {
-            carryStrength.UpdateLevel(strength);
+            _carryStrength.UpdateLevel(strength);
         }
         
         private void ChangeSpeedLevel(int speedLevel)
         {
-            speedLevelSystem.LevelUp();
+            _speedLevelSystem.LevelUp();
         }
         
-        private void UpdateEquipInventory(InventoryDataSO dataSO, bool isRequipment)
+        private void UpdateEquipInventory(InventoryDataSO dataSo, bool isRequipment)
         {
-            switch (dataSO.Type)
+            switch (dataSo.Type)
             {
                 case InventoryType.Weapon:
                     if (isRequipment)
                     {
-                        weaponManager.EquipWeapon(dataSO.Id);
+                        weaponManager.EquipWeapon(dataSo.Id);
                     }
-                    else weaponManager.UnEquipWeapon(dataSO.Id);
+                    else weaponManager.UnEquipWeapon(dataSo.Id);
                     break;
                 case InventoryType.Pet:
                     if (isRequipment)
                     {
-                        petManager.EquipPet(dataSO.Id);
-                        BuffStats.AddMoney(dataSO.Buff.coinPercent);
-                        BuffStats.AddMoveSpeed(dataSO.Buff.speedPercent);
+                        petManager.EquipPet(dataSo.Id);
+                        BuffStats.AddMoney(dataSo.Buff.coinPercent);
+                        BuffStats.AddMoveSpeed(dataSo.Buff.speedPercent);
                     }
                     else
                     {
                         petManager.DisableCurrentPet();
-                        BuffStats.RemoveMoney(dataSO.Buff.coinPercent);
-                        BuffStats.RemoveMoveSpeed(dataSO.Buff.speedPercent);
+                        BuffStats.RemoveMoney(dataSo.Buff.coinPercent);
+                        BuffStats.RemoveMoveSpeed(dataSo.Buff.speedPercent);
                     }
                     break;
+                case InventoryType.Vehicle:
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
             }
         }
 
@@ -723,7 +757,7 @@ namespace Game.Player
         [Button("GetState")]
         private void GetState()
         {
-            GameLogger.Log(PlayerFSM.CurrentState.ToString());
+            GameLogger.Log(PlayerFsm.CurrentState.ToString());
         }
 #endif
     }

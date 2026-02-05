@@ -2,16 +2,26 @@ using UnityEngine;
 
 public class BrainrotWorldIdleState : BrainrotBaseState
 {
-    public BrainrotWorldIdleState(BrainrotStateMachine sm) : base(sm) { }
+    public BrainrotWorldIdleState(BrainrotStateMachine sm) : base(sm)
+    {
+    }
 
     public override void OnEnter()
     {
-        brainrot.Lifetime.Resume();
+        if (!brainrot.IsBrainrotAds)
+        {
+            brainrot.Lifetime.Resume();
+        }
+        else brainrot.Lifetime.Pause(); 
+        
         OnView();
     }
 
+    // ReSharper disable Unity.PerformanceAnalysis
     public override void OnUpdate()
     {
+        if (brainrot.IsBrainrotAds) return;
+        
         brainrot.Lifetime.Tick(Time.deltaTime);
 
         if (brainrot.Lifetime.IsExpired)
@@ -21,12 +31,13 @@ public class BrainrotWorldIdleState : BrainrotBaseState
         }
     }
 
+    // ReSharper disable Unity.PerformanceAnalysis
     public override void OnView()
     {
         base.OnView();
 
         brainrot.View.ShowModelView(true);
-        brainrot.View.ShowLifeTime(true);
+        brainrot.View.ShowLifeTime(!brainrot.IsBrainrotAds);
         brainrot.View.ShowStrength(true);
         brainrot.View.ShowMoneyPerSecond(false);
     }

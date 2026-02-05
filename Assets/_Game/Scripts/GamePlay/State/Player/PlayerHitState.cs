@@ -1,15 +1,16 @@
 public class PlayerHitState : PlayerBaseState
 {
-    private bool hasLeftGround;
-    private bool isEndHit;
+    private bool _isEndHit;
+    private const float StopThreshold = 0.05f;
+    
     public PlayerHitState(PlayerStateMachine sm) : base(sm) { }
 
+    // ReSharper disable Unity.PerformanceAnalysis
     public override void OnEnter()
     {
         base.OnEnter();
-
-        hasLeftGround = false;
-        isEndHit = false;
+        
+        _isEndHit = false;
 
         animator.SetBool(IsMove, false);
         animator.SetBool(IsJump, false);
@@ -18,23 +19,23 @@ public class PlayerHitState : PlayerBaseState
         AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxHit);
     }
 
+    // ReSharper disable Unity.PerformanceAnalysis
     public override void OnUpdate()
     {
         base.OnUpdate();
 
         player.MoveHitOnly();
 
-        if (!player.Grounded)
+        if (player.HitReaction.Active && !_isEndHit)
         {
-            hasLeftGround = true;
+            _isEndHit = true;
+            player.EndHit();
             return;
         }
 
-        if (hasLeftGround && player.Grounded && !isEndHit)
-        {
-            isEndHit = true;
-            player.EndHit();
-        }
+        if (!player.HitReaction.IsNearlyStopped(StopThreshold) || _isEndHit) return;
+        _isEndHit = true;
+        player.EndHit();
     }
 
     public override void OnExit()

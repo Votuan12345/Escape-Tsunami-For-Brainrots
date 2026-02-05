@@ -49,7 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11ad4c4e09c31fd41af170340055aa32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hitHorizontalForce: 100
+  hitHorizontalForce: 400
 --- !u!65 &8524477603053017383
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -99,7 +99,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 95e6292bbdd27e045a948dbcffd7f08c, type: 2}
+  - {fileID: 2100000, guid: fa3294bce526b8245a9d929364e3dd27, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
