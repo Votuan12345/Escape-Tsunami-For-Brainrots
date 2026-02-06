@@ -221,11 +221,13 @@ public class BrainrotController : MonoBehaviour
     {
         Carryable.Pick(carrier);
         Pickup.AttachTo(attachPoint, isPlayer);
-
-        if (!isPlayer)
-        {
-            Pickup.ShowEffect(false);
-        }
+        
+        // if (!isPlayer)
+        // {
+        //     Pickup.ShowEffect(false);
+        // }
+        
+        Pickup.ShowEffect(false);
         
         if (!IsBrainrotAds)
         {
@@ -246,6 +248,11 @@ public class BrainrotController : MonoBehaviour
         Carryable.Drop();
         Pickup.Detach(actor);
 
+        if (actor.IsPlayer)
+        {
+            Pickup.ShowEffect(true);
+        }
+        
         FSM.ChangeState(FSM.DroppedState);
     }
 
@@ -357,7 +364,7 @@ public class BrainrotController : MonoBehaviour
         {
             if (Animator.enabled)
                 Animator.enabled = false;
-
+            
             View.OptimizeView(true);
             OptimizeEffect(true);
             return;
@@ -382,6 +389,7 @@ public class BrainrotController : MonoBehaviour
 
             View.OptimizeView(true);
             OptimizeEffect(false);
+
         }
         else
         {
@@ -432,6 +440,7 @@ public class BrainrotController : MonoBehaviour
         GameLogger.Log(FSM.CurrentState);
     }
 
+    // ReSharper disable Unity.PerformanceAnalysis
     [Button("Find Ref")]
     public void FindRef()
     {

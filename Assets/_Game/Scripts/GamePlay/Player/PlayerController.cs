@@ -62,7 +62,7 @@ namespace Game.Player
         [Header(("Climb"))] public float ClimbSpeed = 4f;
             
         [Header("Carry Strength")]
-        [SerializeField] private float baseStrength = 40f;
+        [SerializeField] private float baseStrength = 45f;
         [SerializeField] private float logFactor = 25f;
         [SerializeField] private float linearFactor = 4.0f;
         [SerializeField] private float minMultiplier = 0.3f;
@@ -120,6 +120,7 @@ namespace Game.Player
         public Transform MyHouse => myHouse.transform;
         public GameObject SmokeEffect => smokeEffect;
         public bool IsPlayerHome => true;
+        
         #endregion
         
         #region Init
@@ -562,18 +563,23 @@ namespace Game.Player
         private async UniTask DelayEndHit()
         {
             await UniTask.Delay(TimeSpan.FromSeconds(0.5f));
-            
-            _controller.enabled = false;
-            GameManager.Instance.CameraSwitcher.SetDampingCameraFollow(Vector3.zero);
-            transform.position = deadPoint.position;
+
+            if (hitReaction.IsTsunamiHit)
+            {
+                _controller.enabled = false;
+                GameManager.Instance.CameraSwitcher.SetDampingCameraFollow(Vector3.zero);
+                transform.position = deadPoint.position;
     
-            await UniTask.Yield();
-            _controller.enabled = true;
-            resurrectionEffect.SetActive(true);
-            ResurrectionEffectOff().Forget();
+                await UniTask.Yield();
+                _controller.enabled = true;
+                resurrectionEffect.SetActive(true);
+                ResurrectionEffectOff().Forget();
             
-            await UniTask.Yield();
-            GameManager.Instance.CameraSwitcher.ResetDampingCameraFollow();
+                await UniTask.Yield();
+                GameManager.Instance.CameraSwitcher.ResetDampingCameraFollow();
+                
+                hitReaction.IsTsunamiHit = false;
+            }
             
             if (Grounded)
                 PlayerFsm.ChangeState(PlayerFsm.IdleState);
@@ -695,7 +701,7 @@ namespace Game.Player
         
         private void ChangeSpeedLevel(int speedLevel)
         {
-            _speedLevelSystem.LevelUp();
+            _speedLevelSystem.UpdateLevel(speedLevel);
         }
         
         private void UpdateEquipInventory(InventoryDataSO dataSo, bool isRequipment)
@@ -740,11 +746,7 @@ namespace Game.Player
             if (isIncrease) BuffStats.AddMoney(coinPercent);
             else BuffStats.RemoveMoney(coinPercent);
         }
-
-        private void HandleStole(ICharacterActor actor)
-        {
-            AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxBaoDong);
-        }
+        
         #endregion
 
 #if UNITY_EDITOR

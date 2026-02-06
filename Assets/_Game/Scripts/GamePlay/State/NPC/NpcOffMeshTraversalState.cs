@@ -11,9 +11,9 @@ public class NpcOffMeshTraversalState : NpcBaseState
     private CancellationTokenSource cts;
 
     // ===== CONFIG =====
-    private const float jumpHeight = 1.5f;
+    private const float jumpHeight = 2f;
     private const float traverseDuration = 1f;
-    private const float dropGravity = 20f;
+    private const float dropGravity = 12f;
 
     public NpcOffMeshTraversalState(NpcStateMachine sm, NavMeshAgent agent) : base(sm)
     {
@@ -113,7 +113,9 @@ public class NpcOffMeshTraversalState : NpcBaseState
         {
             t += Time.deltaTime / traverseDuration;
 
-            Vector3 pos = Vector3.Lerp(start, end, t);
+            float easedT = Mathf.SmoothStep(0f, 1f, t);
+            Vector3 pos = Vector3.Lerp(start, end, easedT);
+            
             pos.y += Mathf.Sin(t * Mathf.PI) * jumpHeight * 1.2f;
 
             npc.transform.position = pos;

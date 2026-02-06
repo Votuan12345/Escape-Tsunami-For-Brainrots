@@ -12,7 +12,7 @@ public class BrainrotRuntimeOptimizer : Singleton<BrainrotRuntimeOptimizer>
     [SerializeField] private float disableDistance = 60f;
 
     [Header("Performance")]
-    [SerializeField] private int maxActiveCharacters = 50; 
+    [SerializeField] private int maxActiveCharacters = 120; 
 
     private readonly List<BrainrotController> list = new();
     private Transform cam;
@@ -39,10 +39,9 @@ public class BrainrotRuntimeOptimizer : Singleton<BrainrotRuntimeOptimizer>
 
     void Update()
     {
-        if (cam == null)
+        if (!cam)
         {
-            cam = Camera.main?.transform;
-            if (cam == null) return;
+            return;
         }
 
         timer += Time.deltaTime;
@@ -53,12 +52,13 @@ public class BrainrotRuntimeOptimizer : Singleton<BrainrotRuntimeOptimizer>
         if (cleanupCounter >= 10)
         {
             cleanupCounter = 0;
-            list.RemoveAll(b => b == null);
+            list.RemoveAll(b => !b);
         }
 
         OptimizeCharacters();
     }
 
+    // ReSharper disable Unity.PerformanceAnalysis
     void OptimizeCharacters()
     {
         Vector3 camPos = cam.position;
@@ -83,7 +83,7 @@ public class BrainrotRuntimeOptimizer : Singleton<BrainrotRuntimeOptimizer>
         for (int i = 0; i < list.Count; i++)
         {
             var b = list[i];
-            if (b == null) continue;
+            if (!b) continue;
 
             float distSqr = (camPos - b.transform.position).sqrMagnitude;
 
@@ -139,7 +139,7 @@ public class BrainrotRuntimeOptimizer : Singleton<BrainrotRuntimeOptimizer>
         GUILayout.Box("Brainrot Optimizer Stats");
         GUILayout.Label($"Active Characters: {list.Count}");
         GUILayout.Label($"Update Interval: {updateInterval:F2}s");
-        GUILayout.Label($"Camera: {(cam != null ? "OK" : "NULL")}");
+        GUILayout.Label($"Camera: {(cam ? "OK" : "NULL")}");
         GUILayout.EndArea();
     }
 #endif

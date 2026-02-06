@@ -3,11 +3,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using UnityEngine.Serialization;
 
 public class UIManager : Singleton<UIManager>
 {
     [SerializeField] private InGameUI inGameUI;
-    [SerializeField] private StrengthPanel strengthPanel;
+    [FormerlySerializedAs("strengthPanel")] [SerializeField] private UpgradePanel upgradePanel;
     [SerializeField] private BrainrotCollectionPanel brainrotCollectionPanel;
     [SerializeField] private RewardUI rewardUI;
     [SerializeField] private RankingPanel rankingPanel;
@@ -23,7 +24,7 @@ public class UIManager : Singleton<UIManager>
     public RankingPanel RankingPanel => rankingPanel;
     public RewardUI RewardUI => rewardUI;
     public BrainrotCollectionPanel BrainrotCollectionPanel => brainrotCollectionPanel;
-    public StrengthPanel StrengthPanel => strengthPanel;
+    public UpgradePanel UpgradePanel => upgradePanel;
     public InGameUI InGameUI => inGameUI;
 
     private bool isAdsPaused;
@@ -32,7 +33,7 @@ public class UIManager : Singleton<UIManager>
     {
         //AdsLoop().Forget();
 
-        strengthPanel.Init();
+        upgradePanel.Init();
         brainrotCollectionPanel.Init();
         settingsUI.Init();
         inventoryPanel.Init();

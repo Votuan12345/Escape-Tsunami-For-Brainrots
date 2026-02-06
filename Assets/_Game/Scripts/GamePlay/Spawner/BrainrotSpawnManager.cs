@@ -19,7 +19,7 @@ public class BrainrotSpawnManager : MonoBehaviour
 
     [Header("Prewarm Settings")]
     [SerializeField] private bool prewarmOnStart = true;
-    [SerializeField] private int prewarmPoolsPerFrame = 3;
+    [SerializeField] private int prewarmPoolsPerFrame = 100;
 
     private readonly Dictionary<string, ObjectPool<BrainrotController>> pools = new();
     private readonly HashSet<BrainrotController> brainrotActives = new();
@@ -112,21 +112,30 @@ public class BrainrotSpawnManager : MonoBehaviour
             if (group.spawnPoints == null || group.spawnPoints.Count == 0)
                 continue;
 
+            if (group.currentSpawned >= group.maxSpawnCount)
+                continue;
+
             foreach (var point in group.spawnPoints)
             {
+                if (group.currentSpawned >= group.maxSpawnCount)
+                    break;
+
                 if (!RollSpawnPoint(group))
                     continue;
 
                 SpawnAtPoint(group, point, group.rarityGroup);
+                group.currentSpawned++;
                 spawnedThisFrame++;
 
-                // Yield to next frame if we've spawned too many this frame
                 if (spawnedThisFrame >= maxSpawnPerFrame)
                 {
                     await UniTask.Yield(PlayerLoopTiming.Update);
                     spawnedThisFrame = 0;
                 }
             }
+
+            // reset spawn group count for next spawn cycle
+            group.currentSpawned = 0;
         }
     }
 
@@ -145,10 +154,10 @@ public class BrainrotSpawnManager : MonoBehaviour
             return;
 
         var data = dataList[UnityEngine.Random.Range(0, dataList.Count)];
-        Spawn(data, point.position);
+        Spawn(data, point.position, group);
     }
-
-    private void Spawn(BrainrotDataSO data, Vector3 pos)
+    
+    private void Spawn(BrainrotDataSO data, Vector3 pos, BrainrotSpawnGroup group)
     {
         var pool = GetPool(data);
         var brainrot = pool.Get();
@@ -156,7 +165,7 @@ public class BrainrotSpawnManager : MonoBehaviour
         brainrot.transform.position = pos;
         brainrot.Init(b => pool.Release(b));
 
-        brainrotActives.Add(brainrot);
+    brainrotActives.Add(brainrot);
         brainrot.Events.OnRemovedFromSpawn += HandleBrainrotRemoved;
     }
 

@@ -34,7 +34,8 @@ public class CharacterAttackController : MonoBehaviour
             actorTransform.forward,
             HorizontalForce,
             VerticalForce,
-            actor
+            actor,
+            false
         );
     }
 }

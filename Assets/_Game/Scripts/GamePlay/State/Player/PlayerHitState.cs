@@ -26,7 +26,7 @@ public class PlayerHitState : PlayerBaseState
 
         player.MoveHitOnly();
 
-        if (player.HitReaction.Active && !_isEndHit)
+        if (!player.HitReaction.Active && !_isEndHit)
         {
             _isEndHit = true;
             player.EndHit();

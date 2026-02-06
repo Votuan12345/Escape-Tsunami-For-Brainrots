@@ -1,6 +1,7 @@
 using Cysharp.Text;
 using System.Collections;
 using System.Collections.Generic;
+using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 
@@ -31,8 +32,8 @@ public class BrainrotView : MonoBehaviour
 
     private WorldCounter worldCounter;
     private BrainrotController brainrot;
-    private bool isStartTimer = false;
-
+    private bool isStartTimer;
+    
     public Vector3 LifeTimePos => lifeTimeOb != null ? lifeTimeOb.transform.position : Vector3.zero;
 
     private void Awake()
@@ -75,10 +76,7 @@ public class BrainrotView : MonoBehaviour
 
     private void OnDisable()
     {
-        if (worldCounter != null)
-        {
-            worldCounter.Stop();
-        }
+        worldCounter?.Stop();
     }
 
     public void ShowModelView(bool isShow)
@@ -112,6 +110,7 @@ public class BrainrotView : MonoBehaviour
             strengthOb.SetActive(isShow);
     }
 
+    // ReSharper disable Unity.PerformanceAnalysis
     public void ShowLifeTime(bool isShow)
     {
         if (isShow)
@@ -139,5 +138,4 @@ public class BrainrotView : MonoBehaviour
         if(optimize) ShowModelView(false);
         else brainrot.FSM.CurrentState?.OnView();
     }
-
 }

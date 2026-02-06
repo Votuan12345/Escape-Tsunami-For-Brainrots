@@ -1,28 +1,39 @@
 using UnityEngine;
 using DG.Tweening;
 using System;
+using TMPro;
 
 public class WaveEntity : MonoBehaviour
 {
-    [SerializeField] private float hitHorizontalForce = 400f;
+    [SerializeField] private float hitHorizontalForce = 300f;
+    [SerializeField] private MeshRenderer meshRenderer;
+    [SerializeField] private SpriteRenderer emojiRenderer;
+    [SerializeField] private TextMeshPro nameWaveText;
     
     private Transform start;
     private Transform end;
     private float speed;
     private Tween moveTween;
     private Action<WaveEntity> releaseCallback;
-
+    
     public void Init(
+        string nameWave,
         Transform start,
         Transform end,
         float speed,
+        Sprite iconEmoji,
+        Material material,
         Action<WaveEntity> onRelease)
     {
         this.start = start;
         this.end = end;
         this.speed = speed;
         this.releaseCallback = onRelease;
-
+        
+        if(meshRenderer != null) meshRenderer.sharedMaterial = material;
+        if(emojiRenderer != null) emojiRenderer.sprite = iconEmoji;
+        if(nameWaveText != null) nameWaveText.text = nameWave;
+        
         transform.position = start.position;
         PlayMove();
     }
@@ -62,6 +73,6 @@ public class WaveEntity : MonoBehaviour
         
         if(actor.CurrentActorZone != ActorZone.BossMap) return;
         
-        hit.ApplyHit(new HitInfo(-transform.right, hitHorizontalForce, 0f, null));
+        hit.ApplyHit(new HitInfo(-transform.right, hitHorizontalForce, 0f, null, true));
     }
 }

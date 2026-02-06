@@ -65,14 +65,14 @@ public class NpcBrain : INpcBrain
         if (npc.CarryController.HasBrainrot)
             return;
 
-        // 3.Sell
+        // 2.Sell
         if (npc.Blackboard.CanSell)
         {
             StartGoal(NpcGoal.SellSlot);
             return;
         }
 
-        // 5. Pick outside the map
+        // 3. Pick outside the map
         if (npc.Blackboard.HasBrainrotOutside)
         {
             StartGoal(NpcGoal.PickOutsideAndBringHome);

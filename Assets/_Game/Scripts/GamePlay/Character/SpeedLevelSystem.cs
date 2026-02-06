@@ -12,9 +12,9 @@ public class SpeedLevelSystem
         this.factor = factor;
     }
 
-    public void LevelUp(int level = 1)
+    public void UpdateLevel(int level)
     {
-        Level += level;
+        Level = level;
     }
 
     public float GetSpeed()

@@ -23,13 +23,11 @@ public class AudioManager : Singleton<AudioManager>
     public AudioClip sfxButton;
     public AudioClip sfxCollectMoney;
     public AudioClip sfxBoosterX2Money;
-    public AudioClip sfxBossAttack;
     public AudioClip sfxBrainrotCollected;
     public AudioClip sfxEffectCollected;
-    public AudioClip sfxBaoDong;
-    public AudioClip sfxCloseDoor;
     public AudioClip sfxPopupOpen;
     public AudioClip sfxBuy;
+    public AudioClip sfxWave;
 
     public PlayerData AudioData { get; private set; }
     public bool IsMusicOn { get; private set; }
@@ -122,4 +120,5 @@ public class AudioManager : Singleton<AudioManager>
         foreach (var src in sfxSources)
             src.mute = mute;
     }
+    
 }

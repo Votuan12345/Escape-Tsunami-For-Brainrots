@@ -15,7 +15,8 @@ public class NpcHitReaction : MonoBehaviour, IHitReceiver
     public bool IsActive => active;
 
     public Transform MyHouse => npc.House.transform;
-
+    public bool IsTsunamiHit { get; set; }
+    
     public void Init(NpcController npc, Rigidbody rb)
     {
         this.npc = npc;
@@ -37,6 +38,8 @@ public class NpcHitReaction : MonoBehaviour, IHitReceiver
             }
         }
 
+        IsTsunamiHit = hit.IsTsunamicHit;
+        
         var dir = hit.AttackDirection;
         dir.y = 0f;
         dir.Normalize();

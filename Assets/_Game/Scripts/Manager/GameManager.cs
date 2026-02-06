@@ -14,12 +14,12 @@ public class GameManager : Singleton<GameManager>
     [SerializeField] private TutorialManager tutorialManager;
 
     public event Action<int> OnChangeStrengthLevel;
+    public event Action<int> OnChangeSpeedLevel;
     public event Action<string> OnAddBrainrotCollected;
     public event Action<int> OnCupChanged;
     public event Action<InventoryDataSO, bool> OnEquipInventory;
     public event Action<string> OnEquipOutfit;
     public event Action<float, bool> OnBuffCoin;
-    public event Action<int> OnChangeSpeedLevel;
     
     public TutorialManager TutorialManager => tutorialManager;
     public VibrationManager VibrationManager => vibrationManager;
@@ -44,7 +44,15 @@ public class GameManager : Singleton<GameManager>
         int newStrengthLevel = playerData.StrengthLevel + 1;
 
         playerData.SetStrengthLevel(newStrengthLevel);
-        OnChangeStrengthLevel.Invoke(newStrengthLevel);
+        OnChangeStrengthLevel?.Invoke(newStrengthLevel);
+    }
+    
+    public void UpdateSpeedLevel()
+    {
+        int newSpeedLevel = playerData.SpeedLevel + 1;
+
+        playerData.SetSpeedLevel(newSpeedLevel);
+        OnChangeSpeedLevel?.Invoke(newSpeedLevel);
     }
 
     public void UpdateMoney(int amount)

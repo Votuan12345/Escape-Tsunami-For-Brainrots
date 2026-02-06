@@ -32,7 +32,7 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
     [SerializeField] private float reachDistance = 0.5f;
 
     [Header("Strength")]
-    [SerializeField] private float baseStrength = 40f;
+    [SerializeField] private float baseStrength = 45f;
     [SerializeField] private float logFactor = 25f;
     [SerializeField] private float linearFactor = 4.0f;
     [SerializeField] private float minMultiplier = 0.3f;
@@ -263,7 +263,11 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
     {
         await UniTask.Delay(TimeSpan.FromSeconds(1f));
 
-        transform.position = deadPoint.position;
+        if (hitReaction.IsTsunamiHit)
+        {
+            transform.position = deadPoint.position;
+            hitReaction.IsTsunamiHit = false;
+        }
         
         FSM.ChangeState(FSM.IdleState);
     }

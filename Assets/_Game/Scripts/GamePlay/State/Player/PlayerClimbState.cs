@@ -13,7 +13,9 @@ public class PlayerClimbState : PlayerBaseState
 
     public override void OnEnter()
     {
-        //animator.SetBool(IsClimb, true);
+        animator.SetBool(IsClimb, true);
+        animator.SetBool(IsJump, false);
+        animator.SetBool(IsMove, false);
         
         player.ResetVerticalVelocity();
         
@@ -74,6 +76,6 @@ public class PlayerClimbState : PlayerBaseState
 
     public override void OnExit()
     {
-        //animator.SetBool(IsClimb, false);
+        animator.SetBool(IsClimb, false);
     }
 }

@@ -12,12 +12,13 @@ public class PlayerHitReaction : MonoBehaviour, IHitReceiver
 
     private Vector3 _externalVelocity;
     private bool _active;
-
+    
     public Vector3 ExternalVelocity => _externalVelocity;
     public bool Active => _active;
     
     public Transform MyHouse => _player.MyHouse;
-
+    public bool IsTsunamiHit { get; set; }
+    
     public void Init(PlayerController player)
     {
         this._player = player;
@@ -33,19 +34,15 @@ public class PlayerHitReaction : MonoBehaviour, IHitReceiver
         var dir = hit.AttackDirection;
         dir.y = 0f;
         dir.Normalize();
-
-        //externalVelocity = dir * hit.HorizontalForce;
-
-        //if (player.Grounded)
-        //    externalVelocity.y = hit.VerticalForce;
-
+        
+        IsTsunamiHit = hit.IsTsunamicHit;
         _externalVelocity = dir * hit.HorizontalForce * speedMultiplier;
 
         if (_player.Grounded)
         {
             _externalVelocity.y = hit.VerticalForce;
         }
-
+        
         _active = true;
         _player.Events.OnHitTaken?.Invoke(hit);
     }
@@ -72,8 +69,11 @@ public class PlayerHitReaction : MonoBehaviour, IHitReceiver
     private bool CheckEndHit()
     {
         if (!_active) return false;
-
-        if (_externalVelocity.sqrMagnitude <= stopThreshold * stopThreshold)
+        
+        var velocity = _externalVelocity;
+        if(velocity.y < 0f) velocity.y = 0f;
+        
+        if (velocity.sqrMagnitude <= stopThreshold * stopThreshold)
         {
             EndHit();
             return true;
@@ -84,6 +84,8 @@ public class PlayerHitReaction : MonoBehaviour, IHitReceiver
 
     public bool IsNearlyStopped(float threshold)
     {
+        var velocity = _externalVelocity;
+        if(velocity.y < 0f) velocity.y = 0f;
         return _externalVelocity.sqrMagnitude <= threshold * threshold;
     }
 

@@ -9,7 +9,12 @@ public class BrainrotSpawnGroup
 
     [Range(0, 100)]
     public float spawnChancePercent;
-
+    
+    [Tooltip("Maximum number of brainrots that can be spawned from this group at once")]
+    public int maxSpawnCount = 10;
+    [HideInInspector]
+    public int currentSpawned;
+    
     [Tooltip("List of spawn locations for this group")]
     public List<Transform> spawnPoints;
 

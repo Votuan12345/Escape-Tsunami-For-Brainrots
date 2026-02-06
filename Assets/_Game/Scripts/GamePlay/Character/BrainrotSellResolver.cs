@@ -25,7 +25,7 @@
         // 2. Return to pool
         brainrot.Invalidate(BrainrotInvalidateReason.Sold, false);
 
-        GameLogger.Log($"Sold brainrot at slot {slot.Index}");
+//        GameLogger.Log($"Sold brainrot at slot {slot.Index}");
         return true;
     }
 }

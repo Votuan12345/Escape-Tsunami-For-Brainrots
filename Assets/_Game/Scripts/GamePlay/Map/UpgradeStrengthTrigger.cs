@@ -8,7 +8,7 @@ public class UpgradeStrengthTrigger : MonoBehaviour
     {
         if (other.CompareTag(GameConst.PlayerTag))
         {
-            UIManager.Instance.StrengthPanel.Show(true);
+            UIManager.Instance.UpgradePanel.Show(true);
         }
     }
 
@@ -16,7 +16,7 @@ public class UpgradeStrengthTrigger : MonoBehaviour
     {
         if (other.CompareTag(GameConst.PlayerTag))
         {
-            UIManager.Instance.StrengthPanel.Show(false);
+            UIManager.Instance.UpgradePanel.Show(false);
         }
     }
 }

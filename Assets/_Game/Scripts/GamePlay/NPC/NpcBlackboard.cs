@@ -19,18 +19,12 @@ public class NpcBlackboard
 
     // === Flags ===
     public bool HasBrainrotOutside {  get; private set; }
-    public bool HasStealableHouse { get; private set; }
     public bool HasAvailableSlot {  get; private set; }
     public bool ShouldBringHome { get; private set; }
-    public bool IsUnderThreat { get; private set; }
     public bool CanSell { get; private set; }
 
     // === Threat / Chase ===
     public ICharacterActor Thief { get; private set; }
-    public bool HasThief => Thief != null;
-    public float ChaseTimer { get; private set; }
-    public float MaxChaseTime = 8f;
-    public Vector3 ChaseOrigin;
 
     // === Combat / Chase ===
     public ICharacterActor CombatTarget { get; private set; }
