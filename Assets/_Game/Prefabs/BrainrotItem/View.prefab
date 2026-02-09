@@ -68,7 +68,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 8, y: 0.01}
+  m_SizeDelta: {x: 8, y: 0.8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &2870450658302757952
 MeshRenderer:
@@ -202,7 +202,7 @@ MonoBehaviour:
   _SortingLayer: 0
   _SortingLayerID: 0
   _SortingOrder: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_renderer: {fileID: 2870450658302757952}
   m_maskType: 0
 --- !u!1 &1732855125049635016
@@ -240,7 +240,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0.728}
-  m_SizeDelta: {x: 8, y: 0.01}
+  m_SizeDelta: {x: 8, y: 0.8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &8974003531273122757
 MeshRenderer:
@@ -462,7 +462,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 8, y: 0.01}
+  m_SizeDelta: {x: 8, y: 0.8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &7324830677536912479
 MeshRenderer:
@@ -634,7 +634,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 8, y: 0.01}
+  m_SizeDelta: {x: 8, y: 0.8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &608531030432638677
 MeshRenderer:
@@ -1043,7 +1043,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 8, y: 0.01}
+  m_SizeDelta: {x: 8, y: 0.8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &7975919212490514802
 MeshRenderer:

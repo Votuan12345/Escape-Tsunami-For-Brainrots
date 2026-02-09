@@ -149,7 +149,7 @@ public class HouseSlotManager : MonoBehaviour
 
     public HouseSlot GetSlotSell()
     {
-        return slots.Find(s => s && s.CurrentBrainrot && s.IsOccupied && s.Floor == HouseFloor.Floor1);
+        return slots.Find(s => s && s.CurrentBrainrot && s.IsOccupied);
     }
 
     #endregion

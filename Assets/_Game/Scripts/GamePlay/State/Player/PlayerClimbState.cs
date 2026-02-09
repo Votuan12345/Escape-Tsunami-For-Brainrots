@@ -19,15 +19,15 @@ public class PlayerClimbState : PlayerBaseState
         
         player.ResetVerticalVelocity();
         
-        Vector3 snapPos = climbInfo.enterPoint;
-        snapPos.y = player.transform.position.y;
-
-        player.CharacterController.enabled = false;
-        player.transform.position = snapPos;
+        // Vector3 snapPos = climbInfo.enterPoint;
+        // snapPos.y = player.transform.position.y;
+        //
+        // player.CharacterController.enabled = false;
+        // player.transform.position = snapPos;
         player.transform.rotation = Quaternion.LookRotation(climbInfo.ladderForward);
-        player.CharacterController.enabled = true;
+        // player.CharacterController.enabled = true;
     }
-
+    
     public override void OnUpdate()
     {
         Vector2 move = player.Input.Move;

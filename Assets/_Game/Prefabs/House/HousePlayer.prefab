@@ -12,13 +12,13 @@ GameObject:
   - component: {fileID: 3807127487398712827}
   - component: {fileID: 3815081906689270252}
   - component: {fileID: 8423316346320018364}
-  m_Layer: 11
+  m_Layer: 13
   m_Name: Floor2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2610298847465973813
 Transform:
   m_ObjectHideFlags: 0
@@ -126,12 +126,12 @@ GameObject:
   - component: {fileID: 6135039556839277180}
   - component: {fileID: 8425470223390148335}
   - component: {fileID: 5175659100091726819}
-  m_Layer: 1
+  m_Layer: 0
   m_Name: Place
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &6135039556839277180
 Transform:
@@ -420,13 +420,13 @@ GameObject:
   - component: {fileID: 8184624092652045598}
   - component: {fileID: 3825246899936096525}
   - component: {fileID: 293339192541137432}
-  m_Layer: 11
+  m_Layer: 13
   m_Name: Floor3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2109031639288668081
 Transform:
   m_ObjectHideFlags: 0
@@ -537,7 +537,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1419609761813422186
 Transform:
@@ -1828,6 +1828,7 @@ GameObject:
   - component: {fileID: 7250420376166058527}
   - component: {fileID: 3275296251244277784}
   - component: {fileID: 4921671034140328478}
+  - component: {fileID: 1113661421913856262}
   m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
@@ -1989,6 +1990,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_renderer: {fileID: 3275296251244277784}
   m_maskType: 0
+--- !u!114 &1113661421913856262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7198984007679880300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40ae746c1997e64468cf5903c3e9459b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lockY: 1
+  invert: 0
 --- !u!1 &7433378437145736165
 GameObject:
   m_ObjectHideFlags: 0
@@ -2851,6 +2866,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
         type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
+        type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -2944,6 +2964,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: DwSlot (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
+        type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
         type: 3}
@@ -3811,6 +3836,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
         type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
+        type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -4003,6 +4033,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
         type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
+        type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -4192,6 +4227,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: DwSlot (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
+        type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
         type: 3}
@@ -4483,6 +4523,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
         type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
+        type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -4576,6 +4621,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: DwSlot (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
+        type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
         type: 3}
@@ -4963,6 +5013,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
         type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
+        type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -5155,6 +5210,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
         type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
+        type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -5248,6 +5308,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: DwSlot (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
+        type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3217032672531416267, guid: 50f54c6fff4c5db4282d4f2ed568e887,
         type: 3}

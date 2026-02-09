@@ -475,7 +475,8 @@ namespace Game.Player
 
                     _tutorialManager.OnDropBrainrot();
                 }
-                else carryController.CurrentBrainrot.Invalidate(BrainrotInvalidateReason.RemovedByGameRule, false);
+                else if(hitReaction.IsTsunamiHit) 
+                    carryController.CurrentBrainrot.Invalidate(BrainrotInvalidateReason.RemovedByGameRule, false);
             }
             else
             {
@@ -574,7 +575,8 @@ namespace Game.Player
                 _controller.enabled = true;
                 resurrectionEffect.SetActive(true);
                 ResurrectionEffectOff().Forget();
-            
+                AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxRebirth);
+                
                 await UniTask.Yield();
                 GameManager.Instance.CameraSwitcher.ResetDampingCameraFollow();
                 

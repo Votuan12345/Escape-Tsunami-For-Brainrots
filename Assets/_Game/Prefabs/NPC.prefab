@@ -436,6 +436,7 @@ Transform:
   - {fileID: 7593046225516564766}
   - {fileID: 1537829820326370206}
   - {fileID: 6979022333188247491}
+  - {fileID: 7790798962860884110}
   - {fileID: 4487314933704710540}
   - {fileID: 2768007093247368096}
   m_Father: {fileID: 0}
@@ -547,11 +548,18 @@ MonoBehaviour:
   linearFactor: 4
   minMultiplier: 0.3
   AttackDelay: 0.3
-  scanRadius: 10
+  scanRadius: 5
   scanInterval: 0.2
   targetLayer:
     serializedVersion: 2
     m_Bits: 1152
+  delayStartGame: 1
+  checkGround: {fileID: 7790798962860884110}
+  GroundedRadius: 0.28
+  GroundLayers:
+    serializedVersion: 2
+    m_Bits: 14336
+  castDistance: 0.15
 --- !u!114 &5553449991950012880
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -593,6 +601,38 @@ MonoBehaviour:
   stopThreshold: 0.05
   maxHitSpeed: 6
   speedMultiplier: 0.5
+  hitGravity: -50
+--- !u!1 &5325583522292804512
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7790798962860884110}
+  m_Layer: 10
+  m_Name: CheckGround
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7790798962860884110
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5325583522292804512}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.585, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3489016407481983595}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6007275231685223172
 GameObject:
   m_ObjectHideFlags: 0

@@ -92,7 +92,7 @@ GameObject:
   - component: {fileID: 4469763947674303170}
   - component: {fileID: 8018722757326979362}
   - component: {fileID: 6810078785657642218}
-  m_Layer: 2
+  m_Layer: 0
   m_Name: DwSlot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -136,6 +136,7 @@ MonoBehaviour:
   brainrotPoint: {fileID: 7700359551608589326}
   isReverse: 1
   moneyView: {fileID: 6810078785657642218}
+  sellPos: {fileID: 2821047121744104784}
   state: 1
   slotId: 
   floor: 1
@@ -161,7 +162,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7700359551608589326}
-  m_Layer: 2
+  m_Layer: 0
   m_Name: BrainrotPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -199,7 +200,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &4953021434461867954
 Transform:
@@ -278,7 +279,7 @@ GameObject:
   - component: {fileID: 2971328295465686975}
   - component: {fileID: 4022655342994189298}
   - component: {fileID: 1395515749878327435}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: TxDolar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -465,11 +466,11 @@ GameObject:
   - component: {fileID: 5727832700253836127}
   - component: {fileID: 4807544012990647877}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: SellPos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &2821047121744104784
 Transform:

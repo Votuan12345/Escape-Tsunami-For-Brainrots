@@ -6,7 +6,8 @@ public class NpcHitReaction : MonoBehaviour, IHitReceiver
     [SerializeField] private float stopThreshold = 0.05f;
     [SerializeField] private float maxHitSpeed = 6f;
     [SerializeField] private float speedMultiplier = 0.5f;
-
+    [SerializeField] private float hitGravity = -50f;
+    
     private Rigidbody rb;
     private NpcController npc;
     private Vector3 _velocity;
@@ -56,7 +57,14 @@ public class NpcHitReaction : MonoBehaviour, IHitReceiver
         if (!active) return;
 
         var adjustedDamping = damping * speedMultiplier;
-
+        
+        if (!npc.CheckGround(out RaycastHit raycastHit))
+        {
+            //if(raycastHit.point.y < )
+            _velocity.y += hitGravity * Time.deltaTime;
+        }
+        else _velocity.y = 0f;
+        
         _velocity = Vector3.Lerp(
             _velocity,
             Vector3.zero,
@@ -67,7 +75,7 @@ public class NpcHitReaction : MonoBehaviour, IHitReceiver
 
         rb.MovePosition(rb.position + displacement);
 
-        if (_velocity.sqrMagnitude <= stopThreshold * stopThreshold)
+        if (_velocity.sqrMagnitude <= stopThreshold * stopThreshold || npc.transform.position.y < 0f)
         {
             EndHit();
         }
@@ -75,7 +83,7 @@ public class NpcHitReaction : MonoBehaviour, IHitReceiver
 
     public bool IsNearlyStopped(float threshold)
     {
-        return _velocity.sqrMagnitude <= threshold * threshold;
+        return _velocity.sqrMagnitude <= threshold * threshold || npc.transform.position.y < 0f;
     }
 
     public void EndHit()

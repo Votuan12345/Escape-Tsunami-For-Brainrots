@@ -10,11 +10,12 @@ public class HouseSlot : MonoBehaviour
     [SerializeField] private Transform brainrotPoint;
     [SerializeField] private bool isReverse;
     [SerializeField] private HouseSlotMoneyView moneyView;
-
+    [SerializeField] private Transform sellPos;
+    
     [Header("Runtime")]
     [SerializeField, ReadOnly] private HouseSlotState state = HouseSlotState.Locked;
     [SerializeField, ReadOnly] private string slotId;
-
+    
     [Header("Floor")]
     [SerializeField] private HouseFloor floor;
 
@@ -33,7 +34,8 @@ public class HouseSlot : MonoBehaviour
     public Transform BrainrotPoint => brainrotPoint;
     public HouseFloor Floor => floor;
     public BrainrotController CurrentBrainrot { get; private set; }
-
+    public Vector3 SellPos => sellPos.position;
+    
         // ===== Events =====
     //public event Action<HouseSlot> OnUnlocked;
     public event Action<HouseSlot> OnBrainrotPlaced;

@@ -38,10 +38,8 @@ public class BrainrotPickup : MonoBehaviour
         }
     }
 
-    public void AttachTo(Transform attachPoint, bool isPlayer, bool isNoise = true)
+    public void AttachTo(Transform attachPoint)
     {
-        if(isNoise) EmitPickNoise(isPlayer);
-
         EnableCollider(false);
         brainrot.transform.SetParent(attachPoint);
         brainrot.transform.localPosition = Vector3.zero;
@@ -61,11 +59,6 @@ public class BrainrotPickup : MonoBehaviour
         brainrot.transform.position = pos;
 
         EnableCollider(true);
-    }
-
-    private void EmitPickNoise(bool isPlayer)
-    {
-        BrainrotNoiseSystem.Emit(new BrainrotPickNoise(isPlayer, transform.position, wakeRadius, brainrot));
     }
 
     public void EnableCollider(bool isEnable)

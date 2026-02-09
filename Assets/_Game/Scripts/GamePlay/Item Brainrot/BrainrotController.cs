@@ -220,7 +220,7 @@ public class BrainrotController : MonoBehaviour
     public void Pick(Transform carrier, Transform attachPoint, bool isPlayer)
     {
         Carryable.Pick(carrier);
-        Pickup.AttachTo(attachPoint, isPlayer);
+        Pickup.AttachTo(attachPoint);
         
         // if (!isPlayer)
         // {
@@ -241,6 +241,7 @@ public class BrainrotController : MonoBehaviour
         Events.OnPick?.Invoke(this);
     }
 
+    // ReSharper disable Unity.PerformanceAnalysis
     public void Drop(ICharacterActor actor)
     {
         if (actor == null) return;

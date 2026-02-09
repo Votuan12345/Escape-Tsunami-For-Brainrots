@@ -41,16 +41,26 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
     public float AttackDelay = 0.3f;
 
     [Header("Combat Scanner")]
-    [SerializeField] private float scanRadius = 10f;
+    [SerializeField] private float scanRadius = 5f;
     [SerializeField] private float scanInterval = 0.2f;
     [SerializeField] private LayerMask targetLayer;
-
+    
+    [Header("Delay StartGame")]
+    [SerializeField] private float delayStartGame = 1f;
+    
+    [Header("Check Ground")]
+    [SerializeField] private Transform checkGround;
+    public float GroundedRadius = 0.28f;
+    public LayerMask GroundLayers;
+    public float castDistance = 0.15f;
+    
     #endregion
 
     #region private, Ref Public
     private CharacterCarryStrength carryStrength;
     private SpeedLevelSystem speedLevelSystem;
-    
+    private float delayTimer = 0f;
+    private bool isInit = false;
     public float CarryMultiplier { get; private set; } = 1f;
 
     public WanderPointManager WanderPointManager => wanderPointManager;
@@ -171,6 +181,17 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
 
     private void Update()
     {
+        if (!isInit)
+        {
+            delayTimer += Time.deltaTime;
+            if (delayTimer >= delayStartGame)
+            {
+                isInit = true;
+            }
+
+            return;
+        }
+
         // Chase
         Blackboard.TickCombat();
 
@@ -263,7 +284,7 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
     {
         await UniTask.Delay(TimeSpan.FromSeconds(1f));
 
-        if (hitReaction.IsTsunamiHit)
+        if (hitReaction.IsTsunamiHit || transform.position.y < 0f)
         {
             transform.position = deadPoint.position;
             hitReaction.IsTsunamiHit = false;
@@ -309,7 +330,8 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
             ActionController.EndCurrent();
             ActionController.TryStart(ActionController.dropBrainrotAction);
         }
-        else carryController.CurrentBrainrot.Invalidate(BrainrotInvalidateReason.RemovedByGameRule, false);
+        else if(hitReaction.IsTsunamiHit)
+            carryController.CurrentBrainrot.Invalidate(BrainrotInvalidateReason.RemovedByGameRule, false);
     }
     #endregion
 
@@ -371,6 +393,28 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
         BrainrotSellResolver.TrySell(this, currentSellSlot);
     }
 
+    public void TrySellOnTheFloor(HouseSlot slot)
+    {
+        if(slot == null) return;
+        
+        BrainrotSellResolver.TrySell(this, slot);
+    }
+    #endregion
+
+    #region  Ground Check
+    public bool CheckGround(out RaycastHit hit)
+    {
+        return Physics.SphereCast(
+            checkGround.position,
+            GroundedRadius,
+            Vector3.down, out hit,
+            castDistance,
+            GroundLayers,
+            QueryTriggerInteraction.Ignore
+        );
+    }
+    
+
     #endregion
 
 #if UNITY_EDITOR
@@ -380,10 +424,14 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
         GameLogger.Log(ActionController.CurrentAction);
     }
 
-    private void OnDrawGizmos()
+    private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, scanRadius);
+        
+        Gizmos.color = Color.blue;
+        Gizmos.DrawWireSphere(checkGround.position, GroundedRadius);
     }
+
 #endif
 }

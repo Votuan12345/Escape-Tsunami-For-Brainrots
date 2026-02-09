@@ -2629,7 +2629,7 @@ MonoBehaviour:
   bindings:
   - inventoryId: w1
     attackConfig:
-      range: 4
+      range: 2.2
       angle: 120
       targetMask:
         serializedVersion: 2
@@ -2637,7 +2637,7 @@ MonoBehaviour:
       originHeight: 1
   - inventoryId: w2
     attackConfig:
-      range: 4.4
+      range: 2.42
       angle: 120
       targetMask:
         serializedVersion: 2
@@ -2645,7 +2645,7 @@ MonoBehaviour:
       originHeight: 1
   - inventoryId: w3
     attackConfig:
-      range: 4.6
+      range: 2.53
       angle: 120
       targetMask:
         serializedVersion: 2
@@ -2653,7 +2653,7 @@ MonoBehaviour:
       originHeight: 1
   - inventoryId: w4
     attackConfig:
-      range: 4.8
+      range: 2.64
       angle: 120
       targetMask:
         serializedVersion: 2
@@ -2661,7 +2661,7 @@ MonoBehaviour:
       originHeight: 1
   - inventoryId: w5
     attackConfig:
-      range: 5
+      range: 2.75
       angle: 120
       targetMask:
         serializedVersion: 2
@@ -2669,7 +2669,7 @@ MonoBehaviour:
       originHeight: 1
   - inventoryId: w6
     attackConfig:
-      range: 5.5
+      range: 3.025
       angle: 120
       targetMask:
         serializedVersion: 2
@@ -2769,7 +2769,7 @@ Transform:
   m_GameObject: {fileID: 3713725973011135865}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.5}
+  m_LocalPosition: {x: 0, y: 0, z: -0.66}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5522,7 +5522,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   input: {fileID: 6771828790480012143}
   cameraController: {fileID: 0}
-  _animator: {fileID: 3946369906027040830}
+  animator: {fileID: 0}
   checkGround: {fileID: 4046148174176115822}
   checkAutoJump: {fileID: 7218728097020307408}
   carryController: {fileID: 5024062895580474555}
@@ -5535,11 +5535,13 @@ MonoBehaviour:
   fitoutManager: {fileID: 3469284561125873156}
   myHouse: {fileID: 0}
   smokeEffect: {fileID: 2805677506553974147}
-  _climbDetector: {fileID: 3650292802353667858}
-  MoveSpeed: 6
-  SprintSpeed: 20
-  RotationSmoothTime: 0.12
-  SpeedChangeRate: 10
+  resurrectionEffect: {fileID: 0}
+  climbDetector: {fileID: 3650292802353667858}
+  deadPoint: {fileID: 0}
+  baseSpeed: 6
+  sprintSpeed: 20
+  rotationSmoothTime: 0.12
+  speedChangeRate: 10
   JumpHeight: 2.5
   Gravity: -13
   JumpTimeout: 0.1
@@ -5548,7 +5550,7 @@ MonoBehaviour:
   GroundedRadius: 0.28
   GroundLayers:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 0
   castDistance: 0.15
   AttackDelay: 0.3
   OriginAttack: {fileID: 7670715615273086668}
@@ -5596,6 +5598,7 @@ MonoBehaviour:
   damping: 10
   hitGravity: -100
   speedMultiplier: 0.5
+  stopThreshold: 0.05
 --- !u!1 &8832643751743842039
 GameObject:
   m_ObjectHideFlags: 0
@@ -6342,12 +6345,6 @@ GameObject:
 --- !u!1 &1819353154629581394 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8801862969271599072, guid: 66813d6b1870b1943acd7c2c1d4e6537,
-    type: 3}
-  m_PrefabInstance: {fileID: 7140980243798918578}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &3946369906027040830 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 6187252333110302092, guid: 66813d6b1870b1943acd7c2c1d4e6537,
     type: 3}
   m_PrefabInstance: {fileID: 7140980243798918578}
   m_PrefabAsset: {fileID: 0}

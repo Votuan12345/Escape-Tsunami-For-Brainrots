@@ -104,10 +104,11 @@ public class NpcIntentResolver
         }
     }
     
+    // ReSharper disable Unity.PerformanceAnalysis
     private CharacterIntentData ResolveSellSlot()
     {
         var slot = npc.Blackboard.TargetSellSlot;
-        if (slot == null)
+        if (slot is null)
         {
             npc.AbortCurrentGoal();
             return default;
@@ -116,22 +117,40 @@ public class NpcIntentResolver
         if (!npc.Blackboard.HasSetSlotSellTarget)
         {
             npc.Blackboard.HasSetSlotSellTarget = true;
-            npc.SetMoveTarget(slot.transform.position);
+            if (slot.Floor == HouseFloor.Floor1)
+            {
+                npc.SetMoveTarget(slot.SellPos);
+            }
+            else
+            {
+                npc.SetMoveTarget(slot.House.transform.position);
+            }
 
             return default;
         }
 
-        if(npc.CurrentSellSlot == slot)
+        if (slot.Floor == HouseFloor.Floor1)
         {
-            npc.TrySell();
-            npc.AbortCurrentGoal();
-            return default;
-        }
+            if(npc.CurrentSellSlot == slot)
+            {
+                npc.TrySell();
+                npc.AbortCurrentGoal();
+                return default;
+            }
 
-        if(npc.HasReachedTarget() && (npc.CurrentSellSlot == null || npc.CurrentSellSlot != slot))
+            if(npc.HasReachedTarget() && (npc.CurrentSellSlot == null || npc.CurrentSellSlot != slot))
+            {
+                npc.AbortCurrentGoal();
+                return default;
+            }
+        }
+        else
         {
-            npc.AbortCurrentGoal();
-            return default;
+            if (npc.HasReachedTarget())
+            {
+                npc.TrySellOnTheFloor(slot);
+                npc.AbortCurrentGoal();
+            }
         }
 
         return default;

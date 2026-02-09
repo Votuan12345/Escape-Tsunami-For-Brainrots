@@ -28,6 +28,7 @@ public class AudioManager : Singleton<AudioManager>
     public AudioClip sfxPopupOpen;
     public AudioClip sfxBuy;
     public AudioClip sfxWave;
+    public AudioClip sfxRebirth;
 
     public PlayerData AudioData { get; private set; }
     public bool IsMusicOn { get; private set; }
