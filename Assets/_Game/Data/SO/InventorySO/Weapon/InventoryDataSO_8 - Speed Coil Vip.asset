@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 844e01a6b60850249806a57368b4c449, type: 3}
+  m_Name: InventoryDataSO_8 - Speed Coil Vip
+  m_EditorClassIdentifier: 
+  id: w8
+  type: 0
+  icon: {fileID: 21300000, guid: 268187025c2d7ae4a93f5d6744a9faf7, type: 3}
+  background: {fileID: 21300000, guid: 9f6ac0478cddd384698fdc20a9f4e0ca, type: 3}
+  adsToUnlock: 6
+  buff:
+    coinPercent: 0
+    speedPercent: 20
+  petVisual:
+    mesh: {fileID: 0}
+    materials: []
+  weaponVisual:
+    Mesh: {fileID: 4300000, guid: accf6b7803f345b4983bcafba11d4925, type: 2}
+    Materials:
+    - {fileID: 2100000, guid: 7fa24b1c43439774a8f6e234c3c2191c, type: 2}
+    LocalPosition: {x: 0.056, y: -0.175, z: 0.478}
+    LocalRotation: {x: -10.416, y: -27.176, z: 7.32}
+    Scale: {x: 10, y: 10, z: 10}
+    canAttack: 0

@@ -497,8 +497,12 @@ MonoBehaviour:
   lockColor: {r: 0.5294118, g: 0.5294118, b: 0.5294118, a: 1}
   adsParent: {fileID: 5264019108502545916}
   adsTxt: {fileID: 8746518087936075056}
-  buffCoinTxt: {fileID: 2039417845407367201}
-  buffSpeedTxt: {fileID: 0}
+  buffCoin:
+    buffTxt: {fileID: 2039417845407367201}
+    parent: {fileID: 5516843686862106812}
+  buffSpeed:
+    buffTxt: {fileID: 0}
+    parent: {fileID: 0}
 --- !u!114 &8377498975341032552
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -596,7 +600,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5240499569446886889
 RectTransform:
   m_ObjectHideFlags: 0

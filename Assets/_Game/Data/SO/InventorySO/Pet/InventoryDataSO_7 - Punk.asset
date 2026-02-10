@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 844e01a6b60850249806a57368b4c449, type: 3}
+  m_Name: InventoryDataSO_7 - Punk
+  m_EditorClassIdentifier: 
+  id: p7
+  type: 2
+  icon: {fileID: 21300000, guid: b75da8c975e0d57448bb47a3888a2e74, type: 3}
+  background: {fileID: 21300000, guid: df8355d63eecbf945bb815394871795d, type: 3}
+  adsToUnlock: 2
+  buff:
+    coinPercent: 8
+    speedPercent: 0
+  petVisual:
+    mesh: {fileID: 4300000, guid: fb8cc441e29793b469b3110b360b6c82, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 35abfc10a974e5348b9fc84942e533ce, type: 2}
+  weaponVisual:
+    Mesh: {fileID: 0}
+    Materials: []
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalRotation: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}

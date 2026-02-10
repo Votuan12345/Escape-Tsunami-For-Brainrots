@@ -62,17 +62,24 @@ public abstract class AdsTrigger : MonoBehaviour
 
             fillView.SetFill(1f);
 
-            HandleUnlock();
-            // ManagerAds.ins.ShowRewarded(success =>
-            // {
-            //     if (!success) return;
-            //
-            //     ShowLock(false);
-            //     brainrotLock?.Unlock();
-            //     gameObject.SetActive(false);
-            // });
-
-
+            if (ManagerAds.ins == null)
+            {
+                HandleUnlock();
+                return;
+            }
+            if (ManagerAds.ins.enableAds)
+            {
+                ManagerAds.ins.ShowRewarded(success =>
+                {
+                    if (!success) return;
+                
+                    HandleUnlock();
+                });
+            }
+            else
+            {
+                HandleUnlock();
+            }
         }
         catch (OperationCanceledException)
         {

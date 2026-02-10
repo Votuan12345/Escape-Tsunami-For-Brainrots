@@ -17,5 +17,8 @@ public class WeaponVisualData
     public Vector3 LocalPosition;
     public Vector3 LocalRotation;
     public Vector3 Scale = Vector3.one;
+    
+    [Header("Can Attack")]
+    public bool canAttack = true;
 }
 

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 844e01a6b60850249806a57368b4c449, type: 3}
+  m_Name: InventoryDataSO_7 - Speed Coil
+  m_EditorClassIdentifier: 
+  id: w7
+  type: 0
+  icon: {fileID: 21300000, guid: a279c87322f726a49994376bd7a75614, type: 3}
+  background: {fileID: 21300000, guid: 9f6ac0478cddd384698fdc20a9f4e0ca, type: 3}
+  adsToUnlock: 4
+  buff:
+    coinPercent: 0
+    speedPercent: 10
+  petVisual:
+    mesh: {fileID: 0}
+    materials: []
+  weaponVisual:
+    Mesh: {fileID: 4300000, guid: 3e8d39bce30674a47907529ef7788647, type: 2}
+    Materials:
+    - {fileID: 2100000, guid: 7fa24b1c43439774a8f6e234c3c2191c, type: 2}
+    LocalPosition: {x: 0.056, y: -0.175, z: 0.478}
+    LocalRotation: {x: -10.416, y: -27.176, z: 7.32}
+    Scale: {x: 10, y: 10, z: 10}
+    canAttack: 0

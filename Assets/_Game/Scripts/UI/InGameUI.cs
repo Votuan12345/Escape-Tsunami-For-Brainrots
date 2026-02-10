@@ -189,12 +189,19 @@ public class InGameUI : MonoBehaviour
     private void OnClickAdsBuffCoin()
     {
         AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxBoosterX2Money);
-        // ManagerAds.ins.ShowRewarded((x) =>
-        // {
-        //     adsBuffCoinButton.interactable = false;
-        //     StartAdsBuffCoinTimer();
-        // });
-   
+        if (ManagerAds.ins != null)
+        {
+            ManagerAds.ins.ShowRewarded((x) =>
+            {
+                adsBuffCoinButton.interactable = false;
+                StartAdsBuffCoinTimer();
+            });
+        }
+        else
+        {
+            adsBuffCoinButton.interactable = false;
+            StartAdsBuffCoinTimer();
+        }
     }
 
     public void UpdateRankUI(int playerRank)

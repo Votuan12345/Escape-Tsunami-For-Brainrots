@@ -17,7 +17,10 @@ public class PlayerIntentResolver : CharacterIntentResolver
     {
         if (player.PlayerFsm.CurrentState == player.PlayerFsm.HitState)
             return default;
-
+        
+        if(player.PlayerFsm.CurrentState == player.PlayerFsm.ClimbState)
+            return default;
+        
         if (input.Attack && player.CanAttack)
             return new CharacterIntentData { Intent = CharacterIntent.Attack };
 

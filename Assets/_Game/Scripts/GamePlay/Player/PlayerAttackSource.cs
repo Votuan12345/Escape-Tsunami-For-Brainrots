@@ -11,9 +11,9 @@ public class PlayerAttackSource : IConeAttackSource
         this.data = data;
     }
 
-    public float Range => data.range;
-    public float Angle => data.angle;
-    public LayerMask TargetMask => data.targetMask;
+    public float Range => data?.range ?? 0f;
+    public float Angle => data?.angle ?? 0f;
+    public LayerMask TargetMask => data?.targetMask ?? 1 << 0;
 
     public Vector3 GetAttackOrigin()
     {

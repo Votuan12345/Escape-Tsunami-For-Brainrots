@@ -35,7 +35,7 @@ public class AdsPanel : PanelUI
 
     private void OnClickBouns()
     {
-        //ManagerAds.ins.ShowInterstitial();
+        ManagerAds.ins?.ShowInterstitial();
         UIManager.Instance.PlaySFXButton();
 
         if (CurrentItem == null) return;
@@ -53,26 +53,26 @@ public class AdsPanel : PanelUI
 
         if (CurrentItem == null) return;
 
-        // ManagerAds.ins.ShowRewarded((x) =>
-        // {
-        //     GameManager.Instance.UpdateMoney(CurrentItem.RewardCount * 2);
-        //
-        //     UIManager.Instance.AdsLoop().Forget();
-        //     Show(false);
-        //     NextCurrentIndex();
-        // });
-
+        ManagerAds.ins?.ShowRewarded((x) =>
+        {
+            GameManager.Instance.UpdateMoney(CurrentItem.RewardCount * 2);
+        
+            UIManager.Instance.AdsLoop().Forget();
+            Show(false);
+            NextCurrentIndex();
+        });
     }
+    
     private void OnEnable()
     {
-        // ManagerAds.ins.ShowMrec();
-        // ManagerAds.ins.HideBanner();
+        ManagerAds.ins?.ShowMrec();
+        ManagerAds.ins?.HideBanner();
     }
 
     private void OnDisable()
     {
-        // ManagerAds.ins.ShowBanner();
-        // ManagerAds.ins.HideMrec();
+        ManagerAds.ins?.ShowBanner();
+        ManagerAds.ins?.HideMrec();
     }
 
     public override void Show(bool isShow)

@@ -23,7 +23,16 @@ public class PlayerWeaponManager : MonoBehaviour
         this.player = player;
 
         var weaponId = playerData.GetEquippedInventoryId(InventoryType.Weapon);
-        EquipWeapon(weaponId);
+        var config = GameManager.Instance.GetInventoryDataSOById(weaponId);
+        
+        if (!string.IsNullOrEmpty(weaponId) && config != null)
+        {
+            EquipWeapon(weaponId);
+            player.BuffStats.AddMoney(config.Buff.coinPercent);
+            player.BuffStats.AddMoveSpeed(config.Buff.speedPercent);
+
+            UIManager.Instance.InGameUI.EnableAttackButton(config.WeaponVisual.canAttack);
+        }
     }
 
     #region Build
@@ -76,7 +85,11 @@ public class PlayerWeaponManager : MonoBehaviour
         // 2️⃣ APPLY PLAYER ATTACK
         if (bindingMap.TryGetValue(inventoryId, out var binding))
         {
-            player.AttackController.SetPlayerWeapon(binding.attackConfig);
+            if (!inventorySO.WeaponVisual.canAttack)
+            {
+                player.AttackController.SetPlayerWeapon(null);
+            }
+            else player.AttackController.SetPlayerWeapon(binding.attackConfig);
         }
         else
         {

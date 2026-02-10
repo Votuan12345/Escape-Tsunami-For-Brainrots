@@ -36,7 +36,13 @@ public class GameManager : Singleton<GameManager>
     private void Start()
     {
         playerData = DataManager.Instance.PlayerData;
-        //ManagerAds.ins.ShowBanner();
+        if (ManagerAds.ins != null)
+        {
+            if (ManagerAds.ins.enableAds)
+            {
+                ManagerAds.ins.ShowBanner();
+            }
+        }
     }
 
     public void UpdateStrengthLevel()
@@ -114,7 +120,7 @@ public class GameManager : Singleton<GameManager>
 
         if (config.Type == InventoryType.Weapon)
         {
-            UIManager.Instance.InGameUI.EnableAttackButton(isRequipment);
+            UIManager.Instance.InGameUI.EnableAttackButton(isRequipment && config.WeaponVisual.canAttack);
         }
 
         OnEquipInventory?.Invoke(config, isRequipment);

@@ -53,17 +53,20 @@ public class UIManager : Singleton<UIManager>
         var token = this.GetCancellationTokenOnDestroy();
         float elapsed = 0f;
 
+        if (ManagerAds.ins == null) return;
+        if(!ManagerAds.ins.enableAds) return;
+        
         try
         {
-            // while (elapsed < ManagerAds.ins.timeShowAds)
-            // {
-            //     if (!isAdsPaused)
-            //     {
-            //         elapsed += Time.deltaTime;
-            //     }
-            //
-            //     await UniTask.Yield(PlayerLoopTiming.Update, token);
-            // }
+            while (elapsed < ManagerAds.ins.timeShowAds)
+            {
+                if (!isAdsPaused)
+                {
+                    elapsed += Time.deltaTime;
+                }
+            
+                await UniTask.Yield(PlayerLoopTiming.Update, token);
+            }
 
             adsPanel.Show(true);
         }

@@ -34,6 +34,9 @@ public class LoadingScene : MonoBehaviour
     private async UniTask LoadAds()
     {
         await UniTask.Delay(TimeSpan.FromSeconds(delayTime - 0.15f));
-        //ManagerAds.ins.ShowAppOpenAd();
+        
+        if(ManagerAds.ins == null) return;
+        if(ManagerAds.ins.enableAds)
+            ManagerAds.ins.ShowAppOpenAd();
     }
 }

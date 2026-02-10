@@ -285,7 +285,7 @@ namespace Game.Player
         private void MoveNormal(Vector2 moveInput, bool sprint, bool analogMovement)
         {
             var speed = sprint ? sprintSpeed : _speedLevelSystem.GetSpeed();
-            var targetSpeed = speed * _carryMultiplier * BuffStats.MoveSpeedMultiplier;
+            var targetSpeed = (speed + BuffStats.MoveSpeedMultiplier * baseSpeed) * _carryMultiplier;
             
             if (moveInput == Vector2.zero)
                 targetSpeed = 0f;
@@ -504,7 +504,7 @@ namespace Game.Player
         // ReSharper disable Unity.PerformanceAnalysis
         public void CollectMoney(float amount)
         {
-            var finalAmount = amount * BuffStats.MoneyMultiplier;
+            var finalAmount = amount + amount * BuffStats.MoneyMultiplier;
             var money = Mathf.FloorToInt(finalAmount);
 
             Money += money;
@@ -714,8 +714,15 @@ namespace Game.Player
                     if (isRequipment)
                     {
                         weaponManager.EquipWeapon(dataSo.Id);
+                        BuffStats.AddMoney(dataSo.Buff.coinPercent);
+                        BuffStats.AddMoveSpeed(dataSo.Buff.speedPercent);
                     }
-                    else weaponManager.UnEquipWeapon(dataSo.Id);
+                    else
+                    {
+                        weaponManager.UnEquipWeapon(dataSo.Id);
+                        BuffStats.RemoveMoney(dataSo.Buff.coinPercent);
+                        BuffStats.RemoveMoveSpeed(dataSo.Buff.speedPercent);
+                    }
                     break;
                 case InventoryType.Pet:
                     if (isRequipment)
@@ -755,7 +762,7 @@ namespace Game.Player
         [Button("Check Buffs")]
         private void CheckBuff()
         {
-            GameLogger.Log(ZString.Concat("Buff money: ", BuffStats.MoneyMultiplier, "\n", "Buff speed:", BuffStats.MoveSpeedMultiplier));
+            GameLogger.Log(ZString.Concat("Buff money: ", BuffStats.MoneyMultiplier, " ", "Buff speed: ", BuffStats.MoveSpeedMultiplier));
         }
 
         [Button("GetState")]

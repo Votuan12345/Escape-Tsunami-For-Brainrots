@@ -18,7 +18,7 @@ public class InventoryCategoryPanel : MonoBehaviour
     public void Show(
         IReadOnlyList<InventoryDataSO> list,
         Dictionary<string, InventoryData> runtimeData,
-        Dictionary<string, EquippedInventory> equipped
+        HashSet<string> equipped
     )
     {
         EnsureSlotCount(list.Count);
@@ -35,7 +35,7 @@ public class InventoryCategoryPanel : MonoBehaviour
             var slot = slots[i];
 
             runtimeData.TryGetValue(so.Id, out var data);
-            bool isEquipped = equipped.ContainsKey(so.Id);
+            bool isEquipped = equipped.Contains(so.Id);
 
             slot.gameObject.SetActive(true);
             slot.Setup(so, data, isEquipped, this);
@@ -58,13 +58,25 @@ public class InventoryCategoryPanel : MonoBehaviour
     {
         if (unlocked)
         {
-            if (currentItem != null)
+            // case: unequip
+            if (currentItem == item && currentItem != null)
+            {
                 currentItem.SetOutline(false);
-
-            currentItem = currentItem == item ? null : item;
-            currentItem?.SetOutline(true);
-
-            OnEquipRequest?.Invoke(item.Id, currentItem != null);
+                currentItem = null;
+                OnEquipRequest?.Invoke(item.Id, false);
+                return;
+            }
+            
+            // case: equip new item
+            if (currentItem != null)
+            {
+                currentItem.SetOutline(false);
+                OnEquipRequest?.Invoke(currentItem.Id, false);
+            }
+            
+            currentItem = item;
+            currentItem.SetOutline(true);
+            OnEquipRequest?.Invoke(item.Id, true);
         }
         else
         {

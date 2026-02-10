@@ -94,23 +94,23 @@ public class OutfitPanel : PanelUI
 
     private void HandleUnlockRequest(string outfitId, OutfitItem item)
     {
-        // Ads progress
-        // ManagerAds.ins.ShowRewarded((x) =>
-        // {
-        //     GameManager.Instance.UpdateOutfitAdsProgress(outfitId);
-        //
-        //     var data = DataManager.Instance.OutfitMap[outfitId];
-        //     var config = outfitDatabase.GetById(outfitId);
-        //
-        //     item.UpdateAdsText();
-        //
-        //     if (data.IsUnlocked(config))
-        //     {
-        //         GameManager.Instance.UpdateCup(config.BonusCup);
-        //         item.Unlock();
-        //         SwitchEquip(item);
-        //     }
-        // });
+        //Ads progress
+        ManagerAds.ins?.ShowRewarded((x) =>
+        {
+            GameManager.Instance.UpdateOutfitAdsProgress(outfitId);
+        
+            var data = DataManager.Instance.OutfitMap[outfitId];
+            var config = outfitDatabase.GetById(outfitId);
+        
+            item.UpdateAdsText();
+        
+            if (data.IsUnlocked(config))
+            {
+                GameManager.Instance.UpdateCup(config.BonusCup);
+                item.Unlock();
+                SwitchEquip(item);
+            }
+        });
     }
 
     #endregion

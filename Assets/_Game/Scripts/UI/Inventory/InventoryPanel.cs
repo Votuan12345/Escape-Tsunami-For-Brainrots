@@ -18,14 +18,10 @@ public class InventoryPanel : PanelUI
     private InventoryTap currentTap;
 
     // Equipped runtime cache
-    private readonly Dictionary<string, EquippedInventory> equippedInventories = new();
+    private readonly HashSet<string> equippedInventories = new();
 
     public InventoryTap CurrentTap => currentTap;
-
-    #region Unity Life Cycle
-
-    #endregion
-
+    
     #region Init
 
     public void Init()
@@ -36,8 +32,7 @@ public class InventoryPanel : PanelUI
         var equippedList = DataManager.Instance.PlayerData.EquippedInventories;
         foreach (var item in equippedList)
         {
-            if (!equippedInventories.ContainsKey(item.inventoryId))
-                equippedInventories.Add(item.inventoryId, item);
+            equippedInventories.Add(item.inventoryId);
         }
 
         // Bind events & hide all panels
@@ -107,24 +102,24 @@ public class InventoryPanel : PanelUI
         if (string.IsNullOrEmpty(inventoryId) || item == null)
             return;
 
-        // ManagerAds.ins.ShowRewarded((x) =>
-        // {
-        //     GameManager.Instance.UpdateInventoryAdsProgress(inventoryId);
-        //
-        //     if (!DataManager.Instance.InventoryMap.TryGetValue(inventoryId, out var data))
-        //         return;
-        //
-        //     var config = inventoryDatabase.GetById(inventoryId);
-        //     if (config == null)
-        //         return;
-        //
-        //     item.UpdateAdsText();
-        //
-        //     if (data.IsUnlocked(config))
-        //     {
-        //         item.Unlock();
-        //     }
-        //});
+         ManagerAds.ins?.ShowRewarded((x) =>
+         {
+             GameManager.Instance.UpdateInventoryAdsProgress(inventoryId);
+        
+             if (!DataManager.Instance.InventoryMap.TryGetValue(inventoryId, out var data))
+                 return;
+        
+             var config = inventoryDatabase.GetById(inventoryId);
+             if (config == null)
+                 return;
+        
+             item.UpdateAdsText();
+        
+             if (data.IsUnlocked(config))
+             {
+                 item.Unlock();
+             }
+        });
     }
 
     private void HandleEquipRequest(string inventoryId, bool equip)
@@ -132,6 +127,12 @@ public class InventoryPanel : PanelUI
         if (string.IsNullOrEmpty(inventoryId))
             return;
 
+        if (equip)
+        {
+            equippedInventories.Add(inventoryId);
+        }
+        else  equippedInventories.Remove(inventoryId);
+        
         GameManager.Instance.UpdateEquipInventory(inventoryId, equip);
     }
 

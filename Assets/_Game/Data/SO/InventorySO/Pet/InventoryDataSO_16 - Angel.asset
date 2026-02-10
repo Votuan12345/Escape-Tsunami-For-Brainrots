@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 844e01a6b60850249806a57368b4c449, type: 3}
+  m_Name: InventoryDataSO_16 - Angel
+  m_EditorClassIdentifier: 
+  id: p16
+  type: 2
+  icon: {fileID: 21300000, guid: 3749324360362684ba0f607ec5c3c574, type: 3}
+  background: {fileID: 21300000, guid: 9f6ac0478cddd384698fdc20a9f4e0ca, type: 3}
+  adsToUnlock: 5
+  buff:
+    coinPercent: 20
+    speedPercent: 0
+  petVisual:
+    mesh: {fileID: 4300000, guid: 23755fb3c7632c845b13b4b4085d2f0a, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 95fecba9f50f54c4f8d1cf79244ff5a4, type: 2}
+  weaponVisual:
+    Mesh: {fileID: 0}
+    Materials: []
+    LocalPosition: {x: 0, y: 0, z: 0}
+    LocalRotation: {x: 0, y: 0, z: 0}
+    Scale: {x: 1, y: 1, z: 1}

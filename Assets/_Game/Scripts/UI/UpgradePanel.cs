@@ -71,10 +71,10 @@ public class UpgradePanel : PanelUI
     #region Strength
     private void OnClickAdsStrength()
     {
-        // ManagerAds.ins.ShowRewarded((x) =>
-        // {
-        //     BuyStrength();
-        // });
+        ManagerAds.ins?.ShowRewarded((x) =>
+        {
+            BuyStrength();
+        });
     }
 
     private void OnClickBuyStrength()
@@ -115,12 +115,12 @@ public class UpgradePanel : PanelUI
     #region Speed
     private void OnClickAdsSpeed()
     {
-        // ManagerAds.ins.ShowRewarded(success =>
-        // {
-        //     if (!success) return;
-        //     BuySpeed();
-        //     UpdateButtonState();
-        // });
+        ManagerAds.ins?.ShowRewarded(success =>
+        {
+            if (!success) return;
+            BuySpeed();
+            UpdateButtonState();
+        });
     }
 
     private void OnClickBuySpeed()

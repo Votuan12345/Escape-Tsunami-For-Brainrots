@@ -3,6 +3,13 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+[System.Serializable]
+public struct BuffUI
+{
+    public TextMeshProUGUI buffTxt;
+    public GameObject parent;
+}
+
 public class InventoryItemUI : MonoBehaviour
 {
     [Header("UI")]
@@ -17,9 +24,9 @@ public class InventoryItemUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI adsTxt;
 
     [Header("Buff")]
-    [SerializeField] private TextMeshProUGUI buffCoinTxt;
-    [SerializeField] private TextMeshProUGUI buffSpeedTxt;
-
+    [SerializeField] private BuffUI buffCoin;
+    [SerializeField] private BuffUI buffSpeed;
+    
     private InventoryDataSO dataSO;
     private InventoryData runtimeData;
     private InventoryCategoryPanel owner;
@@ -51,29 +58,29 @@ public class InventoryItemUI : MonoBehaviour
         UpdateAdsText();
 
         // ===== BUFF UI =====
-        if (buffCoinTxt != null)
+        if (buffCoin.parent != null || buffCoin.buffTxt != null)
         {
             if (so.Buff.HasCoinBuff)
             {
-                buffCoinTxt.gameObject.SetActive(true);
-                buffCoinTxt.SetText(ZString.Concat("+", Mathf.FloorToInt(so.Buff.coinPercent), "%"));
+                buffCoin.parent.SetActive(true);
+                buffCoin.buffTxt.SetText(ZString.Concat("+", Mathf.FloorToInt(so.Buff.coinPercent), "%"));
             }
             else
             {
-                buffCoinTxt.gameObject.SetActive(false);
+                buffCoin.parent.SetActive(false);
             }
         }
 
-        if (buffSpeedTxt != null)
+        if (buffSpeed.parent != null || buffSpeed.buffTxt != null)
         {
             if (so.Buff.HasSpeedBuff)
             {
-                buffSpeedTxt.gameObject.SetActive(true);
-                buffSpeedTxt.SetText(ZString.Concat("+", Mathf.FloorToInt(so.Buff.speedPercent), "%"));
+                buffSpeed.parent.SetActive(true);
+                buffSpeed.buffTxt.SetText(ZString.Concat("+", Mathf.FloorToInt(so.Buff.speedPercent), "%"));
             }
             else
             {
-                buffSpeedTxt.gameObject.SetActive(false);
+                buffSpeed.parent.SetActive(false);
             }
         }
         // ===================
