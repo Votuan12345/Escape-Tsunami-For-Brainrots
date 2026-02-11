@@ -64,7 +64,7 @@ namespace Game.Player
         [Header("Carry Strength")]
         [SerializeField] private float baseStrength = 45f;
         [SerializeField] private float logFactor = 25f;
-        [SerializeField] private float linearFactor = 4.0f;
+        [SerializeField] private float linearFactor = 4.5f;
         [SerializeField] private float minMultiplier = 0.3f;
         #endregion
 
@@ -692,8 +692,6 @@ namespace Game.Player
             ActionController.EndCurrent();
             carryController.Drop();
             interactDetector.ClearCurrentTarget();
-
-            _tutorialManager.OnResetBrainrot(brainrot);
         }
 
         private void ChangeStrengthLevel(int strength)

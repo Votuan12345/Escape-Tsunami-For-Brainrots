@@ -32,7 +32,7 @@ public class TutorialManager : MonoBehaviour
             gameObject.SetActive(false);
             return;
         }
-
+        
         StartGoToBrainrot();
     }
 
@@ -78,7 +78,8 @@ public class TutorialManager : MonoBehaviour
         step = TutorialStep.Done;
         arrow.Hide();
         DataManager.Instance.PlayerData.TutorialPickupBrainrotDone = true;
-
+        
+        if(currentTarget != null) currentTarget.Events.OnInvalidated -= OnResetBrainrot;
         gameObject.SetActive(false);
     }
 
@@ -86,7 +87,7 @@ public class TutorialManager : MonoBehaviour
     {
         if (step == TutorialStep.Done) return;
         if (brainrot == null) return;
-
+        
         if (currentTarget == brainrot) FindNearestBrainrot();
     }
     #endregion
@@ -95,7 +96,16 @@ public class TutorialManager : MonoBehaviour
 
     private void FindNearestBrainrot()
     {
+        // Unsubscribe from previous target
+        if(currentTarget != null)
+            currentTarget.Events.OnInvalidated -= OnResetBrainrot;
+        
+        // Find new target
         currentTarget = GetNearestTo(player.transform.position);
+        
+        // Subscribe to new target
+        if(currentTarget != null)
+            currentTarget.Events.OnInvalidated += OnResetBrainrot;
     }
 
     private BrainrotController GetNearestTo(Vector3 position)
@@ -106,7 +116,9 @@ public class TutorialManager : MonoBehaviour
         foreach (var b in spawnManager.BrainrotActives)
         {
             if (b == null) continue;
-
+            if(currentTarget != null && b == currentTarget) continue;
+            if(!b.gameObject.activeSelf) continue;
+            
             float distSqr = (b.transform.position - position).sqrMagnitude;
             if (distSqr < minDistSqr)
             {
@@ -125,7 +137,7 @@ public class TutorialManager : MonoBehaviour
     public void OnResetBrainrot(BrainrotController brainrot)
     {
         if (step == TutorialStep.Done) return;
-
+        
         if (brainrot == currentTarget)
         {
             if (!brainrot.IsSecured)

@@ -49,14 +49,13 @@ public class BrainrotPickup : MonoBehaviour
     public void Detach(ICharacterActor actor)
     {
         brainrot.transform.SetParent(barinrotOriginParent);
-        brainrot.transform.localPosition = new Vector3(
-            brainrot.transform.localPosition.x,
-            0f,
-            brainrot.transform.localPosition.z
-        );
         
-        var pos = actor.Transform.position;
-        brainrot.transform.position = pos;
+        Vector3 pos = brainrot.transform.position;
+        
+        float posY = actor.Transform.position.y;
+        if(posY > barinrotOriginParent.position.y) posY = barinrotOriginParent.position.y;
+        
+        brainrot.transform.position = new Vector3(pos.x, posY, pos.z);
 
         EnableCollider(true);
     }

@@ -31,7 +31,7 @@ public class UIManager : Singleton<UIManager>
 
     private void Start()
     {
-        //AdsLoop().Forget();
+        AdsLoop().Forget();
 
         upgradePanel.Init();
         brainrotCollectionPanel.Init();

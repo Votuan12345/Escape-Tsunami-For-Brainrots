@@ -548,7 +548,7 @@ public class ManagerAds : MonoBehaviour
             Debug.Log("App open ad full screen content closed.");
             LoadAppOpenAd();
             isShowingOpenAds = false;
-            if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "Home")
+            if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "Loading")
             {
                 ShowBanner();
             }
@@ -560,7 +560,7 @@ public class ManagerAds : MonoBehaviour
                            "with error : " + error);
             ReLoadOpenAds();
             isShowingOpenAds = false;
-            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "Home")
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name != "Loading")
             {
                 ShowBanner();
             }

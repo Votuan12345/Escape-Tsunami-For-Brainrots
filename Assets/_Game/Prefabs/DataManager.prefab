@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5872426754711869536
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1491898952258063765}
+  - component: {fileID: 8872291336924477482}
+  - component: {fileID: 2304588450225966771}
+  m_Layer: 0
+  m_Name: DataManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1491898952258063765
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5872426754711869536}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8872291336924477482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5872426754711869536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc4da2e4f61bfb04baa85a3f774b4335, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  houseConfigs:
+  - {fileID: 11400000, guid: 76865be4708d3514e9ade006df1b534d, type: 2}
+  - {fileID: 11400000, guid: 025903c97181fee498a0def2dc52777a, type: 2}
+  - {fileID: 11400000, guid: 4cd5177d0fff4b346a7be856fd90d9be, type: 2}
+  - {fileID: 11400000, guid: 9784b696dee870741a8a43c86b810c2b, type: 2}
+  - {fileID: 11400000, guid: ee708f21b127dbf4c882a297bc274700, type: 2}
+  inventoryDatabaseSO: {fileID: 11400000, guid: 77fc2f6184d1ce4488d3f672b2486b32,
+    type: 2}
+  outfitDatabaseSO: {fileID: 11400000, guid: 0ef8c792978389f43a3628c976a4f322, type: 2}
+--- !u!114 &2304588450225966771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5872426754711869536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38b706fd2aa2e5546b81c4c9cbd2060a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetFrameRate: 60
+  disableVSync: 1

@@ -25,16 +25,18 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
     [SerializeField] private WanderPointManager wanderPointManager;
     [SerializeField] private NpcFitoutManager fitoutManager;
     [SerializeField] private Transform deadPoint;
-    
-    [Header("Move")]
-    [SerializeField] private float baseSpeed = 6f;
+
+    [Header("Move")] 
+    [SerializeField, Range(5f, 10f)] private float minBaseSpeed = 5.5f;
+    [SerializeField, Range(6f, 15f)] private  float maxBaseSpeed = 8f;
+    [ShowInInspector, ReadOnly] private float baseSpeed = 6f;
     [SerializeField] private float rotateSpeed = 10f;
     [SerializeField] private float reachDistance = 0.5f;
 
     [Header("Strength")]
     [SerializeField] private float baseStrength = 45f;
     [SerializeField] private float logFactor = 25f;
-    [SerializeField] private float linearFactor = 4.0f;
+    [SerializeField] private float linearFactor = 4.5f;
     [SerializeField] private float minMultiplier = 0.3f;
 
     [Header("Attack")]
@@ -126,7 +128,9 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
     private void Start()
     {
         var playerData = DataManager.Instance.PlayerData;
-
+        
+        baseSpeed = UnityEngine.Random.Range(minBaseSpeed, maxBaseSpeed);
+        
         interactDetector.Init(this);
         carryController.Init(this);
         hitReaction.Init(this, rb);
