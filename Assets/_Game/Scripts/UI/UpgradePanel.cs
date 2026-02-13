@@ -105,7 +105,7 @@ public class UpgradePanel : PanelUI
 
     private void SetPriceNextStrength(int price)
     {
-        using(var sb = MoneyFormatter.Format(price, "$"))
+        using(var sb = MoneyFormatter.Format(price))
         {
             priceNextStrengthTxt.SetText(sb);
         }
@@ -152,7 +152,7 @@ public class UpgradePanel : PanelUI
 
     private void SetPriceNextSpeed(int price)
     {
-        using (var sb = MoneyFormatter.Format(price, "$"))
+        using (var sb = MoneyFormatter.Format(price))
         {
             priceNextSpeedTxt.SetText(sb);
         }

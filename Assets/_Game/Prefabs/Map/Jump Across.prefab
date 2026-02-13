@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4088084419130429171}
   m_Layer: 11
-  m_Name: Start
+  m_Name: End
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 3597802456611988358}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00977, y: 0.0050800033, z: 0}
+  m_LocalPosition: {x: -2.892, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -61,8 +61,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4088084419130429171}
   - {fileID: 382170318452574253}
+  - {fileID: 4088084419130429171}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!191 &7520098221022004017
@@ -76,8 +76,8 @@ OffMeshLink:
   serializedVersion: 3
   m_AreaIndex: 3
   m_AgentTypeID: 0
-  m_Start: {fileID: 4088084419130429171}
-  m_End: {fileID: 382170318452574253}
+  m_Start: {fileID: 382170318452574253}
+  m_End: {fileID: 4088084419130429171}
   m_CostOverride: -1
   m_BiDirectional: 1
   m_Activated: 1
@@ -92,7 +92,7 @@ GameObject:
   m_Component:
   - component: {fileID: 382170318452574253}
   m_Layer: 11
-  m_Name: End
+  m_Name: Start
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -107,7 +107,7 @@ Transform:
   m_GameObject: {fileID: 4653798047728826797}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.01196, y: 0.005080003, z: 0}
+  m_LocalPosition: {x: 2.652, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

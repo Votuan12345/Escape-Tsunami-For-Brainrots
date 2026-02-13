@@ -34,7 +34,7 @@ namespace Game.Player
         [SerializeField] private GameObject smokeEffect;
         [SerializeField] private GameObject resurrectionEffect;
         
-        [FormerlySerializedAs("_climbDetector")] [SerializeField] private CharacterClimbDetector climbDetector;
+        //[FormerlySerializedAs("_climbDetector")] [SerializeField] private CharacterClimbDetector climbDetector;
         [SerializeField] private Transform deadPoint;
         
         [Header("Movement")]
@@ -48,7 +48,8 @@ namespace Game.Player
         public float Gravity = -13f;
         public float JumpTimeout = 0.1f;
         public float FallTimeout = 0.15f;
-
+        public LayerMask AutoJumpLayers;
+        
         [Header("Grounded")]
         public bool Grounded;
         public float GroundedRadius = 0.28f;
@@ -93,7 +94,7 @@ namespace Game.Player
         private InGameUI _inGameUI;
         private TutorialManager _tutorialManager;
 
-        public CharacterClimbDetector ClimbDetector => climbDetector;
+        //public CharacterClimbDetector ClimbDetector => climbDetector;
         public PlayerBuffStats BuffStats { get; private set; }
         public PlayerStateMachine PlayerFsm { get; private set; }
         public PlayerActionController ActionController { get; private set; }
@@ -256,7 +257,7 @@ namespace Game.Player
                 transform.forward,
                 out hit,
                 castDistance,
-                GroundLayers,
+                AutoJumpLayers,
                 QueryTriggerInteraction.Ignore);
         }
         

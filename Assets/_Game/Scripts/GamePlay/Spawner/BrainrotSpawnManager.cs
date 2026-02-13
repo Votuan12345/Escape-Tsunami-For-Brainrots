@@ -11,14 +11,16 @@ public class BrainrotSpawnManager : MonoBehaviour
     [SerializeField] private List<BrainrotSpawnGroup> groups;
     [SerializeField] private float spawnTime = 120f;
 
-    [Header("Performance Settings")]
-    [SerializeField] private int maxSpawnPerFrame = 20;
+    [Header("Performance Settings")] [SerializeField]
+    private int maxSpawnPerFrame = 20;
+
     [SerializeField] private int maxDespawnPerFrame = 30;
     [SerializeField] private int poolPrewarmSize = 3;
     [SerializeField] private int poolMaxSize = 50;
 
-    [Header("Prewarm Settings")]
-    [SerializeField] private bool prewarmOnStart = true;
+    [Header("Prewarm Settings")] [SerializeField]
+    private bool prewarmOnStart = true;
+
     [SerializeField] private int prewarmPoolsPerFrame = 100;
 
     private readonly Dictionary<string, ObjectPool<BrainrotController>> pools = new();
@@ -156,7 +158,7 @@ public class BrainrotSpawnManager : MonoBehaviour
         var data = dataList[UnityEngine.Random.Range(0, dataList.Count)];
         Spawn(data, point.position, group);
     }
-    
+
     private void Spawn(BrainrotDataSO data, Vector3 pos, BrainrotSpawnGroup group)
     {
         var pool = GetPool(data);
@@ -165,7 +167,7 @@ public class BrainrotSpawnManager : MonoBehaviour
         brainrot.transform.position = pos;
         brainrot.Init(b => pool.Release(b));
 
-    brainrotActives.Add(brainrot);
+        brainrotActives.Add(brainrot);
         brainrot.Events.OnRemovedFromSpawn += HandleBrainrotRemoved;
     }
 
@@ -183,7 +185,7 @@ public class BrainrotSpawnManager : MonoBehaviour
         pool = new ObjectPool<BrainrotController>(
             data.Prefab,
             spawnRoot,
-            prewarm: poolPrewarmSize, 
+            prewarm: poolPrewarmSize,
             maxSize: poolMaxSize,
             onRelease: b =>
             {
@@ -200,6 +202,7 @@ public class BrainrotSpawnManager : MonoBehaviour
     }
 
     #region Pick Logic
+
     private BrainrotVariant PickVariantInGroup(BrainrotSpawnGroup group)
     {
         if (group.variantWeights == null || group.variantWeights.Count == 0)
@@ -245,6 +248,7 @@ public class BrainrotSpawnManager : MonoBehaviour
             }
         }
     }
+
     #endregion
 
     public BrainrotController GetRandomActive()
@@ -256,7 +260,7 @@ public class BrainrotSpawnManager : MonoBehaviour
         // randomBuffer.AddRange(brainrotActives);
         //
         // return randomBuffer[UnityEngine.Random.Range(0, randomBuffer.Count)];
-        
+
         BrainrotController result = null;
         int count = 0;
 
@@ -304,7 +308,7 @@ public class BrainrotSpawnManager : MonoBehaviour
 
         brainrot.transform.position = pos;
         brainrot.transform.localRotation = localRotation;
-        
+
         brainrot.InitAsAdsFake(b => pool.Release(b));
 
         return brainrot;
@@ -318,4 +322,47 @@ public class BrainrotSpawnManager : MonoBehaviour
             cts.Dispose();
         }
     }
+
+#if UNITY_EDITOR
+    private void OnDrawGizmos()
+    {
+        if (groups == null) return;
+        
+        foreach (var group in groups)
+        {
+            if (group.spawnPoints == null) continue;
+
+            switch (group.rarityGroup)
+            {
+                case BrainrotRarity.Common:
+                    Gizmos.color = Color.white;
+                    break;
+                case BrainrotRarity.Rare:
+                    Gizmos.color = Color.blue;
+                    break;
+                case BrainrotRarity.Epic:
+                    Gizmos.color = Color.magenta;
+                    break;
+                case BrainrotRarity.Legend:
+                    Gizmos.color = Color.yellow;
+                    break;
+                case BrainrotRarity.Mythic:
+                    Gizmos.color = Color.cyan;
+                    break;
+                case BrainrotRarity.BrainrotGod:
+                    Gizmos.color = Color.red;
+                    break;
+                default:
+                    Gizmos.color = Color.gray;
+                    break;
+            }
+            foreach (var point in group.spawnPoints)
+            {
+                if (point == null) continue;
+                
+                Gizmos.DrawSphere(point.position, 0.5f);
+            }
+        }
+    }
+#endif
 }

@@ -649,6 +649,8 @@ public class ManagerAds : MonoBehaviour
             bannerView.Hide();
         }
     }
+    
+    private int bannerAdLoadCount = 0;
     /// <summary>
     /// listen to events the banner view may raise.
     /// </summary>
@@ -667,7 +669,11 @@ public class ManagerAds : MonoBehaviour
         // Raised when an ad fails to load into the banner view.
         bannerView.OnBannerAdLoadFailed += (LoadAdError error) =>
         {
+            bannerAdLoadCount++;
             isBannerCollapLoaded = false;
+            
+            if (bannerAdLoadCount >= 7) return;
+            
             Debug.LogError("Banner view failed to load an ad with error : "
                 + error);
             LoadBannerAd();

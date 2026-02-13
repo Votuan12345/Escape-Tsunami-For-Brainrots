@@ -38,17 +38,17 @@ public class PlayerRunState : PlayerBaseState
             return;
         }
         
-        if (move.y > 0.1f)
-        {
-            if (player.ClimbDetector.TryDetectClimb(
-                    player.transform,
-                    out var info))
-            {
-                sm.ClimbState.SetClimbInfo(info);
-                sm.ChangeState(sm.ClimbState);
-                return;
-            }
-        }
+        // if (move.y > 0.1f)
+        // {
+        //     if (player.ClimbDetector.TryDetectClimb(
+        //             player.transform,
+        //             out var info))
+        //     {
+        //         sm.ClimbState.SetClimbInfo(info);
+        //         sm.ChangeState(sm.ClimbState);
+        //         return;
+        //     }
+        // }
         
         if (move.sqrMagnitude <= 0.01f)
         {

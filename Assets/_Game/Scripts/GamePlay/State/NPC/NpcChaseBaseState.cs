@@ -5,7 +5,9 @@ public abstract class NpcChaseBaseState : NpcBaseState
     protected float repathInterval = 0.3f;
     protected float repathTimer;
 
-    protected NpcChaseBaseState(NpcStateMachine sm) : base(sm) { }
+    protected NpcChaseBaseState(NpcStateMachine sm) : base(sm)
+    {
+    }
 
     protected abstract Transform GetTargetTransform();
     protected abstract bool CanChase();
@@ -28,6 +30,13 @@ public abstract class NpcChaseBaseState : NpcBaseState
         if (CanAttack())
         {
             sm.ChangeState(sm.AttackState);
+            return;
+        }
+
+        if (npc.Movement.Agent.isOnOffMeshLink)
+        {
+            npc.Movement.UpdateLinkData();
+            sm.ChangeState(sm.OffMeshTraversalState);
             return;
         }
 

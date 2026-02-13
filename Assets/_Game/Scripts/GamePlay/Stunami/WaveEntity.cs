@@ -73,6 +73,6 @@ public class WaveEntity : MonoBehaviour
         
         if(actor.CurrentActorZone != ActorZone.BossMap) return;
         
-        hit.ApplyHit(new HitInfo(-transform.right, hitHorizontalForce, 0f, null, true));
+        hit.ApplyHit(new HitInfo(-transform.forward, hitHorizontalForce, 0f, null, true));
     }
 }
