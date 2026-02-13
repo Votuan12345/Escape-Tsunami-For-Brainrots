@@ -8,7 +8,7 @@ public class UnlockAdsTrigger : AdsTrigger
     {
         _slotManager = slotManager;
     }
-
+    
     protected override void HandleUnlock()
     {
         ShowLock(false);

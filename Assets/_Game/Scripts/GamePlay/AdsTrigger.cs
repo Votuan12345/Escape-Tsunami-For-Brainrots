@@ -30,9 +30,11 @@ public abstract class AdsTrigger : MonoBehaviour
     {
         if (!other.CompareTag(GameConst.PlayerTag))
             return;
-
+    
         StopTask();
         cts = new CancellationTokenSource();
+        
+        ShowLock(true);
         UnlockFlow().Forget();
     }
 
