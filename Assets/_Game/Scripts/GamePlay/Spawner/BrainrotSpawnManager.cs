@@ -12,16 +12,16 @@ public class BrainrotSpawnManager : MonoBehaviour
     [SerializeField] private float spawnTime = 120f;
 
     [Header("Performance Settings")] [SerializeField]
-    private int maxSpawnPerFrame = 20;
+    private int maxSpawnPerFrame = 3;
 
-    [SerializeField] private int maxDespawnPerFrame = 30;
-    [SerializeField] private int poolPrewarmSize = 3;
+    [SerializeField] private int maxDespawnPerFrame = 10;
+    [SerializeField] private int poolPrewarmSize = 0;
     [SerializeField] private int poolMaxSize = 50;
 
     [Header("Prewarm Settings")] [SerializeField]
     private bool prewarmOnStart = true;
 
-    [SerializeField] private int prewarmPoolsPerFrame = 100;
+    [SerializeField] private int prewarmPoolsPerFrame = 20;
 
     private readonly Dictionary<string, ObjectPool<BrainrotController>> pools = new();
     private readonly HashSet<BrainrotController> brainrotActives = new();
