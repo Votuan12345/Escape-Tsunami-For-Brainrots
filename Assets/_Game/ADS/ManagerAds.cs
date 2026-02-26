@@ -347,7 +347,6 @@ public class ManagerAds : MonoBehaviour
         if (isBannerCollapLoaded)
         {
             ShowBannerAd();
-            //HideBanner();
             MaxSdk.HideBanner(bannerAdUnitId);
         }
         else
@@ -364,7 +363,11 @@ public class ManagerAds : MonoBehaviour
         {
             HideBannerAd();
         }
-        MaxSdk.HideBanner(bannerAdUnitId);
+        else
+        {
+            MaxSdk.HideBanner(bannerAdUnitId);
+        }
+      
     }
 
     public void DestroyBanner()
@@ -702,6 +705,7 @@ public class ManagerAds : MonoBehaviour
         // Raised when the ad closed full screen content.
         bannerView.OnAdFullScreenContentClosed += () =>
         {
+            isBannerCollapLoaded = false;
             Debug.Log("Banner view full screen content closed.");
         };
     }

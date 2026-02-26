@@ -21,7 +21,7 @@ public class BrainrotSpawnManager : MonoBehaviour
     [Header("Prewarm Settings")] [SerializeField]
     private bool prewarmOnStart = true;
 
-    [SerializeField] private int prewarmPoolsPerFrame = 100;
+    [SerializeField] private int prewarmPoolsPerFrame = 20;
 
     private readonly Dictionary<string, ObjectPool<BrainrotController>> pools = new();
     private readonly HashSet<BrainrotController> brainrotActives = new();
