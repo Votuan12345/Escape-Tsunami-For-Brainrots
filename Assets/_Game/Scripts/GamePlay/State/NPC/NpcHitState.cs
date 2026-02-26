@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class NpcHitState : NpcBaseState
 {
@@ -23,18 +23,18 @@ public class NpcHitState : NpcBaseState
     // ReSharper disable Unity.PerformanceAnalysis
     public override void OnUpdate()
     {
+        if (_isEndHit) return;
+
         npc.HitReaction.Tick();
 
-        if (!npc.HitReaction.IsActive && !_isEndHit)
+        bool shouldEnd = !npc.HitReaction.IsActive ||
+                          npc.HitReaction.IsNearlyStopped(StopThreshold);
+
+        if (shouldEnd)
         {
             _isEndHit = true;
             npc.EndHit();
-            return;
         }
-
-        if (!npc.HitReaction.IsNearlyStopped(StopThreshold) || _isEndHit) return;
-        _isEndHit = true;
-        npc.EndHit();
     }
 
     public override void OnExit()

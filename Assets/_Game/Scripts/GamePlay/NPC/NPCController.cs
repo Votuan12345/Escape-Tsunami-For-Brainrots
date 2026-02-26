@@ -286,15 +286,19 @@ public class NpcController : MonoBehaviour, ICharacterActor, IHouseOwnerActor, I
 
     public async UniTask DelayEndHit()
     {
-        await UniTask.Delay(TimeSpan.FromSeconds(1f));
-
-        if (hitReaction.IsTsunamiHit || transform.position.y < 0f)
+        var token = this.GetCancellationTokenOnDestroy();
+        try
         {
-            transform.position = deadPoint.position;
-            hitReaction.IsTsunamiHit = false;
+            await UniTask.Delay(TimeSpan.FromSeconds(1f), cancellationToken: token);
+
+            if (hitReaction.IsTsunamiHit || transform.position.y < 0f)
+            {
+                transform.position = deadPoint.position;
+                hitReaction.IsTsunamiHit = false;
+            }
+            FSM.ChangeState(FSM.IdleState);
         }
-        
-        FSM.ChangeState(FSM.IdleState);
+        catch (OperationCanceledException) { }
     }
 
     public void ResetAttack()

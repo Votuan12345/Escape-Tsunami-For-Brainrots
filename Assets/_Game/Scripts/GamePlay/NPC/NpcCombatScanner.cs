@@ -6,6 +6,7 @@ public class NpcCombatScanner
     private readonly NpcBlackboard blackboard;
 
     private float scanTimer;
+    private static readonly Collider[] scanBuffer = new Collider[20];
 
     public float ScanInterval { get; }
     public float ScanRadius { get; }
@@ -41,17 +42,26 @@ public class NpcCombatScanner
 
     private void TryScan()
     {
-        Collider[] hits = Physics.OverlapSphere(
+        //Collider[] hits = Physics.OverlapSphere(
+        //    npc.transform.position,
+        //    ScanRadius, 
+        //    LayerMask
+        //);
+
+        int count = Physics.OverlapSphereNonAlloc(
             npc.transform.position,
-            ScanRadius, 
+            ScanRadius,
+            scanBuffer,
             LayerMask
         );
 
         ICharacterActor bestTarget = null;
         float bestSqrDist = float.MaxValue;
 
-        foreach (var hit in hits)
+        for (int i = 0; i < count; i++)
         {
+            var hit = scanBuffer[i];
+
             if (!hit.TryGetComponent<ICharacterActor>(out var actor))
                 continue;
 
