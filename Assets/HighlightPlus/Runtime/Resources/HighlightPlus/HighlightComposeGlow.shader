@@ -19,24 +19,28 @@ Properties {
         Pass
         {
             ZWrite Off
-			ZTest [_ZTest]
+			ZTest Always // [_ZTest]
 			Cull Off //[_Cull]
         	Stencil {
                 Ref 2
                 Comp [_GlowStencilComp]
                 Pass keep 
-		ReadMask 2
-		WriteMask 2
+				ReadMask 2
+				WriteMask 2
             }
 
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+			#pragma multi_compile_local _ HP_MASK_CUTOUT
 
             #include "UnityCG.cginc"
 
 			UNITY_DECLARE_SCREENSPACE_TEXTURE(_HPComposeGlowFinal);
-            fixed4 _Color;
+			UNITY_DECLARE_SCREENSPACE_TEXTURE(_HPSourceRT);
+			float4 _HPSourceRT_TexelSize;
+
+			fixed4 _Color;
 			float3 _Flip;
 			fixed4 _Debug;
 
@@ -71,9 +75,22 @@ Properties {
             {
 				UNITY_SETUP_INSTANCE_ID(i);
 				UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
-            	fixed4 glow = UNITY_SAMPLE_SCREENSPACE_TEXTURE(_HPComposeGlowFinal, i.scrPos.xy/i.scrPos.w);
+
+				float2 uv = i.scrPos.xy/i.scrPos.w;
+            	fixed glow = UNITY_SAMPLE_SCREENSPACE_TEXTURE(_HPComposeGlowFinal, uv).r;
+
+				#if HP_MASK_CUTOUT
+					fixed maskN = UNITY_SAMPLE_SCREENSPACE_TEXTURE(_HPSourceRT, uv + float2(0, 1) * _HPSourceRT_TexelSize.xy).r;
+					fixed maskS = UNITY_SAMPLE_SCREENSPACE_TEXTURE(_HPSourceRT, uv + float2(0, -1) * _HPSourceRT_TexelSize.xy).r;
+					fixed maskW = UNITY_SAMPLE_SCREENSPACE_TEXTURE(_HPSourceRT, uv + float2(-1, 0) * _HPSourceRT_TexelSize.xy).r;
+					fixed maskE = UNITY_SAMPLE_SCREENSPACE_TEXTURE(_HPSourceRT, uv + float2(1, 0) * _HPSourceRT_TexelSize.xy).r;
+					glow *= maskN == 0 || maskS == 0 || maskW == 0 || maskE == 0;
+				#endif
+
             	fixed4 color = _Color;
-            	color *= glow.r;
+            	color *= glow;
+				
+
 				color += _Debug;
                 color.a = saturate(color.a);
             	return color;

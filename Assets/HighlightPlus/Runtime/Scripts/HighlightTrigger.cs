@@ -20,7 +20,7 @@ namespace HighlightPlus {
 
     [RequireComponent(typeof(HighlightEffect))]
     [ExecuteInEditMode]
-    [HelpURL("https://www.dropbox.com/s/1p9h8xys68lm4a3/Documentation.pdf?dl=0")]
+    [HelpURL("https://kronnect.com/guides/highlight-plus-introduction/")]
     public class HighlightTrigger : MonoBehaviour {
 
         [Tooltip("Enables highlight when pointer is over this object.")]
@@ -33,6 +33,7 @@ namespace HighlightPlus {
 #endif
         public Camera raycastCamera;
         public RayCastSource raycastSource = RayCastSource.MousePosition;
+        public LayerMask raycastLayerMask = -1;
         [Tooltip("Minimum distance for target.")]
         public float minDistance;
         [Tooltip("Maximum distance for target. 0 = infinity")]
@@ -54,11 +55,18 @@ namespace HighlightPlus {
         public bool singleSelection;
         [Tooltip("Toggles selection on/off when clicking object")]
         public bool toggle;
+        [Tooltip("Keeps current selection when clicking outside of any selectable object")]
+        public bool keepSelection = true;
 
         [NonSerialized] public Collider[] colliders;
+        [NonSerialized] public Collider2D[] colliders2D;
 
-        Collider currentCollider;
+        public bool hasColliders => colliders != null && colliders.Length > 0;
+        public bool hasColliders2D => colliders2D != null && colliders2D.Length > 0;
+
+        UnityEngine.Object currentCollider;
         static RaycastHit[] hits;
+        static RaycastHit2D[] hits2D;
         HighlightEffect hb;
 
         public HighlightEffect highlightEffect { get { return hb; } }
@@ -66,12 +74,14 @@ namespace HighlightPlus {
         public event OnObjectSelectionEvent OnObjectSelected;
         public event OnObjectSelectionEvent OnObjectUnSelected;
         public event OnObjectHighlightEvent OnObjectHighlightStart;
+        public event OnObjectHighlightEvent OnObjectHighlightStay;
         public event OnObjectHighlightEvent OnObjectHighlightEnd;
 
         TriggerMode currentTriggerMode;
 
+
         [RuntimeInitializeOnLoadMethod]
-        void DomainReloadDisabledSupport() {
+        static void DomainReloadDisabledSupport() {
             HighlightManager.selectedObjects.Clear();
         }
 
@@ -81,30 +91,36 @@ namespace HighlightPlus {
 
         private void OnValidate() {
             if (currentTriggerMode != triggerMode) {
-                currentTriggerMode = triggerMode;
-                if (currentTriggerMode == TriggerMode.RaycastOnThisObjectAndChildren) {
-                    colliders = GetComponentsInChildren<Collider>();
-                    if (hits == null || hits.Length != MAX_RAYCAST_HITS) {
-                        hits = new RaycastHit[MAX_RAYCAST_HITS];
-                    }
-                    if (Application.isPlaying) {
-                        StopAllCoroutines();
-                        if (gameObject.activeInHierarchy) {
-                            StartCoroutine(DoRayCast());
-                        }
+                UpdateTriggers();
+            }
+        }
+
+        void UpdateTriggers() {
+            currentTriggerMode = triggerMode;
+            if (currentTriggerMode == TriggerMode.RaycastOnThisObjectAndChildren) {
+                colliders = GetComponentsInChildren<Collider>();
+                colliders2D = GetComponentsInChildren<Collider2D>();
+                if (hits == null || hits.Length != MAX_RAYCAST_HITS) {
+                    hits = new RaycastHit[MAX_RAYCAST_HITS];
+                }
+                if (hits2D == null || hits2D.Length != MAX_RAYCAST_HITS) {
+                    hits2D = new RaycastHit2D[MAX_RAYCAST_HITS];
+                }
+                if (Application.isPlaying) {
+                    StopAllCoroutines();
+                    if (gameObject.activeInHierarchy) {
+                        StartCoroutine(DoRayCast());
                     }
                 }
             }
         }
 
+
         public void Init() {
             if (raycastCamera == null) {
                 raycastCamera = HighlightManager.GetCamera();
             }
-            currentTriggerMode = triggerMode;
-            if (triggerMode == TriggerMode.RaycastOnThisObjectAndChildren) {
-                colliders = GetComponentsInChildren<Collider>();
-            }
+            UpdateTriggers();
             if (hb == null) {
                 hb = GetComponent<HighlightEffect>();
             }
@@ -112,17 +128,12 @@ namespace HighlightPlus {
         }
 
         void Start() {
+            UpdateTriggers();
             if (triggerMode == TriggerMode.RaycastOnThisObjectAndChildren) {
                 if (raycastCamera == null) {
                     raycastCamera = HighlightManager.GetCamera();
                     if (raycastCamera == null) {
                         Debug.LogError("Highlight Trigger on " + gameObject.name + ": no camera found!");
-                    }
-                }
-                if (colliders != null && colliders.Length > 0) {
-                    hits = new RaycastHit[MAX_RAYCAST_HITS];
-                    if (Application.isPlaying) {
-                        StartCoroutine(DoRayCast());
                     }
                 }
             } else {
@@ -138,6 +149,7 @@ namespace HighlightPlus {
 
         IEnumerator DoRayCast() {
             yield return null;
+            WaitForEndOfFrame w = new WaitForEndOfFrame();
             while (triggerMode == TriggerMode.RaycastOnThisObjectAndChildren) {
                 if (raycastCamera == null) {
                     yield return null;
@@ -147,8 +159,7 @@ namespace HighlightPlus {
                 int hitCount;
                 bool hit = false;
 
-#if ENABLE_INPUT_SYSTEM
-
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
                 if (respectUI) {
                     EventSystem es = EventSystem.current;
                     if (es == null) {
@@ -215,19 +226,26 @@ namespace HighlightPlus {
                     ray = raycastCamera.ScreenPointToRay(InputProxy.mousePosition);
                 } else {
                     ray = new Ray(raycastCamera.transform.position, raycastCamera.transform.forward);
-                    }
+                }
+
+
+                VerifyHighlightStay();
+
+                bool isMouseButonDown = InputProxy.GetMouseButtonDown(0);
+                if (hasColliders2D) {
                     if (maxDistance > 0) {
-                        hitCount = Physics.RaycastNonAlloc(ray, hits, maxDistance);
+                        hitCount = Physics2D.GetRayIntersectionNonAlloc(ray, hits2D, maxDistance, raycastLayerMask);
                     } else {
-                        hitCount = Physics.RaycastNonAlloc(ray, hits);
+                        hitCount = Physics2D.GetRayIntersectionNonAlloc(ray, hits2D, float.MaxValue, raycastLayerMask);
                     }
                     for (int k = 0; k < hitCount; k++) {
-                        if (Vector3.Distance(hits[k].point, ray.origin) < minDistance) continue;
-                        Collider theCollider = hits[k].collider;
-                        for (int c = 0; c < colliders.Length; c++) {
-                            if (colliders[c] == theCollider) {
+                        if (Vector3.Distance(hits2D[k].point, ray.origin) < minDistance) continue;
+                        Collider2D theCollider = hits2D[k].collider;
+                        int colliders2DCount = colliders2D.Length;
+                        for (int c = 0; c < colliders2DCount; c++) {
+                            if (colliders2D[c] == theCollider) {
                                 hit = true;
-                                if (selectOnClick && InputProxy.GetMouseButtonDown(0)) {
+                                if (selectOnClick && isMouseButonDown) {
                                     ToggleSelection();
                                     break;
                                 } else if (theCollider != currentCollider) {
@@ -238,24 +256,65 @@ namespace HighlightPlus {
                             }
                         }
                     }
+                }
+                if (hasColliders) {
+                    if (maxDistance > 0) {
+                        hitCount = Physics.RaycastNonAlloc(ray, hits, maxDistance, raycastLayerMask);
+                    } else {
+                        hitCount = Physics.RaycastNonAlloc(ray, hits, float.MaxValue, raycastLayerMask);
+                    }
+                    for (int k = 0; k < hitCount; k++) {
+                        if (Vector3.Distance(hits[k].point, ray.origin) < minDistance) continue;
+                        Collider theCollider = hits[k].collider;
+                        int collidersCount = colliders.Length;
+                        for (int c = 0; c < collidersCount; c++) {
+                            if (colliders[c] == theCollider) {
+                                hit = true;
+                                if (selectOnClick && isMouseButonDown) {
+                                    ToggleSelection();
+                                    break;
+                                } else if (theCollider != currentCollider) {
+                                    SwitchCollider(theCollider);
+                                    k = hitCount;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
 
 
                 if (!hit && currentCollider != null) {
                     SwitchCollider(null);
                 }
 
+                if (selectOnClick && isMouseButonDown && !keepSelection && !hit) {
+                    yield return w; // wait for other potential triggers to act
+                    if (HighlightManager.lastTriggerFrame < Time.frameCount) {
+                        if (OnObjectUnSelected != null) OnObjectUnSelected(gameObject);
+                        HighlightManager.DeselectAll();
+                    }
+                }
+
                 yield return null;
             }
         }
 
-#if ENABLE_INPUT_SYSTEM
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
         EventSystem CreateEventSystem() {
             GameObject eo = new GameObject("Event System created by Highlight Plus", typeof(EventSystem), typeof(UnityEngine.InputSystem.UI.InputSystemUIInputModule));
             return eo.GetComponent<EventSystem>();
         }
 #endif
 
-        void SwitchCollider(Collider newCollider) {
+        void VerifyHighlightStay() {
+            if (hb == null || !hb.highlighted) return;
+            if (OnObjectHighlightStay != null && !OnObjectHighlightStay(hb.gameObject)) {
+                SwitchCollider(null);
+            }
+        }
+
+        void SwitchCollider(UnityEngine.Object newCollider) {
             if (!highlightOnHover && !hb.isSelected) return;
 
             currentCollider = newCollider;
@@ -307,7 +366,10 @@ namespace HighlightPlus {
             if (state) {
                 if (!hb.highlighted) {
                     if (OnObjectHighlightStart != null && hb.target != null) {
-                        if (!OnObjectHighlightStart(hb.target.gameObject)) return;
+                        if (!OnObjectHighlightStart(hb.target.gameObject)) {
+                            currentCollider = null;
+                            return;
+                        }
                     }
                 }
             } else {
@@ -317,7 +379,7 @@ namespace HighlightPlus {
                     }
                 }
             }
-            if (selectOnClick) {
+            if (selectOnClick || hb.isSelected) {
                 if (hb.isSelected) {
                     if (state && selectedAndHighlightedProfile != null) {
                         selectedAndHighlightedProfile.Load(hb);
@@ -343,7 +405,7 @@ namespace HighlightPlus {
 
         void ToggleSelection() {
 
-            HighlightManager.lastTriggerTime = Time.frameCount;
+            HighlightManager.lastTriggerFrame = Time.frameCount;
 
             bool newState = toggle ? !hb.isSelected : true;
             if (newState) {

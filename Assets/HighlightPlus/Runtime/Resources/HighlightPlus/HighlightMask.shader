@@ -5,6 +5,7 @@ Properties {
     _CutOff("CutOff", Float ) = 0.5
     _Cull ("Cull Mode", Int) = 2
 	_ZTest("ZTest", Int) = 4
+    _Padding("Padding", Float) = 0
 }
     SubShader
     {
@@ -13,9 +14,10 @@ Properties {
             #include "UnityCG.cginc"
             #include "CustomVertexTransform.cginc"
 
-            sampler _MainTex;
+            sampler2D _MainTex;
       		float4 _MainTex_ST;
 			float4 _MainTex_TexelSize;
+            float _Padding;
             fixed _CutOff;
 
             struct appdata
@@ -39,6 +41,7 @@ Properties {
 				UNITY_SETUP_INSTANCE_ID(v);
 				UNITY_INITIALIZE_OUTPUT(v2f, o);
 				UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
+                v.vertex.xyz *= 1 + _Padding;
                 o.pos = ComputeVertexPosition(v.vertex);
 				o.uv = TRANSFORM_TEX (v.uv, _MainTex);
 

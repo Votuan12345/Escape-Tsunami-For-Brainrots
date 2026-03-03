@@ -10,6 +10,12 @@ namespace HighlightPlus {
 
     public partial class HighlightEffect : MonoBehaviour {
 
+        public static bool useUnscaledTime;
+
+        public static float GetTime() {
+            return useUnscaledTime ? Time.unscaledTime : Time.time;
+        }
+
         [Range(0,1)] public float hitFxInitialIntensity;
         public HitFxMode hitFxMode = HitFxMode.Overlay;
         public float hitFxFadeOutDuration = 0.25f;
@@ -46,7 +52,7 @@ namespace HighlightPlus {
             hitInitialIntensity = initialIntensity;
             hitFadeOutDuration = fadeOutDuration;
             hitColor = color;
-            hitStartTime = Time.time;
+            hitStartTime = GetTime();
             hitActive = true;
             if (overlay == 0) {
                 UpdateMaterialProperties();
@@ -61,7 +67,7 @@ namespace HighlightPlus {
             hitInitialIntensity = initialIntensity;
             hitFadeOutDuration = fadeOutDuration;
             hitColor = color;
-            hitStartTime = Time.time;
+            hitStartTime = GetTime();
             hitActive = true;
             hitPosition = position;
             hitRadius = radius;
@@ -74,11 +80,29 @@ namespace HighlightPlus {
         /// Initiates the target FX on demand using predefined configuration (see targetFX... properties)
         /// </summary>
         public void TargetFX() {
-            targetFxStartTime = Time.time;
+            targetFXStartTime = GetTime();
+            if (!_highlighted) {
+                highlighted = true;
+            }
             if (!targetFX) {
                 targetFX = true;
                 UpdateMaterialProperties();
             }
         }
+
+
+        /// <summary>
+        /// Initiates the icon FX on demand using predefined configuration (see iconFX... properties)
+        /// </summary>
+        public void IconFX() {
+            iconFXStartTime = GetTime();
+            if (!_highlighted) {
+                highlighted = true;
+            }
+            if (!iconFX) {
+                iconFX = true;
+                UpdateMaterialProperties();
+            }
+        }        
     }
 }

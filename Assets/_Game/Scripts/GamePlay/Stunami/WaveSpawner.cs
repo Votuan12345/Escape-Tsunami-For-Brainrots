@@ -46,6 +46,8 @@ public class WaveSpawner : MonoBehaviour
     private void OnDisable()
     {
         cts.Cancel();
+        cts?.Dispose();
+        cts = null;
     }
 
     private void Update()
@@ -140,17 +142,19 @@ public class WaveSpawner : MonoBehaviour
     private async UniTaskVoid PlayWaveSound()
     {
         isWaveSoundPlaying = true;
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.sfxWave, 0.8f);
 
-        AudioManager.Instance.PlaySFX(
-            AudioManager.Instance.sfxWave,
-            0.8f
-        );
-
-        await UniTask.Delay(
-            Mathf.RoundToInt(AudioManager.Instance.sfxWave.length * 1000),
-            cancellationToken: cts.Token
-        );
-
-        isWaveSoundPlaying = false;
+        try
+        {
+            await UniTask.Delay(
+                Mathf.RoundToInt(AudioManager.Instance.sfxWave.length * 1000),
+                cancellationToken: cts.Token
+            );
+        }
+        catch (OperationCanceledException) { }
+        finally
+        {
+            isWaveSoundPlaying = false;
+        }
     }
 }

@@ -2,6 +2,7 @@
 Properties {
     _Color ("Color", Color) = (1,1,0) // not used; dummy property to avoid inspector warning "material has no _Color property"
     _BlurScale("Blur Scale", Float) = 2.0
+    _BlurScaleFirstHoriz("Blur Scale First Horiz", Float) = 4
 }
     SubShader
     {
@@ -16,7 +17,7 @@ Properties {
     float4     _MainTex_TexelSize;
     float4     _MainTex_ST;
     float     _BlurScale;
-    float     _AspectRatio;
+    float _BlurScaleFirstHoriz;
 
     struct appdata {
         float4 vertex : POSITION;
@@ -45,7 +46,7 @@ Properties {
 	    o.pos.y *= _ProjectionParams.x;
 
 	    o.uv = v.texcoord;
-	    float3 offsets = _MainTex_TexelSize.xyx * float3(1, _AspectRatio, -1);
+        float3 offsets = _MainTex_TexelSize.xyx * float3(1, 1, -1);
         o.uv1 = v.texcoord - offsets.xy;
         o.uv2 = v.texcoord - offsets.zy;
         o.uv3 = v.texcoord + offsets.zy;
@@ -54,7 +55,7 @@ Properties {
     }
 
     
-    v2fCross vertBlurH(appdata v) {
+    v2fCross vertBlur(appdata v, float multiplier) {
         v2fCross o;
         UNITY_SETUP_INSTANCE_ID(v);
         UNITY_TRANSFER_INSTANCE_ID(v, o);
@@ -64,15 +65,24 @@ Properties {
 		o.pos.y *= _ProjectionParams.x;
         o.uv = v.texcoord;
 
-        float2 inc = float2(_MainTex_TexelSize.x * 1.3846153846 * _BlurScale, 0);
+        float2 inc = float2(_MainTex_TexelSize.x * 1.3846153846 * multiplier, 0);
         o.uv1 = v.texcoord - inc;   
         o.uv2 = v.texcoord + inc;
-        float2 inc2 = float2(_MainTex_TexelSize.x * 3.2307692308 * _BlurScale, 0);   
+        float2 inc2 = float2(_MainTex_TexelSize.x * 3.2307692308 * multiplier, 0);   
         o.uv3 = v.texcoord - inc2;
         o.uv4 = v.texcoord + inc2;  
         return o;
     }   
     
+    v2fCross vertBlurH(appdata v) {
+        return vertBlur(v, _BlurScale);
+    }   
+
+    v2fCross vertBlurH2(appdata v) {
+        return vertBlur(v, _BlurScaleFirstHoriz);
+    }
+
+
     v2fCross vertBlurV(appdata v) {
         v2fCross o;
         UNITY_SETUP_INSTANCE_ID(v);
@@ -115,6 +125,7 @@ Properties {
     ENDCG
 
     Pass {
+        Name "Blur Horizontal"
         CGPROGRAM
         #pragma vertex vertBlurH
         #pragma fragment fragBlur
@@ -124,6 +135,7 @@ Properties {
     }
 
     Pass {
+        Name "Blur Vertical"
         CGPROGRAM
         #pragma vertex vertBlurV
         #pragma fragment fragBlur
@@ -133,6 +145,7 @@ Properties {
     }
 
     Pass {
+        Name "Resample"
         CGPROGRAM
         #pragma vertex vertCross
         #pragma fragment fragResample
@@ -141,6 +154,15 @@ Properties {
         ENDCG
     }
 
+    Pass {
+        Name "Blur Horizontalx2"
+        CGPROGRAM
+        #pragma vertex vertBlurH2
+        #pragma fragment fragBlur
+        #pragma fragmentoption ARB_precision_hint_fastest
+        #pragma target 3.0
+        ENDCG
+    }
 
     }
 }

@@ -129,11 +129,15 @@ public class BrainrotSpawnManager : MonoBehaviour
                 group.currentSpawned++;
                 spawnedThisFrame++;
 
-                if (spawnedThisFrame >= maxSpawnPerFrame)
-                {
-                    await UniTask.Yield(PlayerLoopTiming.Update);
-                    spawnedThisFrame = 0;
-                }
+                // if (spawnedThisFrame >= maxSpawnPerFrame)
+                // {
+                //     await UniTask.Yield(PlayerLoopTiming.Update);
+                //     spawnedThisFrame = 0;
+                // }
+                
+                // Spawn 1 con / 1 frame
+                await UniTask.Yield(PlayerLoopTiming.Update);
+                spawnedThisFrame = 0; 
             }
 
             // reset spawn group count for next spawn cycle

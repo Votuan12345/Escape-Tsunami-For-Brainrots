@@ -7,6 +7,7 @@ Properties {
     _CutOff("CutOff", Float ) = 0.5
     _Cull ("Cull Mode", Int) = 2
     _InnerGlowZTest ("ZTest", Int) = 4
+    _InnerGlowBlendMode("Blend Mode", Int) = 1
 }
     SubShader
     {
@@ -21,9 +22,8 @@ Properties {
                 Comp NotEqual
                 Pass keep
             }
-            Blend SrcAlpha One
+            Blend SrcAlpha [_InnerGlowBlendMode]
             ZWrite Off
-            Offset -1, -1
             ZTest [_InnerGlowZTest]
             Cull [_Cull]
 
@@ -52,7 +52,7 @@ Properties {
 				UNITY_VERTEX_OUTPUT_STEREO
             };
             
-            sampler _MainTex;
+            sampler2D _MainTex;
             float4 _MainTex_ST;
             fixed _CutOff;
       		fixed4 _InnerGlowColor;
@@ -69,6 +69,13 @@ Properties {
                 o.wpos = mul(unity_ObjectToWorld, v.vertex).xyz;
                 o.normal = UnityObjectToWorldNormal(v.normal);
                 o.uv = TRANSFORM_TEX (v.uv, _MainTex);
+
+                #if UNITY_REVERSED_Z
+                    o.pos.z += 0.0001;
+                #else
+                    o.pos.z -= 0.0001;
+                #endif
+                                
                 return o;
             }
             

@@ -17,8 +17,8 @@ Properties {
 	float4     _MainTex_TexelSize;
 	float4     _MainTex_ST;
 	float     _BlurScale, _Speed;
-	float     _AspectRatio;
-
+	float _ResampleScale;
+	
     struct appdata {
     	float4 vertex : POSITION;
 		float2 texcoord : TEXCOORD0;
@@ -46,7 +46,7 @@ Properties {
 		o.pos.y *= _ProjectionParams.x;
 
 		o.uv = v.texcoord;
-		float3 offsets = _MainTex_TexelSize.xyx * float3(1, _AspectRatio, -1);
+		float3 offsets = _MainTex_TexelSize.xyx * float3(1, 1, -1);
 
 		o.uv1 = v.texcoord - offsets.xy;
 		o.uv2 = v.texcoord - offsets.zy;
@@ -54,6 +54,26 @@ Properties {
 		o.uv4 = v.texcoord + offsets.xy;
 		return o;
 	}
+	
+  	v2fCross vertCrossKawase(appdata v) {
+    	v2fCross o;
+		UNITY_SETUP_INSTANCE_ID(v);
+		UNITY_TRANSFER_INSTANCE_ID(v, o);
+		UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
+
+		o.pos = v.vertex;
+		o.pos.y *= _ProjectionParams.x;
+
+	    	o.uv = v.texcoord + _MainTex_TexelSize.xy * 0.5;
+		float animatedWidth = _BlurScale * _ResampleScale * (0.75 + 0.25 * sin(_Time.w * _Speed));
+		float3 offsets = _MainTex_TexelSize.xyx * float3(1, 1, -1) * animatedWidth;
+
+		o.uv1 = v.texcoord - offsets.xy;
+		o.uv2 = v.texcoord - offsets.zy;
+		o.uv3 = v.texcoord + offsets.zy;
+		o.uv4 = v.texcoord + offsets.xy;
+		return o;
+	}	
 
 	
 	v2fCross vertBlurH(appdata v) {
@@ -85,7 +105,7 @@ Properties {
 		o.pos = v.vertex;
 		o.pos.y *= _ProjectionParams.x;
 
-		float animatedWidth = _AspectRatio * _BlurScale * (1.0 + 0.25 * sin(_Time.w * _Speed));
+		float animatedWidth = _BlurScale * (1.0 + 0.25 * sin(_Time.w * _Speed));
     	o.uv = v.texcoord;
     	float2 inc = float2(0, _MainTex_TexelSize.y * 1.3846153846 * animatedWidth);	
     	o.uv1 = v.texcoord - inc;	
@@ -119,6 +139,7 @@ Properties {
 	ENDCG
 
 	Pass {
+		Name "Gaussian Blur Horizontal"
 		CGPROGRAM
 		#pragma vertex vertBlurH
 		#pragma fragment fragBlur
@@ -128,6 +149,7 @@ Properties {
 	}
 
 	Pass {
+		Name "Gaussian Blur Vertical"
 		CGPROGRAM
 		#pragma vertex vertBlurV
 		#pragma fragment fragBlur
@@ -137,6 +159,7 @@ Properties {
 	}
 
 	Pass {
+		Name "Copy Resample"
 	  	CGPROGRAM
       	#pragma vertex vertCross
       	#pragma fragment fragResample
@@ -145,6 +168,15 @@ Properties {
       	ENDCG
 	}
 
+	Pass {
+		Name "Fast Blur"
+	  	CGPROGRAM
+      	#pragma vertex vertCrossKawase
+      	#pragma fragment fragResample
+      	#pragma fragmentoption ARB_precision_hint_fastest
+      	#pragma target 3.0
+      	ENDCG
+	}
 
 	}
 }

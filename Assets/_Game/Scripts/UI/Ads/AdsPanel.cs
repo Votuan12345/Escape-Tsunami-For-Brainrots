@@ -74,7 +74,7 @@ public class AdsPanel : PanelUI
         ManagerAds.ins?.ShowBanner();
         ManagerAds.ins?.HideMrec();
     }
-
+    
     public override void Show(bool isShow)
     {
         GameManager.Instance.CameraSwitcher.SwitchCamera(isShow ? Game.Camera.CameraType.Shop : Game.Camera.CameraType.Follow);

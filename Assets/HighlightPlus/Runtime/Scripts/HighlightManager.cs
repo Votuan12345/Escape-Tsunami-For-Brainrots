@@ -1,19 +1,32 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 namespace HighlightPlus {
 
-    public delegate bool OnObjectSelectionEvent(GameObject obj);
-
     [RequireComponent(typeof(HighlightEffect))]
     [DefaultExecutionOrder(100)]
-    [HelpURL("https://www.dropbox.com/s/1p9h8xys68lm4a3/Documentation.pdf?dl=0")]
+    [HelpURL("https://kronnect.com/guides/highlight-plus-introduction/")]
     public class HighlightManager : MonoBehaviour {
 
         [Tooltip("Enables highlight when pointer is over this object.")]
-        public bool highlightOnHover = true;
+        [SerializeField]
+        bool _highlightOnHover = true;
+
+        public bool highlightOnHover {
+            get { return _highlightOnHover; }
+            set {
+                if (_highlightOnHover != value) {
+                    _highlightOnHover = value;
+                    if (!_highlightOnHover) {
+                        if (currentEffect != null) {
+                            Highlight(false);
+                        }
+                    }
+
+                }
+            }
+        }
 
         public LayerMask layerMask = -1;
         public Camera raycastCamera;
@@ -35,64 +48,68 @@ namespace HighlightPlus {
         public bool singleSelection;
         [Tooltip("Toggles selection on/off when clicking object")]
         public bool toggle;
+        [Tooltip("Keeps current selection when clicking outside of any selectable object")]
+        public bool keepSelection = true;
 
         HighlightEffect baseEffect, currentEffect;
         Transform currentObject;
+        RaycastHit2D[] hitInfo2D;
 
         public readonly static List<HighlightEffect> selectedObjects = new List<HighlightEffect>();
         public event OnObjectSelectionEvent OnObjectSelected;
         public event OnObjectSelectionEvent OnObjectUnSelected;
         public event OnObjectHighlightEvent OnObjectHighlightStart;
+        public event OnObjectHighlightEvent OnObjectHighlightStay;
         public event OnObjectHighlightEvent OnObjectHighlightEnd;
-        public static int lastTriggerTime;
+        public static int lastTriggerFrame;
 
         static HighlightManager _instance;
         public static HighlightManager instance {
             get {
                 if (_instance == null) {
-                    _instance = FindObjectOfType<HighlightManager>();
+                    _instance = Misc.FindObjectOfType<HighlightManager>();
                 }
                 return _instance;
             }
         }
 
         [RuntimeInitializeOnLoadMethod]
-        void DomainReloadDisabledSupport() {
+        static void DomainReloadDisabledSupport () {
             selectedObjects.Clear();
-            lastTriggerTime = 0;
+            lastTriggerFrame = 0;
             _instance = null;
         }
 
-        void OnEnable() {
+        void OnEnable () {
             currentObject = null;
             currentEffect = null;
-			if (baseEffect == null) {
-				baseEffect = GetComponent<HighlightEffect> ();
-				if (baseEffect == null) {
-					baseEffect = gameObject.AddComponent<HighlightEffect> ();
-				}
-			}
-			raycastCamera = GetComponent<Camera> ();
-			if (raycastCamera == null) {
-				raycastCamera = GetCamera ();
-				if (raycastCamera == null) {
-					Debug.LogError ("Highlight Manager: no camera found!");
-				}
-			}
+            if (baseEffect == null) {
+                baseEffect = GetComponent<HighlightEffect>();
+                if (baseEffect == null) {
+                    baseEffect = gameObject.AddComponent<HighlightEffect>();
+                }
+            }
+            if (raycastCamera == null) {
+                raycastCamera = GetCamera();
+                if (raycastCamera == null) {
+                    Debug.LogError("Highlight Manager: no camera found!");
+                }
+            }
+            hitInfo2D = new RaycastHit2D[1];
             InputProxy.Init();
-		}
+        }
 
 
-		void OnDisable () {
-			SwitchesCollider (null);
+        void OnDisable () {
+            SwitchesObject(null);
             internal_DeselectAll();
-		}
+        }
 
-		void Update () {
-			if (raycastCamera == null)
+        void Update () {
+            if (raycastCamera == null)
                 return;
 
-#if ENABLE_INPUT_SYSTEM
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
             if (respectUI) {
                 EventSystem es = EventSystem.current;
                 if (es == null) {
@@ -137,13 +154,11 @@ namespace HighlightPlus {
                     if (InputProxy.GetMouseButtonDown(0)) {
                         if (selectOnClick) {
                             ToggleSelection(t, !toggle);
-                        } else if (lastTriggerTime < Time.frameCount) {
-                            internal_DeselectAll();
                         }
                     } else {
                         // Check if the object has a Highlight Effect
                         if (t != currentObject) {
-                            SwitchesCollider(t);
+                            SwitchesObject(t);
                         }
                     }
                     return;
@@ -160,9 +175,13 @@ namespace HighlightPlus {
                 }
 #endif
                 ray = raycastCamera.ScreenPointToRay(InputProxy.mousePosition);
-            } else {
+            }
+            else {
                 ray = new Ray(raycastCamera.transform.position, raycastCamera.transform.forward);
             }
+
+            VerifyHighlightStay();
+
             RaycastHit hitInfo;
             if (Physics.Raycast(ray, out hitInfo, maxDistance > 0 ? maxDistance : raycastCamera.farClipPlane, layerMask) && Vector3.Distance(hitInfo.point, ray.origin) >= minDistance) {
                 Transform t = hitInfo.collider.transform;
@@ -174,35 +193,60 @@ namespace HighlightPlus {
                 if (InputProxy.GetMouseButtonDown(0)) {
                     if (selectOnClick) {
                         ToggleSelection(t, !toggle);
-                    } else if (lastTriggerTime < Time.frameCount) {
-                        internal_DeselectAll();
                     }
-                } else {
+                }
+                else {
                     // Check if the object has a Highlight Effect
                     if (t != currentObject) {
-                        SwitchesCollider(t);
+                        SwitchesObject(t);
+                    }
+                }
+                return;
+            }
+            else // check sprites
+            if (Physics2D.GetRayIntersectionNonAlloc(ray, hitInfo2D, maxDistance > 0 ? maxDistance : raycastCamera.farClipPlane, layerMask) > 0 && Vector3.Distance(hitInfo2D[0].point, ray.origin) >= minDistance) {
+                Transform t = hitInfo2D[0].collider.transform;
+                // is this object state controller by Highlight Trigger?
+                HighlightTrigger trigger = t.GetComponent<HighlightTrigger>();
+                if (trigger != null) return;
+
+                // Toggles selection
+                if (InputProxy.GetMouseButtonDown(0)) {
+                    if (selectOnClick) {
+                        ToggleSelection(t, !toggle);
+                    }
+                }
+                else {
+                    // Check if the object has a Highlight Effect
+                    if (t != currentObject) {
+                        SwitchesObject(t);
                     }
                 }
                 return;
             }
 
             // no hit
-            if (InputProxy.GetMouseButtonDown(0) && lastTriggerTime < Time.frameCount) {
+            if (selectOnClick && !keepSelection && InputProxy.GetMouseButtonDown(0) && lastTriggerFrame < Time.frameCount) {
                 internal_DeselectAll();
             }
-            SwitchesCollider (null);
-		}
+            SwitchesObject(null);
+        }
 
 
-#if ENABLE_INPUT_SYSTEM
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
         EventSystem CreateEventSystem() {
             GameObject eo = new GameObject("Event System created by Highlight Plus", typeof(EventSystem), typeof(UnityEngine.InputSystem.UI.InputSystemUIInputModule));
             return eo.GetComponent<EventSystem>();
         }
 #endif
+        void VerifyHighlightStay () {
+            if (currentObject == null || currentEffect == null || !currentEffect.highlighted) return;
+            if (OnObjectHighlightStay != null && !OnObjectHighlightStay(currentObject.gameObject)) {
+                SwitchesObject(null);
+            }
+        }
 
-
-		void SwitchesCollider (Transform newObject) {
+        void SwitchesObject (Transform newObject) {
             if (currentEffect != null) {
                 if (highlightOnHover) {
                     Highlight(false);
@@ -213,19 +257,19 @@ namespace HighlightPlus {
             if (newObject == null) return;
             HighlightTrigger ht = newObject.GetComponent<HighlightTrigger>();
             if (ht != null && ht.enabled)
-				return;
-			
-			HighlightEffect otherEffect = newObject.GetComponent<HighlightEffect> ();
-			if (otherEffect == null) {
-				// Check if there's a parent highlight effect that includes this object
-				HighlightEffect parentEffect = newObject.GetComponentInParent<HighlightEffect>();
-				if (parentEffect != null && parentEffect.Includes(newObject)) {
-					currentEffect = parentEffect;
+                return;
+
+            HighlightEffect otherEffect = newObject.GetComponent<HighlightEffect>();
+            if (otherEffect == null) {
+                // Check if there's a parent highlight effect that includes this object
+                HighlightEffect parentEffect = newObject.GetComponentInParent<HighlightEffect>();
+                if (parentEffect != null && parentEffect.Includes(newObject)) {
+                    currentEffect = parentEffect;
                     if (highlightOnHover) {
                         Highlight(true);
                     }
-					return;
-				}
+                    return;
+                }
             }
             currentEffect = otherEffect != null ? otherEffect : baseEffect;
             baseEffect.enabled = currentEffect == baseEffect;
@@ -236,7 +280,7 @@ namespace HighlightPlus {
             }
         }
 
-
+#if !ENABLE_INPUT_SYSTEM
         bool CanInteract() {
             if (!respectUI) return true;
             EventSystem es = EventSystem.current;
@@ -247,9 +291,9 @@ namespace HighlightPlus {
                 return false;
             return true;
         }
+#endif
 
-
-        void ToggleSelection(Transform t, bool forceSelection) {
+        void ToggleSelection (Transform t, bool forceSelection) {
 
             // We need a highlight effect on each selected object
             HighlightEffect hb = t.GetComponent<HighlightEffect>();
@@ -258,10 +302,11 @@ namespace HighlightPlus {
                 if (parentEffect != null && parentEffect.Includes(t)) {
                     hb = parentEffect;
                     if (hb.previousSettings == null) {
-                       hb.previousSettings = ScriptableObject.CreateInstance<HighlightProfile>();
+                        hb.previousSettings = ScriptableObject.CreateInstance<HighlightProfile>();
                     }
                     hb.previousSettings.Save(hb);
-                } else {
+                }
+                else {
                     hb = t.gameObject.AddComponent<HighlightEffect>();
                     hb.previousSettings = ScriptableObject.CreateInstance<HighlightProfile>();
                     // copy default highlight effect settings from this manager into this highlight plus component
@@ -276,7 +321,8 @@ namespace HighlightPlus {
 
             if (newState) {
                 if (OnObjectSelected != null && !OnObjectSelected(t.gameObject)) return;
-            } else {
+            }
+            else {
                 if (OnObjectUnSelected != null && !OnObjectUnSelected(t.gameObject)) return;
             }
 
@@ -297,7 +343,8 @@ namespace HighlightPlus {
                 if (!selectedObjects.Contains(currentEffect)) {
                     selectedObjects.Add(currentEffect);
                 }
-            } else {
+            }
+            else {
                 if (currentEffect.previousSettings != null) {
                     currentEffect.previousSettings.Load(hb);
                 }
@@ -306,39 +353,49 @@ namespace HighlightPlus {
                 }
             }
 
-            Highlight(true);
+            Highlight(newState);
         }
 
-        void Highlight(bool state) {
+        void Highlight (bool state) {
+            if (currentEffect == null) return;
+
             if (state) {
                 if (!currentEffect.highlighted) {
                     if (OnObjectHighlightStart != null && currentEffect.target != null) {
-                        if (!OnObjectHighlightStart(currentEffect.target.gameObject)) return;
+                        if (!OnObjectHighlightStart(currentEffect.target.gameObject)) {
+                            currentObject = null; // allows re-checking so it keeps checking with the event
+                            return;
+                        }
                     }
                 }
-            } else {
+            }
+            else {
                 if (currentEffect.highlighted) {
                     if (OnObjectHighlightEnd != null && currentEffect.target != null) {
                         OnObjectHighlightEnd(currentEffect.target.gameObject);
                     }
                 }
             }
-            if (selectOnClick) {
+            if (selectOnClick || currentEffect.isSelected) {
                 if (currentEffect.isSelected) {
                     if (state && selectedAndHighlightedProfile != null) {
                         selectedAndHighlightedProfile.Load(currentEffect);
-                    } else if (selectedProfile != null) {
+                    }
+                    else if (selectedProfile != null) {
                         selectedProfile.Load(currentEffect);
-                    } else {
+                    }
+                    else {
                         currentEffect.previousSettings.Load(currentEffect);
                     }
-                    if (currentEffect.highlighted) {
+                    if (currentEffect.highlighted && currentEffect.fading != HighlightEffect.FadingState.FadingOut) {
                         currentEffect.UpdateMaterialProperties();
-                    } else {
+                    }
+                    else {
                         currentEffect.SetHighlighted(true);
                     }
                     return;
-                } else if (!highlightOnHover) {
+                }
+                else if (!highlightOnHover) {
                     currentEffect.SetHighlighted(false);
                     return;
                 }
@@ -346,15 +403,15 @@ namespace HighlightPlus {
             currentEffect.SetHighlighted(state);
         }
 
-        public static Camera GetCamera() {
+        public static Camera GetCamera () {
             Camera raycastCamera = Camera.main;
             if (raycastCamera == null) {
-                raycastCamera = FindObjectOfType<Camera>();
+                raycastCamera = Misc.FindObjectOfType<Camera>();
             }
             return raycastCamera;
         }
 
-        void internal_DeselectAll() {
+        void internal_DeselectAll () {
             foreach (HighlightEffect hb in selectedObjects) {
                 if (hb != null && hb.gameObject != null) {
                     if (OnObjectUnSelected != null) {
@@ -368,50 +425,39 @@ namespace HighlightPlus {
             selectedObjects.Clear();
         }
 
-
-        public static void DeselectAll() {
-            foreach (HighlightEffect hb in selectedObjects) {
-                if (hb != null && hb.gameObject != null) {
-                    hb.isSelected = false;
-                    if (hb.highlighted && _instance != null) {
-                        _instance.Highlight(false);
-                    } else {
-                        hb.SetHighlighted(false);
-                    }
-                }
+        /// <summary>
+        /// Deselects any selected object in the scene
+        /// </summary>
+        public static void DeselectAll () {
+            if (_instance != null) {
+                _instance.internal_DeselectAll();
             }
-            selectedObjects.Clear();
         }
 
         /// <summary>
         /// Manually causes highlight manager to select an object
         /// </summary>
-        public void SelectObject(Transform t) {
+        public void SelectObject (Transform t) {
             ToggleSelection(t, true);
         }
 
         /// <summary>
         /// Manually causes highlight manager to toggle selection on an object
         /// </summary>
-        public void ToggleObject(Transform t) {
+        public void ToggleObject (Transform t) {
             ToggleSelection(t, false);
         }
 
         /// <summary>
         /// Manually causes highlight manager to unselect an object
         /// </summary>
-        public void UnselectObject(Transform t) {
+        public void UnselectObject (Transform t) {
             if (t == null) return;
             HighlightEffect hb = t.GetComponent<HighlightEffect>();
             if (hb == null) return;
 
-            if (selectedObjects.Contains(hb)) {
-                if (OnObjectUnSelected != null) {
-                    if (!OnObjectUnSelected(hb.gameObject)) return;
-                }
-                hb.isSelected = false;
-                hb.SetHighlighted(false);
-                selectedObjects.Remove(hb);
+            if (hb.isSelected) {
+                ToggleSelection(t, false);
             }
         }
 

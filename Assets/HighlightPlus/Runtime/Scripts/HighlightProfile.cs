@@ -15,6 +15,9 @@ namespace HighlightPlus {
         [Tooltip("Only include objects whose names contains this text.")]
         public string effectNameFilter;
 
+        [Tooltip("Use RegEx to determine if an object name matches the effectNameFilter.")]
+        public bool effectNameUseRegEx;
+
         [Tooltip("Combine meshes of all objects in this group affected by Highlight Effect reducing draw calls.")]
         public bool combineMeshes;
 
@@ -24,6 +27,8 @@ namespace HighlightPlus {
 
         [Tooltip("If back facing triangles are ignored.Backfaces triangles are not visible but you may set this property to false to force highlight effects to act on those triangles as well.")]
         public bool cullBackFaces = true;
+        [Tooltip("Adds a empty margin between the mesh and the effects")]
+        public float padding;
 
         [Tooltip("Normals handling option:\nPreserve original: use original mesh normals.\nSmooth: average normals to produce a smoother outline/glow mesh based effect.\nReorient: recomputes normals based on vertex direction to centroid.")]
         public NormalsOption normalsOption;
@@ -43,48 +48,67 @@ namespace HighlightPlus {
         [Tooltip("Keeps the outline/glow size unaffected by object distance.")]
         public bool constantWidth = true;
 
+        [Tooltip("Minimum width when the constant width option is not used")]
+        [Range(0, 1)]
+        public float minimumWidth;
+
         [Range(0, 1)]
         [Tooltip("Intensity of the overlay effect. A value of 0 disables the overlay completely.")]
         public float overlay;
-
+        public OverlayMode overlayMode = OverlayMode.WhenHighlighted;
         [ColorUsage(true, true)] public Color overlayColor = Color.yellow;
         public float overlayAnimationSpeed = 1f;
-
         [Range(0, 1)]
         public float overlayMinIntensity = 0.5f;
-
         [Range(0, 1)]
         [Tooltip("Controls the blending or mix of the overlay color with the natural colors of the object.")]
         public float overlayBlending = 1.0f;
         [Tooltip("Optional overlay texture.")]
         public Texture2D overlayTexture;
+        public TextureUVSpace overlayTextureUVSpace;
         public float overlayTextureScale = 1f;
+        public Vector2 overlayTextureScrolling;
+        public Visibility overlayVisibility = Visibility.Normal;
 
         [Range(0, 1)]
         [Tooltip("Intensity of the outline. A value of 0 disables the outline completely.")]
         public float outline = 1f;
         [ColorUsage(true, true)] public Color outlineColor = Color.black;
+        public ColorStyle outlineColorStyle = ColorStyle.SingleColor;
+        [GradientUsage(hdr: true, ColorSpace.Linear)] public Gradient outlineGradient;
+        public bool outlineGradientInLocalSpace;
+        [Range(1, 3)]
+        public int outlineBlurPasses = 2;
         public float outlineWidth = 0.45f;
         public QualityLevel outlineQuality = QualityLevel.High;
+        public OutlineEdgeMode outlineEdgeMode = OutlineEdgeMode.Exterior;
+        public float outlineEdgeThreshold = 0.995f;
+        public float outlineSharpness = 1f;
         [Range(1, 8)]
         [Tooltip("Reduces the quality of the outline but improves performance a bit.")]
-        public int outlineDownsampling = 2;
+        public int outlineDownsampling = 1;
+        public ContourStyle outlineContourStyle = ContourStyle.AroundVisibleParts;
 
         public Visibility outlineVisibility = Visibility.Normal;
         [Tooltip("If enabled, this object won't combine the outline with other objects.")]
         public bool outlineIndependent;
+        [Tooltip("Select the mask mode used with this effect.")]
+        public MaskMode outlineMaskMode = MaskMode.Stencil;
 
         [Range(0, 5)]
         [Tooltip("The intensity of the outer glow effect. A value of 0 disables the glow completely.")]
         public float glow;
         public float glowWidth = 0.4f;
         public QualityLevel glowQuality = QualityLevel.High;
+        public BlurMethod glowBlurMethod = BlurMethod.Gaussian;
         [Range(1, 8)]
         [Tooltip("Reduces the quality of the glow but improves performance a bit.")]
         public int glowDownsampling = 2;
         [ColorUsage(true, true)] public Color glowHQColor = new Color(0.64f, 1f, 0f, 1f);
         [Tooltip("When enabled, outer glow renders with dithering. When disabled, glow appears as a solid color.")]
-        public bool glowDithering = true;
+        [Range(0, 1)]
+        public float glowDithering = 1;
+        public GlowDitheringStyle glowDitheringStyle = GlowDitheringStyle.Pattern;
         [Tooltip("Seed for the dithering effect")]
         public float glowMagicNumber1 = 0.75f;
         [Tooltip("Another seed for the dithering effect that combines with first seed to create different patterns")]
@@ -95,14 +119,15 @@ namespace HighlightPlus {
         [Tooltip("Blends glow passes one after another. If this option is disabled, glow passes won't overlap (in this case, make sure the glow pass 1 has a smaller offset than pass 2, etc.)")]
         public bool glowBlendPasses = true;
         public GlowPassData[] glowPasses;
-        [Tooltip("If enabled, glow effect will not use a stencil mask. This can be used to render the glow effect alone.")]
-        public bool glowIgnoreMask;
+        [Tooltip("Select the mask mode used with this effect.")]
+        public MaskMode glowMaskMode = MaskMode.Stencil;
 
         [Range(0, 5f)]
         [Tooltip("The intensity of the inner glow effect. A value of 0 disables the glow completely.")]
         public float innerGlow;
         [Range(0, 2)]
         public float innerGlowWidth = 1f;
+        public InnerGlowBlendMode innerGlowBlendMode = InnerGlowBlendMode.Additive;
         [ColorUsage(true, true)] public Color innerGlowColor = Color.white;
         public Visibility innerGlowVisibility = Visibility.Normal;
 
@@ -122,9 +147,33 @@ namespace HighlightPlus {
         public LayerMask targetFXGroundLayerMask = -1;
         [Tooltip("Fade out effect with altitude")]
         public float targetFXFadePower = 32;
+        [Tooltip("Enable to render a single target FX effect at the center of the enclosing bounds")]
+        public bool targetFXUseEnclosingBounds;
+        [Tooltip("Optional world space offset for the position of the targetFX effect")]
+        public Vector3 targetFXOffset;
         public float targetFXTransitionDuration = 0.5f;
+        [Tooltip("0 = stay forever")]
         public float targetFXStayDuration = 1.5f;
         public Visibility targetFXVisibility = Visibility.AlwaysOnTop;
+
+
+        [Tooltip("Enables the iconFX effect. This effect draws an animated object over the object.")]
+        public bool iconFX;
+        public Mesh iconFXMesh;
+        [ColorUsage(true, true)] public Color iconFXLightColor = Color.white;
+        [ColorUsage(true, true)] public Color iconFXDarkColor = Color.gray;
+        public float iconFXRotationSpeed = 50f;
+        public IconAnimationOption iconFXAnimationOption = IconAnimationOption.None;
+        public float iconFXAnimationAmount = 0.1f;
+        public float iconFXAnimationSpeed = 3f;
+        public float iconFXScale = 1f;
+        [Tooltip("Makes target scale relative to object renderer bounds.")]
+        public bool iconFXScaleToRenderBounds;
+        [Tooltip("Optional world space offset for the position of the iconFX effect")]
+        public Vector3 iconFXOffset = new Vector3(0, 1, 0);
+        public float iconFXTransitionDuration = 0.5f;
+        [Tooltip("0 = stay forever")]
+        public float iconFXStayDuration = 1.5f;
 
         [Tooltip("See-through mode for this Highlight Effect component.")]
         public SeeThroughMode seeThrough = SeeThroughMode.Never;
@@ -153,6 +202,12 @@ namespace HighlightPlus {
         public bool seeThroughBorderOnly;
         [Tooltip("This option clears the stencil buffer after rendering the see-through effect which results in correct rendering order and supports other stencil-based effects that render afterwards.")]
         public bool seeThroughOrdered;
+        [Tooltip("Optional see-through mask effect texture.")]
+        public Texture2D seeThroughTexture;
+        public TextureUVSpace seeThroughTextureUVSpace;
+        public float seeThroughTextureScale = 1f;
+        [Tooltip("The order by which children objects are rendered by the see-through effect")]
+        public SeeThroughSortingMode seeThroughChildrenSortingMode = SeeThroughSortingMode.Default;
 
         [Range(0, 1)] public float hitFxInitialIntensity;
         public HitFxMode hitFxMode = HitFxMode.Overlay;
@@ -160,13 +215,15 @@ namespace HighlightPlus {
         [ColorUsage(true, true)] public Color hitFxColor = Color.white;
         public float hitFxRadius = 0.5f;
 
-        public void Load(HighlightEffect effect) {
+        public void Load (HighlightEffect effect) {
             effect.effectGroup = effectGroup;
             effect.effectGroupLayer = effectGroupLayer;
             effect.effectNameFilter = effectNameFilter;
+            effect.effectNameUseRegEx = effectNameUseRegEx;
             effect.combineMeshes = combineMeshes;
             effect.alphaCutOff = alphaCutOff;
             effect.cullBackFaces = cullBackFaces;
+            effect.padding = padding;
             effect.normalsOption = normalsOption;
             effect.fadeInDuration = fadeInDuration;
             effect.fadeOutDuration = fadeOutDuration;
@@ -174,26 +231,42 @@ namespace HighlightPlus {
             effect.cameraDistanceFadeFar = cameraDistanceFadeFar;
             effect.cameraDistanceFadeNear = cameraDistanceFadeNear;
             effect.constantWidth = constantWidth;
+            effect.minimumWidth = minimumWidth;
             effect.overlay = overlay;
+            effect.overlayMode = overlayMode;
             effect.overlayColor = overlayColor;
             effect.overlayAnimationSpeed = overlayAnimationSpeed;
             effect.overlayMinIntensity = overlayMinIntensity;
             effect.overlayBlending = overlayBlending;
             effect.overlayTexture = overlayTexture;
+            effect.overlayTextureUVSpace = overlayTextureUVSpace;
             effect.overlayTextureScale = overlayTextureScale;
+            effect.overlayTextureScrolling = overlayTextureScrolling;
+            effect.overlayVisibility = overlayVisibility;
             effect.outline = outline;
             effect.outlineColor = outlineColor;
+            effect.outlineColorStyle = outlineColorStyle;
+            effect.outlineGradient = outlineGradient;
+            effect.outlineGradientInLocalSpace = outlineGradientInLocalSpace;
             effect.outlineWidth = outlineWidth;
+            effect.outlineBlurPasses = outlineBlurPasses;
             effect.outlineQuality = outlineQuality;
+            effect.outlineEdgeMode = outlineEdgeMode;
+            effect.outlineEdgeThreshold = outlineEdgeThreshold;
+            effect.outlineSharpness = outlineSharpness;
             effect.outlineDownsampling = outlineDownsampling;
             effect.outlineVisibility = outlineVisibility;
             effect.outlineIndependent = outlineIndependent;
+            effect.outlineContourStyle = outlineContourStyle;
+            effect.outlineMaskMode = outlineMaskMode;
             effect.glow = glow;
             effect.glowWidth = glowWidth;
             effect.glowQuality = glowQuality;
+            effect.glowBlurMethod = glowBlurMethod;
             effect.glowDownsampling = glowDownsampling;
             effect.glowHQColor = glowHQColor;
             effect.glowDithering = glowDithering;
+            effect.glowDitheringStyle = glowDitheringStyle;
             effect.glowMagicNumber1 = glowMagicNumber1;
             effect.glowMagicNumber2 = glowMagicNumber2;
             effect.glowAnimationSpeed = glowAnimationSpeed;
@@ -201,10 +274,11 @@ namespace HighlightPlus {
             effect.glowBlendMode = glowBlendMode;
             effect.glowBlendPasses = glowBlendPasses;
             effect.glowPasses = GetGlowPassesCopy(glowPasses);
-            effect.glowIgnoreMask = glowIgnoreMask;
+            effect.glowMaskMode = glowMaskMode;
             effect.innerGlow = innerGlow;
             effect.innerGlowWidth = innerGlowWidth;
             effect.innerGlowColor = innerGlowColor;
+            effect.innerGlowBlendMode = innerGlowBlendMode;
             effect.innerGlowVisibility = innerGlowVisibility;
             effect.targetFX = targetFX;
             effect.targetFXColor = targetFXColor;
@@ -220,6 +294,21 @@ namespace HighlightPlus {
             effect.targetFXTexture = targetFXTexture;
             effect.targetFXTransitionDuration = targetFXTransitionDuration;
             effect.targetFXVisibility = targetFXVisibility;
+            effect.targetFXUseEnclosingBounds = targetFXUseEnclosingBounds;
+            effect.targetFXOffset = targetFXOffset;
+            effect.iconFX = iconFX;
+            effect.iconFXMesh = iconFXMesh;
+            effect.iconFXLightColor = iconFXLightColor;
+            effect.iconFXDarkColor = iconFXDarkColor;
+            effect.iconFXAnimationOption = iconFXAnimationOption;
+            effect.iconFXAnimationAmount = iconFXAnimationAmount;
+            effect.iconFXAnimationSpeed = iconFXAnimationSpeed;
+            effect.iconFXScale = iconFXScale;
+            effect.iconFXScaleToRenderBounds = iconFXScaleToRenderBounds;
+            effect.iconFXOffset = iconFXOffset;
+            effect.iconFXRotationSpeed = iconFXRotationSpeed;
+            effect.iconFXStayDuration = iconFXStayDuration;
+            effect.iconFXTransitionDuration = iconFXTransitionDuration;
             effect.seeThrough = seeThrough;
             effect.seeThroughOccluderMask = seeThroughOccluderMask;
             effect.seeThroughOccluderMaskAccurate = seeThroughOccluderMaskAccurate;
@@ -237,6 +326,10 @@ namespace HighlightPlus {
             effect.seeThroughDepthOffset = seeThroughDepthOffset;
             effect.seeThroughMaxDepth = seeThroughMaxDepth;
             effect.seeThroughOrdered = seeThroughOrdered;
+            effect.seeThroughTexture = seeThroughTexture;
+            effect.seeThroughTextureScale = seeThroughTextureScale;
+            effect.seeThroughTextureUVSpace = seeThroughTextureUVSpace;
+            effect.seeThroughChildrenSortingMode = seeThroughChildrenSortingMode;
             effect.hitFxInitialIntensity = hitFxInitialIntensity;
             effect.hitFxMode = hitFxMode;
             effect.hitFxFadeOutDuration = hitFxFadeOutDuration;
@@ -245,13 +338,15 @@ namespace HighlightPlus {
             effect.UpdateMaterialProperties();
         }
 
-        public void Save(HighlightEffect effect) {
+        public void Save (HighlightEffect effect) {
             effectGroup = effect.effectGroup;
             effectGroupLayer = effect.effectGroupLayer;
             effectNameFilter = effect.effectNameFilter;
+            effectNameUseRegEx = effect.effectNameUseRegEx;
             combineMeshes = effect.combineMeshes;
             alphaCutOff = effect.alphaCutOff;
             cullBackFaces = effect.cullBackFaces;
+            padding = effect.padding;
             normalsOption = effect.normalsOption;
             fadeInDuration = effect.fadeInDuration;
             fadeOutDuration = effect.fadeOutDuration;
@@ -259,26 +354,42 @@ namespace HighlightPlus {
             cameraDistanceFadeFar = effect.cameraDistanceFadeFar;
             cameraDistanceFadeNear = effect.cameraDistanceFadeNear;
             constantWidth = effect.constantWidth;
+            minimumWidth = effect.minimumWidth;
             overlay = effect.overlay;
+            overlayMode = effect.overlayMode;
             overlayColor = effect.overlayColor;
             overlayAnimationSpeed = effect.overlayAnimationSpeed;
             overlayMinIntensity = effect.overlayMinIntensity;
             overlayBlending = effect.overlayBlending;
             overlayTexture = effect.overlayTexture;
+            overlayTextureUVSpace = effect.overlayTextureUVSpace;
             overlayTextureScale = effect.overlayTextureScale;
+            overlayTextureScrolling = effect.overlayTextureScrolling;
+            overlayVisibility = effect.overlayVisibility;
             outline = effect.outline;
             outlineColor = effect.outlineColor;
+            outlineColorStyle = effect.outlineColorStyle;
+            outlineGradient = effect.outlineGradient;
+            outlineGradientInLocalSpace = effect.outlineGradientInLocalSpace;
             outlineWidth = effect.outlineWidth;
+            outlineBlurPasses = effect.outlineBlurPasses;
             outlineQuality = effect.outlineQuality;
+            outlineEdgeMode = effect.outlineEdgeMode;
+            outlineEdgeThreshold = effect.outlineEdgeThreshold;
+            outlineSharpness = effect.outlineSharpness;
             outlineDownsampling = effect.outlineDownsampling;
             outlineVisibility = effect.outlineVisibility;
             outlineIndependent = effect.outlineIndependent;
+            outlineContourStyle = effect.outlineContourStyle;
+            outlineMaskMode = effect.outlineMaskMode;
             glow = effect.glow;
             glowWidth = effect.glowWidth;
             glowQuality = effect.glowQuality;
+            glowBlurMethod = effect.glowBlurMethod;
             glowDownsampling = effect.glowDownsampling;
             glowHQColor = effect.glowHQColor;
             glowDithering = effect.glowDithering;
+            glowDitheringStyle = effect.glowDitheringStyle;
             glowMagicNumber1 = effect.glowMagicNumber1;
             glowMagicNumber2 = effect.glowMagicNumber2;
             glowAnimationSpeed = effect.glowAnimationSpeed;
@@ -286,10 +397,11 @@ namespace HighlightPlus {
             glowBlendMode = effect.glowBlendMode;
             glowBlendPasses = effect.glowBlendPasses;
             glowPasses = GetGlowPassesCopy(effect.glowPasses);
-            glowIgnoreMask = effect.glowIgnoreMask;
+            glowMaskMode = effect.glowMaskMode;
             innerGlow = effect.innerGlow;
             innerGlowWidth = effect.innerGlowWidth;
             innerGlowColor = effect.innerGlowColor;
+            innerGlowBlendMode = effect.innerGlowBlendMode;
             innerGlowVisibility = effect.innerGlowVisibility;
             targetFX = effect.targetFX;
             targetFXColor = effect.targetFXColor;
@@ -305,6 +417,21 @@ namespace HighlightPlus {
             targetFXTexture = effect.targetFXTexture;
             targetFXTransitionDuration = effect.targetFXTransitionDuration;
             targetFXVisibility = effect.targetFXVisibility;
+            targetFXUseEnclosingBounds = effect.targetFXUseEnclosingBounds;
+            targetFXOffset = effect.targetFXOffset;
+            iconFX = effect.iconFX;
+            iconFXMesh = effect.iconFXMesh;
+            iconFXLightColor = effect.iconFXLightColor;
+            iconFXDarkColor = effect.iconFXDarkColor;
+            iconFXAnimationOption = effect.iconFXAnimationOption;
+            iconFXAnimationAmount = effect.iconFXAnimationAmount;
+            iconFXAnimationSpeed = effect.iconFXAnimationSpeed;
+            iconFXScaleToRenderBounds = effect.iconFXScaleToRenderBounds;
+            iconFXScale = effect.iconFXScale;
+            iconFXOffset = effect.iconFXOffset;
+            iconFXRotationSpeed = effect.iconFXRotationSpeed;
+            iconFXStayDuration = effect.iconFXStayDuration;
+            iconFXTransitionDuration = effect.iconFXTransitionDuration;
             seeThrough = effect.seeThrough;
             seeThroughOccluderMask = effect.seeThroughOccluderMask;
             seeThroughOccluderMaskAccurate = effect.seeThroughOccluderMaskAccurate;
@@ -322,6 +449,10 @@ namespace HighlightPlus {
             seeThroughBorderOnly = effect.seeThroughBorderOnly;
             seeThroughMaxDepth = effect.seeThroughMaxDepth;
             seeThroughOrdered = effect.seeThroughOrdered;
+            seeThroughTexture = effect.seeThroughTexture;
+            seeThroughTextureScale = effect.seeThroughTextureScale;
+            seeThroughTextureUVSpace = effect.seeThroughTextureUVSpace;
+            seeThroughChildrenSortingMode = effect.seeThroughChildrenSortingMode;
             hitFxInitialIntensity = effect.hitFxInitialIntensity;
             hitFxMode = effect.hitFxMode;
             hitFxFadeOutDuration = effect.hitFxFadeOutDuration;
@@ -329,7 +460,7 @@ namespace HighlightPlus {
             hitFxRadius = effect.hitFxRadius;
         }
 
-        GlowPassData[] GetGlowPassesCopy(GlowPassData[] glowPasses) {
+        GlowPassData[] GetGlowPassesCopy (GlowPassData[] glowPasses) {
             if (glowPasses == null) {
                 return new GlowPassData[0];
             }
@@ -342,13 +473,18 @@ namespace HighlightPlus {
             return pd;
         }
 
-        private void OnValidate() {
+        public void OnValidate () {
+            outlineEdgeThreshold = Mathf.Clamp01(outlineEdgeThreshold);
+            outlineSharpness = Mathf.Max(outlineSharpness, 1f);
             seeThroughDepthOffset = Mathf.Max(0, seeThroughDepthOffset);
             seeThroughMaxDepth = Mathf.Max(0, seeThroughMaxDepth);
             seeThroughBorderWidth = Mathf.Max(0, seeThroughBorderWidth);
             targetFXFadePower = Mathf.Max(0, targetFXFadePower);
             cameraDistanceFadeNear = Mathf.Max(0, cameraDistanceFadeNear);
             cameraDistanceFadeFar = Mathf.Max(0, cameraDistanceFadeFar);
+            iconFXScale = Mathf.Max(0, iconFXScale);
+            iconFXAnimationAmount = Mathf.Max(0, iconFXAnimationAmount);
+            iconFXAnimationSpeed = Mathf.Max(0, iconFXAnimationSpeed);
             if (glowPasses == null || glowPasses.Length == 0) {
                 glowPasses = new GlowPassData[4];
                 glowPasses[0] = new GlowPassData() { offset = 4, alpha = 0.1f, color = new Color(0.64f, 1f, 0f, 1f) };

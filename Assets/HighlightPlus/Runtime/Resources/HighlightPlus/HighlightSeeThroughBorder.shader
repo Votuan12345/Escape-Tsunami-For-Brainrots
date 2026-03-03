@@ -68,6 +68,8 @@ Properties {
             float _SeeThroughMaxDepth;
             float _SeeThroughBorderWidth;
             float _SeeThroughBorderConstantWidth;
+	        fixed _HP_Fade;
+
 	        UNITY_DECLARE_DEPTH_TEXTURE(_CameraDepthTexture);
 
             v2f vert (appdata v)
@@ -109,7 +111,9 @@ Properties {
                     fixed4 col = tex2D(_MainTex, i.uv);
                     clip(col.a - _CutOff);
                 #endif
-                return _SeeThroughBorderColor;
+                fixed4 res = _SeeThroughBorderColor;
+                res.a *= _HP_Fade;
+                return res;
             }
             ENDCG
         }

@@ -8,7 +8,7 @@
 Notice about Universal Rendering Pipeline
 -----------------------------------------
 This package is designed for URP.
-It requires Unity 2019.3 and URP 7.1.6 or later
+It requires Unity 2021.3 or later
 To install the plugin correctly:
 
 1) Make sure you have Universal Rendering Pipeline asset installed (from Package Manager).
@@ -22,7 +22,7 @@ Note: URP assets can be assigned to Settings / Graphics and also Settings / Qual
 You can also find a HighlightPlusForwardRenderer asset in the Highlight Plus / Pipelines / URP folder.
 Make sure the Highlight Plus Scriptable Renderer Feature is listed in the Renderer Features of the  Forward Renderer in the pipeline asset.
 
-Video instructions: https://youtu.be/EgyBs8v9aRI
+Video instructions: https://youtu.be/d4onpE5RDNs
 
 
 Quick help: how to use this asset?
@@ -56,12 +56,13 @@ Quick help: how to use this asset?
 Help & Support Forum
 --------------------
 
-Check the Documentation (PDF) for detailed instructions:
+Check the Documentation folder for detailed instructions:
 
 Have any question or issue?
-* Support Forum: https://kronnect.com/support
+* Support-Web: https://kronnect.com/support
+* Support-Discord: https://discord.gg/EH2GMaM
+* Email: contact@kronnect.com
 * Twitter: @Kronnect
-* Email (non support): contact@kronnect.com
 
 If you like Highlight Plus, please rate it on the Asset Store. It encourages us to keep improving it! Thanks!
 
@@ -88,7 +89,129 @@ https://assetstore.unity.com/publishers/15018
 Version history
 ---------------
 
-Current version
+Version 21.1
+- Performance optimizations when using independent option
+- QoL improvements: additional warnings in inspector
+
+Version 21.0
+- New effect: icon
+- Improved "Combine Meshes" option which now supports meshes with 32 bit index format
+
+Version 20.1.2
+- Changes to improve compatibility with custom assembly definitions (requires removal and reimport of the plugin)
+
+Version 20.1.1
+- [Fix] VR fixes
+
+Version 20.1
+- Added "Padding" option: creates an empty space between the mesh and the objects
+- Added "Sorting Priority" option to Highlight Effect inspector. Useful to ensure certain effects render on top of others.
+- Added "Minimum Width" option when constant width is disabled (affects outline/glow widths)
+- OnObjectHighlightStart event no longer checks only once on a specific object
+- API: added OnObjectHighlightStay to HighlightManager/HighlightTrigger event which can be used to cancel the highlight on the current object
+
+Version 20.0.2
+- See-through: improved Editor debug of occluders in non-accurate/collider based mode
+
+Version 20.0.1
+- [Fix] Fixed GPU instancing on skinned mesh renderers
+
+Version 20.0
+- Added support for Unity 2023.3 RenderGraph
+- Option to use RegEx for the Include Object Name Filter
+- To avoid requiring the New Input System package, the "Old" input system is now used if "Both" option is enabled in Project Settings
+- [Fix] Fixes for fast domain reload
+- [Fix] Fixed: calling SelectObject while fading out from a previous UnSelectObject would fail
+
+Version 12.1
+- Added dithering style option to outer glow effect
+- Added "use enclosing bounds" option to Target FX effect
+- See-through border is now combined with multiple children
+
+Version 12.0
+- Upgraded to Unity 2021.3.16
+- Outline: added "Sharpness" property to control the bluriness of outline in Highest Quality mode
+- API: added HighlightEffect.lastHighlighted and HighlightEffect.lastSelected static fields
+- [Fix] API: fixes an issue with Unselect method of Highlight Plus manager
+
+Version 11.3
+- Overlay effect: added Texture Scrolling option for non-triplanar uv space mode.
+- API: added "OnHighlightStateChange" event. This event triggers as soon as the highlight state changes, regardless of any fade in/out effect
+
+Version 11.2
+- Change: removed "Glow Ignore Mask" and replaced by "Mask Mode"
+- Added "Mask Mode" to Outline section
+- API: added HighlightEffect.useUnscaledTime option
+- [Fix] Fixed fade out option issue with see-through effect
+
+Version 11.1
+- See-through: added "Children Sorting Mode" option
+- [Fix] Fixed outline clipping issue in VR when near to camera
+
+Version 11.0.2
+- Added support for split screen cameras
+
+Version 11.0
+- Added "Show In Preview Camera" option to Highlight Plus render feature
+- Preview in Editor option has moved to the Highlight Plus render feature
+- Outline improvements in highest quality mode
+- Added Glow Blur Method option: Gaussian (higher quality, default) or Kawase (faster)
+- Option to optimize skinned mesh data when using outline/outer glow with mesh-based rendering. Reduces draw calls significantly.
+
+Version 10.2.2
+- [Fix] Occluder system now ignores particle renderers
+- [Fix] Fixed rendering sorting issue when several highlighted objects share same position
+
+Version 10.2
+- Added "Contour Style" option: 1) around visible parts, or 2) around object shape
+
+Version 10.1
+- Two outline edge modes are now available when Outline Quality is set to High, allowing to render interior edges
+- Added "Inner Glow Blend Mode" option
+
+Version 10.0
+- Added support for sprites. Compatible effects: outline, glow, overlay, target and hit fx.
+- Added "Overlay Visibility" option
+- Fixes
+
+Version 9.6
+- Added new "UV Space" options to Overlay effect (now: triplanar, object space or screen space)
+- Added mask texture and "UV Space" options to See-Through effect
+- Camera Distance Fade now also affects the see-through effect
+
+Version 9.5
+- Outline: added Color Style property and new Gradient option
+- Internal buffer for highest quality outline/glow format changed to R8 format to reduce memory and improve performance on mobile
+- API: Refresh(discardCachedMeshes): added discardCachedMeshes optional parameter to force refresh of cached meshes (useful for combined meshes that have changed)
+
+Version 9.4
+- Highlight See Through Occluder: added mode for triggering the see-through offect on sprites and transparent objects
+- Performance optimizations when using a high number of Highlight Effect components in the scene
+- [Fix] Fixed shader compatibility issue on PS4
+
+Version 9.3
+- Overlay: added "Mode" option (only when highlighted or always)
+- Nested highlight effects are now included unless the 'Ignore' option is selected
+- Cached meshes are now reconstructed when calling the Refresh() method
+
+Version 9.2
+- Improved shared mesh cache handling
+- Improved see-through camera-layer based detection
+
+Version 9.1.2
+- [Fix] Fixed outline/glow distortion due to floating point math issues at distant positions from origin
+- [Fix] Fixed VR issue in Unity 2022.1 with Single Pass Instanced
+
+Version 9.1.1
+- [Fix] Fixed potential issue with Unity 2021.2 related to depthCameraAttachment handling
+
+Version 9.1
+- Added support for Unity 2022
+- Added Layer Mask option to Highlight Trigger
+- Added "Keep Selection" option in Highlight Manager and Highlight Trigger
+- [Fix] Fixed a potential issue that could exceed the maximum 64k vertices when combining meshes
+
+Version 9.0
 - Added "Camera Distance Fade" option
 - Improved see-through accurate method which now takes into account multi-part meshes from compound parents
 - [Fix] Fixed glow/outline aspect ratio in Single Pass Instanced VR mode

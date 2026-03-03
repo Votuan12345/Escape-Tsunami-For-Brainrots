@@ -11,10 +11,11 @@ Properties {
         Pass
         {
 			Stencil {
-                Ref 2
+                Ref 3
+                WriteMask 3
                 Comp always
-                Pass DecrWrap
-}
+                Pass replace
+        }
             ColorMask 0
             ZWrite Off
             Offset -1, -1

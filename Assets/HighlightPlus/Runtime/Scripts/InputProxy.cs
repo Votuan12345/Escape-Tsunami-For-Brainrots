@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-#if ENABLE_INPUT_SYSTEM
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using EnhancedTouch = UnityEngine.InputSystem.EnhancedTouch;
@@ -10,7 +10,7 @@ namespace HighlightPlus {
 
     public static class InputProxy {
 
-#if ENABLE_INPUT_SYSTEM
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
 
         static Vector3 lastPointerPosition;
 

@@ -1,23 +1,25 @@
 ﻿/// <summary>
-/// Highlight Plus - (c) 2018-2021 Kronnect Technologies SL
+/// Highlight Plus - (c) Kronnect Technologies SL
 /// </summary>
 
 using System;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.Rendering;
 
 namespace HighlightPlus {
 
-    public delegate bool OnObjectHighlightEvent(GameObject obj);
-    public delegate bool OnRendererHighlightEvent(Renderer renderer);
+    public delegate bool OnObjectHighlightEvent (GameObject obj);
+    public delegate bool OnObjectHighlightStateEvent (GameObject obj, bool state);
+    public delegate bool OnObjectSelectionEvent (GameObject obj);
+    public delegate bool OnRendererHighlightEvent (Renderer renderer);
 
     /// <summary>
     /// Triggers when target effect animation occurs
     /// </summary>
     /// <param name="t">A value from 0 to 1 that represent the animation time from start to end, based on target duration and start time</param>
-    public delegate void OnTargetAnimatesEvent(ref Vector3 center, ref Quaternion rotation, ref Vector3 scale, float t);
-    public delegate void FullScreenBlitMethod(CommandBuffer cmd, RenderTargetIdentifier source, RenderTargetIdentifier destination, Material material, int passIndex);
+    public delegate void OnAnimateEvent (ref Vector3 center, ref Quaternion rotation, ref Vector3 scale, float t);
 
     public enum NormalsOption {
         Smooth = 0,
@@ -31,17 +33,28 @@ namespace HighlightPlus {
         Never = 2
     }
 
+    public enum SeeThroughSortingMode {
+        Default = 0,
+        SortByMaterialsRenderQueue = 1,
+        SortByMaterialsRenderQueueInverted = 2
+    }
+
+    public enum OverlayMode {
+        WhenHighlighted = 0,
+        Always = 10
+    }
+
+    public enum TextureUVSpace {
+        Triplanar = 0,
+        ObjectSpace = 1,
+        ScreenSpace = 2
+    }
+
     public enum QualityLevel {
         Fastest = 0,
         High = 1,
         Highest = 2,
         Medium = 3
-    }
-
-    public static class QualityLevelExtensions {
-        public static bool UsesMultipleOffsets(this QualityLevel qualityLevel) {
-            return qualityLevel == QualityLevel.Medium || qualityLevel == QualityLevel.High;
-        }
     }
 
     public enum TargetOptions {
@@ -59,9 +72,58 @@ namespace HighlightPlus {
         OnlyWhenOccluded
     }
 
+    public enum ColorStyle {
+        SingleColor,
+        Gradient
+    }
+
+    public enum OutlineEdgeMode {
+        Exterior,
+        Any
+    }
+
+    public enum ContourStyle {
+        AroundVisibleParts,
+        AroundObjectShape
+    }
+
     public enum GlowBlendMode {
         Additive,
         AlphaBlending
+    }
+
+    public enum GlowDitheringStyle {
+        Pattern,
+        Noise
+    }
+
+    public enum InnerGlowBlendMode {
+        Additive,
+        AlphaBlending
+    }
+
+    public enum BlurMethod {
+        Gaussian,
+        Kawase
+    }
+
+
+    public enum IconAnimationOption {
+        None,
+        VerticalBounce = 10
+    }
+
+
+    public enum MaskMode {
+        Stencil,
+        IgnoreMask,
+        StencilAndCutout
+    }
+
+    public static class QualityLevelExtensions {
+        public static bool UsesMultipleOffsets (this QualityLevel qualityLevel) {
+            return qualityLevel == QualityLevel.Medium || qualityLevel == QualityLevel.High;
+        }
     }
 
     [Serializable]
@@ -71,8 +133,8 @@ namespace HighlightPlus {
         public Color color;
     }
 
-    [ExecuteInEditMode]
-    [HelpURL("https://www.dropbox.com/s/1p9h8xys68lm4a3/Documentation.pdf?dl=0")]
+    [ExecuteAlways]
+    [HelpURL("https://kronnect.com/guides/highlight-plus-introduction/")]
     public partial class HighlightEffect : MonoBehaviour {
 
         /// <summary>
@@ -86,12 +148,6 @@ namespace HighlightPlus {
         /// </summary>
         [Tooltip("If enabled, settings from the profile will be applied to this component automatically when game starts or when any profile setting is updated.")]
         public bool profileSync;
-
-        /// <summary>
-        /// Makes the effects visible in the SceneView.
-        /// </summary>
-        [Tooltip("If enabled, effects will be visible also when not in Play mode.")]
-        public bool previewInEditor = true;
 
         /// <summary>
         /// Which cameras can render the effects
@@ -118,6 +174,12 @@ namespace HighlightPlus {
         public string effectNameFilter;
 
         /// <summary>
+        /// Optional object name exclusion filter
+        /// </summary>
+        [Tooltip("Use RegEx to determine if an object name matches the effectNameFilter.")]
+        public bool effectNameUseRegEx;
+
+        /// <summary>
         /// Combine objects into a single mesh
         /// </summary>
         [Tooltip("Combine meshes of all objects in this group affected by Highlight Effect reducing draw calls.")]
@@ -136,6 +198,9 @@ namespace HighlightPlus {
         [Tooltip("If back facing triangles are ignored.Backfaces triangles are not visible but you may set this property to false to force highlight effects to act on those triangles as well.")]
         public bool cullBackFaces = true;
 
+        [Tooltip("Adds a empty margin between the mesh and the effects")]
+        public float padding;
+
         /// <summary>
         /// Show highlight effects even if the object is currently not visible. This option is useful if the affected objects are rendered using GPU instancing tools which render directly to the GPU without creating real game object geometry in CPU.
         /// </summary>
@@ -153,6 +218,15 @@ namespace HighlightPlus {
         /// </summary>
         [Tooltip("Enables GPU instancing. Reduces draw calls in outline and outer glow effects on platforms that support GPU instancing. Should be enabled by default.")]
         public bool GPUInstancing = true;
+
+        [Tooltip("Custom sorting priority for the highlight effect (useful to control which effects render on top of others")]
+        public int sortingPriority;
+
+        /// <summary>
+        /// Enable to support reflection probes
+        /// </summary>
+        [Tooltip("Bakes skinned mesh to leverage GPU instancing when using outline/outer glow with mesh-based rendering. Reduces draw calls significantly on skinned meshes.")]
+        public bool optimizeSkinnedMesh = true;
 
         /// <summary>
         /// Enabled depth buffer flip in HQ
@@ -191,12 +265,17 @@ namespace HighlightPlus {
         [Tooltip("Keeps the outline/glow size unaffected by object distance.")]
         public bool constantWidth = true;
 
+        [Tooltip("Minimum width when the constant width option is not used")]
+        [Range(0, 1)]
+        public float minimumWidth;
+
         [Tooltip("Mask to include or exclude certain submeshes. By default, all submeshes are included.")]
         public int subMeshMask = -1;
 
         [Range(0, 1)]
         [Tooltip("Intensity of the overlay effect. A value of 0 disables the overlay completely.")]
         public float overlay;
+        public OverlayMode overlayMode = OverlayMode.WhenHighlighted;
         [ColorUsage(true, true)] public Color overlayColor = Color.yellow;
         public float overlayAnimationSpeed = 1f;
         [Range(0, 1)]
@@ -206,35 +285,51 @@ namespace HighlightPlus {
         public float overlayBlending = 1.0f;
         [Tooltip("Optional overlay texture.")]
         public Texture2D overlayTexture;
+        public TextureUVSpace overlayTextureUVSpace;
         public float overlayTextureScale = 1f;
+        public Vector2 overlayTextureScrolling;
+        public Visibility overlayVisibility = Visibility.Normal;
 
         [Range(0, 1)]
         [Tooltip("Intensity of the outline. A value of 0 disables the outline completely.")]
         public float outline = 1f;
         [ColorUsage(true, true)] public Color outlineColor = Color.black;
+        public ColorStyle outlineColorStyle = ColorStyle.SingleColor;
+        [GradientUsage(hdr: true, ColorSpace.Linear)] public Gradient outlineGradient;
+        public bool outlineGradientInLocalSpace;
         public float outlineWidth = 0.45f;
+        [Range(1, 3)]
+        public int outlineBlurPasses = 2;
         public QualityLevel outlineQuality = QualityLevel.Medium;
-
+        public OutlineEdgeMode outlineEdgeMode = OutlineEdgeMode.Exterior;
+        public float outlineEdgeThreshold = 0.995f;
+        public float outlineSharpness = 1f;
         [Range(1, 8)]
         [Tooltip("Reduces the quality of the outline but improves performance a bit.")]
-        public int outlineDownsampling = 2;
+        public int outlineDownsampling = 1;
         public Visibility outlineVisibility = Visibility.Normal;
         public GlowBlendMode glowBlendMode = GlowBlendMode.Additive;
         public bool outlineBlitDebug;
         [Tooltip("If enabled, this object won't combine the outline with other objects.")]
         public bool outlineIndependent;
+        public ContourStyle outlineContourStyle = ContourStyle.AroundVisibleParts;
+        [Tooltip("Select the mask mode used with this effect.")]
+        public MaskMode outlineMaskMode = MaskMode.Stencil;
 
         [Range(0, 5)]
         [Tooltip("The intensity of the outer glow effect. A value of 0 disables the glow completely.")]
         public float glow;
         public float glowWidth = 0.4f;
         public QualityLevel glowQuality = QualityLevel.Medium;
+        public BlurMethod glowBlurMethod = BlurMethod.Gaussian;
         [Range(1, 8)]
         [Tooltip("Reduces the quality of the glow but improves performance a bit.")]
         public int glowDownsampling = 2;
         [ColorUsage(true, true)] public Color glowHQColor = new Color(0.64f, 1f, 0f, 1f);
         [Tooltip("When enabled, outer glow renders with dithering. When disabled, glow appears as a solid color.")]
-        public bool glowDithering = true;
+        [Range(0, 1)]
+        public float glowDithering = 1f;
+        public GlowDitheringStyle glowDitheringStyle = GlowDitheringStyle.Pattern;
         [Tooltip("Seed for the dithering effect")]
         public float glowMagicNumber1 = 0.75f;
         [Tooltip("Another seed for the dithering effect that combines with first seed to create different patterns")]
@@ -248,8 +343,8 @@ namespace HighlightPlus {
         [NonReorderable]
 #endif
         public GlowPassData[] glowPasses;
-        [Tooltip("If enabled, glow effect will not use a stencil mask. This can be used to render the glow effect alone.")]
-        public bool glowIgnoreMask;
+        [Tooltip("Select the mask mode used with this effect.")]
+        public MaskMode glowMaskMode = MaskMode.Stencil;
 
         [Range(0, 5f)]
         [Tooltip("The intensity of the inner glow effect. A value of 0 disables the glow completely.")]
@@ -257,6 +352,7 @@ namespace HighlightPlus {
         [Range(0, 2)]
         public float innerGlowWidth = 1f;
         [ColorUsage(true, true)] public Color innerGlowColor = Color.white;
+        public InnerGlowBlendMode innerGlowBlendMode = InnerGlowBlendMode.Additive;
         public Visibility innerGlowVisibility = Visibility.Normal;
 
         [Tooltip("Enables the targetFX effect. This effect draws an animated sprite over the object.")]
@@ -269,8 +365,12 @@ namespace HighlightPlus {
         public float targetFXEndScale = 1.5f;
         [Tooltip("Makes target scale relative to object renderer bounds")]
         public bool targetFXScaleToRenderBounds = true;
+        [Tooltip("Enable to render a single target FX effect at the center of the enclosing bounds")]
+        public bool targetFXUseEnclosingBounds;
         [Tooltip("Places target FX sprite at the bottom of the highlighted object.")]
         public bool targetFXAlignToGround;
+        [Tooltip("Optional worlds space offset for the position of the targetFX effect")]
+        public Vector3 targetFXOffset;
         [Tooltip("Fade out effect with altitude")]
         public float targetFXFadePower = 32;
         public float targetFXGroundMaxDistance = 10f;
@@ -280,10 +380,23 @@ namespace HighlightPlus {
         public float targetFXStayDuration = 1.5f;
         public Visibility targetFXVisibility = Visibility.AlwaysOnTop;
 
-        public event OnObjectHighlightEvent OnObjectHighlightStart;
-        public event OnObjectHighlightEvent OnObjectHighlightEnd;
-        public event OnRendererHighlightEvent OnRendererHighlightStart;
-        public event OnTargetAnimatesEvent OnTargetAnimates;
+        [Tooltip("Enables the iconFX effect. This effect draws an animated object over the object.")]
+        public bool iconFX;
+        public Mesh iconFXMesh;
+        [ColorUsage(true, true)] public Color iconFXLightColor = Color.white;
+        [ColorUsage(true, true)] public Color iconFXDarkColor = Color.gray;
+        public Transform iconFXCenter;
+        public float iconFXRotationSpeed = 50f;
+        public IconAnimationOption iconFXAnimationOption = IconAnimationOption.None;
+        public float iconFXAnimationAmount = 0.1f;
+        public float iconFXAnimationSpeed = 3f;
+        public float iconFXScale = 1f;
+        [Tooltip("Makes target scale relative to object renderer bounds.")]
+        public bool iconFXScaleToRenderBounds;
+        [Tooltip("Optional world space offset for the position of the iconFX effect")]
+        public Vector3 iconFXOffset = new Vector3(0, 1, 0);
+        public float iconFXTransitionDuration = 0.5f;
+        public float iconFXStayDuration = 1.5f;
 
         [Tooltip("See-through mode for this Highlight Effect component.")]
         public SeeThroughMode seeThrough = SeeThroughMode.Never;
@@ -312,25 +425,41 @@ namespace HighlightPlus {
         public float seeThroughBorderWidth = 0.45f;
         [Tooltip("This option clears the stencil buffer after rendering the see-through effect which results in correct rendering order and supports other stencil-based effects that render afterwards.")]
         public bool seeThroughOrdered;
+        [Tooltip("Optional see-through mask effect texture.")]
+        public Texture2D seeThroughTexture;
+        public TextureUVSpace seeThroughTextureUVSpace;
+        public float seeThroughTextureScale = 1f;
+        [Tooltip("The order by which children objects are rendered by the see-through effect")]
+        public SeeThroughSortingMode seeThroughChildrenSortingMode = SeeThroughSortingMode.Default;
+
+        public event OnObjectSelectionEvent OnObjectSelected;
+        public event OnObjectSelectionEvent OnObjectUnSelected;
+        public event OnObjectHighlightEvent OnObjectHighlightStart;
+        public event OnObjectHighlightEvent OnObjectHighlightEnd;
+        public event OnObjectHighlightStateEvent OnObjectHighlightStateChange;
+        public event OnRendererHighlightEvent OnRendererHighlightStart;
+        public event OnAnimateEvent OnTargetAnimates;
+        public event OnAnimateEvent OnIconAnimates;
 
         struct ModelMaterials {
             public bool render; // if this object can render this frame
             public Transform transform;
             public bool renderWasVisibleDuringSetup;
-            public Mesh mesh, originalMesh;
+            public Mesh mesh, originalMesh, bakedSkinnedMesh;
             public Renderer renderer;
             public bool isSkinnedMesh;
-            public Material[] fxMatMask, fxMatOutline, fxMatGlow, fxMatSolidColor, fxMatSeeThroughInner, fxMatSeeThroughBorder, fxMatOverlay, fxMatInnerGlow;
             public NormalsOption normalsOption;
+            public Material[] fxMatMask, fxMatOutline, fxMatGlow, fxMatSolidColor, fxMatSeeThroughInner, fxMatSeeThroughBorder, fxMatOverlay, fxMatInnerGlow;
             public Matrix4x4 renderingMatrix;
 
             public bool isCombined;
             public bool preserveOriginalMesh { get { return !isCombined && normalsOption == NormalsOption.PreserveOriginal; } }
 
-            public void Init() {
+            public void Init () {
                 render = false;
                 transform = null;
                 mesh = originalMesh = null;
+                if (bakedSkinnedMesh != null) DestroyImmediate(bakedSkinnedMesh);
                 renderer = null;
                 isSkinnedMesh = false;
                 normalsOption = NormalsOption.Smooth;
@@ -338,7 +467,7 @@ namespace HighlightPlus {
             }
         }
 
-        enum FadingState {
+        public enum FadingState {
             FadingOut = -1,
             NoFading = 0,
             FadingIn = 1
@@ -354,6 +483,9 @@ namespace HighlightPlus {
         /// </summary>
         public int includedObjectsCount => rmsCount;
 
+        [NonSerialized]
+        public bool alignToGroundTried, alignToGroundHitGood;
+
 #if UNITY_EDITOR
         /// <summary>
         /// True if there's some static children
@@ -362,25 +494,63 @@ namespace HighlightPlus {
         public bool staticChildren;
 #endif
 
+        /// <summary>
+        /// Returns true if the renderer for this gameobject is visible by any camera
+        /// </summary>
+        [NonSerialized]
+        public bool isVisible;
+
         [NonSerialized]
         public Transform target;
 
-        // Time in which the highlight started
+        /// <summary>
+        /// Time in which the highlight started
+        /// </summary>
         [NonSerialized]
         public float highlightStartTime;
 
-        // Time in which the target fx started
+        /// <summary>
+        /// Time in which the target fx started
+        /// </summary>
         [NonSerialized]
-        public float targetFxStartTime;
+        public float targetFXStartTime;
 
-        // True if this object is selected (if selectOnClick is used)
+        /// <summary>
+        /// Time in which the icon fx started
+        /// </summary>
         [NonSerialized]
-        public bool isSelected;
+        public float iconFXStartTime;
+
+        bool _isSelected;
+        /// <summary>
+        /// True if this object is selected (if selectOnClick is used)
+        /// </summary>
+        public bool isSelected {
+            get { return _isSelected; }
+            set {
+                if (_isSelected != value) {
+                    if (value) {
+                        if (OnObjectSelected != null) OnObjectSelected(gameObject);
+                    }
+                    else {
+                        if (OnObjectUnSelected != null) OnObjectUnSelected(gameObject);
+                    }
+                    _isSelected = value;
+                    if (_isSelected) lastSelected = this;
+                }
+            }
+        }
+
+        /// <summary>
+        /// If a sprite is used with this script, spriteMode = true. Certain mesh-only options will be disabled.
+        /// </summary>
+        [NonSerialized]
+        public bool spriteMode;
 
         [NonSerialized]
         public HighlightProfile previousSettings;
 
-        public void RestorePreviousHighlightEffectSettings() {
+        public void RestorePreviousHighlightEffectSettings () {
             previousSettings.Load(this);
         }
 
@@ -393,18 +563,20 @@ namespace HighlightPlus {
         // Per-object materials
         Material fxMatGlowTemplate, fxMatInnerGlow, fxMatOutlineTemplate, fxMatTarget;
         Material fxMatComposeGlow, fxMatComposeOutline, fxMatBlurGlow, fxMatBlurOutline;
+        Material fxMatIcon;
 
         static Vector4[] offsets;
 
         float fadeStartTime;
-        FadingState fading = FadingState.NoFading;
+        [NonSerialized]
+        public FadingState fading = FadingState.NoFading;
         CommandBuffer cbHighlight;
+        bool cbHighlightEmpty;
         int[] mipGlowBuffers, mipOutlineBuffers;
-        int glowRT, outlineRT;
         static Mesh quadMesh, cubeMesh;
         int sourceRT;
         Matrix4x4 quadGlowMatrix, quadOutlineMatrix;
-        Vector3[] corners;
+        Vector4[] corners;
         RenderTextureDescriptor sourceDesc;
         Color debugColor, blackColor;
         Visibility lastOutlineVisibility;
@@ -414,13 +586,22 @@ namespace HighlightPlus {
         public static List<HighlightEffect> effects = new List<HighlightEffect>();
 
         public static bool customSorting;
+        [NonSerialized]
+        public float sortingOffset; // used to avoid two objects with same distance to camera during sorting
 
-        float occlusionCheckLastTime;
-        int occlusionRenderFrame;
         bool useSmoothGlow, useSmoothOutline, useSmoothBlend;
-        bool lastOcclusionTestResult;
         bool useGPUInstancing;
+        bool usesReversedZBuffer;
+        bool usesSeeThrough;
 
+        class PerCameraOcclusionData {
+            public float checkLastTime = -10000;
+            public int occlusionRenderFrame;
+            public bool lastOcclusionTestResult;
+            public readonly List<Renderer> cachedOccluders = new List<Renderer>();
+            public Collider cachedOccluderCollider;
+        }
+        readonly Dictionary<Camera, PerCameraOcclusionData> perCameraOcclusionData = new Dictionary<Camera, PerCameraOcclusionData>();
         MaterialPropertyBlock glowPropertyBlock, outlinePropertyBlock;
         static readonly List<Vector4> matDataDirection = new List<Vector4>();
         static readonly List<Vector4> matDataGlow = new List<Vector4>();
@@ -430,11 +611,50 @@ namespace HighlightPlus {
         int outlineOffsetsMin, outlineOffsetsMax;
         int glowOffsetsMin, glowOffsetsMax;
         static CombineInstance[] combineInstances;
-        Matrix4x4 matrix4x4Identity = Matrix4x4.identity;
         bool maskRequired;
-        FullScreenBlitMethod FullScreenBlit;
 
-        void OnEnable() {
+        Texture2D outlineGradientTex;
+        Color[] outlineGradientColors;
+
+        bool shouldBakeSkinnedMesh;
+
+        /// <summary>
+        /// Returns a reference to the last highlighted object
+        /// </summary>
+        public static HighlightEffect lastHighlighted;
+
+        /// <summary>
+        /// Returns a reference to the last selected object (when selection is managed by Highlight Manager or Trigger)
+        /// </summary>
+        public static HighlightEffect lastSelected;
+
+        [NonSerialized]
+        public string lastRegExError;
+
+        bool isInitialized;
+
+        [RuntimeInitializeOnLoadMethod]
+        static void DomainReloadDisabledSupport () {
+            lastHighlighted = lastSelected = null;
+            effects.RemoveAll(i => i == null);
+        }
+
+        void OnEnable () {
+            InitIfNeeded();
+        }
+
+        void InitIfNeeded () {
+            if (rms == null || !isInitialized) {
+                Init();
+            }
+            HighlightPlusRenderPassFeature.sortFrameCount = 0;
+            if (!effects.Contains(this)) {
+                effects.Add(this);
+            }
+            UpdateVisibilityState();
+        }
+
+        void Init () {
             lastOutlineVisibility = outlineVisibility;
             debugColor = new Color(1f, 0f, 0f, 0.5f);
             blackColor = new Color(0, 0, 0, 0);
@@ -451,8 +671,9 @@ namespace HighlightPlus {
                 };
             }
             if (corners == null || corners.Length != 8) {
-                corners = new Vector3[8];
+                corners = new Vector4[8];
             }
+            InitCommandBuffer();
             if (quadMesh == null) {
                 BuildQuad();
             }
@@ -461,9 +682,6 @@ namespace HighlightPlus {
             }
             if (target == null) {
                 target = transform;
-            }
-            if (profileSync && profile != null) {
-                profile.Load(this);
             }
             if (glowPasses == null || glowPasses.Length == 0) {
                 glowPasses = new GlowPassData[4];
@@ -474,6 +692,8 @@ namespace HighlightPlus {
             }
             sourceRT = Shader.PropertyToID("_HPSourceRT");
             useGPUInstancing = GPUInstancing && SystemInfo.supportsInstancing;
+            usesReversedZBuffer = SystemInfo.usesReversedZBuffer;
+
             if (useGPUInstancing) {
                 if (glowPropertyBlock == null) {
                     glowPropertyBlock = new MaterialPropertyBlock();
@@ -484,13 +704,43 @@ namespace HighlightPlus {
             }
 
             CheckGeometrySupportDependencies();
-            SetupMaterial();
 
-            effects.Add(this);
+            if (profileSync && profile != null) {
+                profile.Load(this);
+            }
+
+            isInitialized = true;
         }
 
-        void OnDisable() {
+        private void Start () {
+            SetupMaterial();
+        }
+
+        public void OnDidApplyAnimationProperties () {   // support for animating property based fields
             UpdateMaterialProperties();
+        }
+
+        void OnDisable () {
+            UpdateMaterialProperties();
+            RemoveEffect();
+        }
+
+        void Reset () {
+            SetupMaterial();
+        }
+
+        void DestroyMaterial (Material mat) {
+            if (mat != null) DestroyImmediate(mat);
+        }
+
+        void DestroyMaterialArray (Material[] mm) {
+            if (mm == null) return;
+            for (int k = 0; k < mm.Length; k++) {
+                DestroyMaterial(mm[k]);
+            }
+        }
+
+        void RemoveEffect () {
             if (effects != null) {
                 int k = effects.IndexOf(this);
                 if (k >= 0) {
@@ -499,19 +749,8 @@ namespace HighlightPlus {
             }
         }
 
-
-        void DestroyMaterial(Material mat) {
-            if (mat != null) DestroyImmediate(mat);
-        }
-
-        void DestroyMaterialArray(Material[] mm) {
-            if (mm == null) return;
-            for (int k = 0; k < mm.Length; k++) {
-                DestroyMaterial(mm[k]);
-            }
-        }
-
-        void OnDestroy() {
+        void OnDestroy () {
+            RemoveEffect();
             if (rms != null) {
                 for (int k = 0; k < rms.Length; k++) {
                     DestroyMaterialArray(rms[k].fxMatMask);
@@ -533,21 +772,46 @@ namespace HighlightPlus {
             DestroyMaterial(fxMatComposeOutline);
             DestroyMaterial(fxMatBlurGlow);
             DestroyMaterial(fxMatBlurOutline);
+            DestroyMaterial(fxMatIcon);
 
             if (combinedMeshes.ContainsKey(combinedMeshesHashId)) {
                 combinedMeshes.Remove(combinedMeshesHashId);
             }
+
+            foreach (Mesh instancedMesh in instancedMeshes) {
+                if (instancedMesh == null) continue;
+                int usageCount;
+                if (sharedMeshUsage.TryGetValue(instancedMesh, out usageCount)) {
+                    if (usageCount <= 1) {
+                        sharedMeshUsage.Remove(instancedMesh);
+                        DestroyImmediate(instancedMesh);
+                    }
+                    else {
+                        sharedMeshUsage[instancedMesh] = usageCount - 1;
+                    }
+                }
+            }
         }
 
-        void Reset() {
-            SetupMaterial();
+        private void OnBecameVisible () {
+            isVisible = true;
         }
 
+        private void OnBecameInvisible () {
+            if (rms == null || rms.Length != 1 || rms[0].transform != transform) {
+                // if effect group doesn't include exactly one object and this object is this same gameobject
+                // ignore this optimization
+                isVisible = true;
+            }
+            else {
+                isVisible = false;
+            }
+        }
 
         /// <summary>
         /// Loads a profile into this effect
         /// </summary>
-        public void ProfileLoad(HighlightProfile profile) {
+        public void ProfileLoad (HighlightProfile profile) {
             if (profile != null) {
                 this.profile = profile;
                 profile.Load(this);
@@ -557,7 +821,7 @@ namespace HighlightPlus {
         /// <summary>
         /// Reloads currently assigned profile
         /// </summary>
-        public void ProfileReload() {
+        public void ProfileReload () {
             if (profile != null) {
                 profile.Load(this);
             }
@@ -567,7 +831,7 @@ namespace HighlightPlus {
         /// <summary>
         /// Save current settings into given profile
         /// </summary>
-        public void ProfileSaveChanges(HighlightProfile profile) {
+        public void ProfileSaveChanges (HighlightProfile profile) {
             if (profile != null) {
                 profile.Save(this);
             }
@@ -576,30 +840,44 @@ namespace HighlightPlus {
         /// <summary>
         /// Save current settings into current profile
         /// </summary>
-        public void ProfileSaveChanges() {
+        public void ProfileSaveChanges () {
             if (profile != null) {
                 profile.Save(this);
             }
         }
 
 
-        public void Refresh() {
+        public void Refresh (bool discardCachedMeshes = false) {
+            if (discardCachedMeshes) {
+                RefreshCachedMeshes();
+            }
+            InitIfNeeded();
             if (enabled) {
                 SetupMaterial();
             }
         }
 
-        RenderTargetIdentifier colorAttachmentBuffer, depthAttachmentBuffer;
-
-        public CommandBuffer GetCommandBuffer(Camera cam, RenderTargetIdentifier colorAttachmentBuffer, RenderTargetIdentifier depthAttachmentBuffer, FullScreenBlitMethod fullScreenBlit, bool clearStencil) {
-            this.colorAttachmentBuffer = colorAttachmentBuffer;
-            this.depthAttachmentBuffer = depthAttachmentBuffer;
-            this.FullScreenBlit = fullScreenBlit;
-            BuildCommandBuffer(cam, clearStencil);
-            return cbHighlight;
+        public void ResetHighlightStartTime () {
+            highlightStartTime = targetFXStartTime = iconFXStartTime = GetTime();
         }
 
-        void BuildCommandBuffer(Camera cam, bool clearStencil) {
+
+        RenderTargetIdentifier colorAttachmentBuffer, depthAttachmentBuffer;
+
+        public void SetCommandBuffer (CommandBuffer cmd) {
+            cbHighlight = cmd;
+            cbHighlightEmpty = false;
+        }
+
+        public CommandBuffer BuildCommandBuffer (Camera cam, RenderTargetIdentifier colorAttachmentBuffer, RenderTargetIdentifier depthAttachmentBuffer, bool clearStencil, ref RenderTextureDescriptor sourceDesc) {
+            this.colorAttachmentBuffer = colorAttachmentBuffer;
+            this.depthAttachmentBuffer = depthAttachmentBuffer;
+            this.sourceDesc = sourceDesc;
+            BuildCommandBuffer(cam, clearStencil);
+            return cbHighlightEmpty ? null : cbHighlight;
+        }
+
+        void BuildCommandBuffer (Camera cam, bool clearStencil) {
 
             if (colorAttachmentBuffer == 0) {
                 colorAttachmentBuffer = BuiltinRenderTextureType.CameraTarget;
@@ -608,23 +886,8 @@ namespace HighlightPlus {
                 depthAttachmentBuffer = BuiltinRenderTextureType.CameraTarget;
             }
 
-            if (cam == null || cbHighlight == null) return;
+            InitCommandBuffer();
 
-            cbHighlight.Clear();
-
-#if UNITY_EDITOR
-            if (!previewInEditor && !Application.isPlaying) {
-                return;
-            }
-#endif
-
-            if (!reflectionProbes && cam.cameraType == CameraType.Reflection)
-                return;
-
-#if UNITY_2021_2_OR_NEWER
-            // depth priming might have changed depth render target so we ensure it's set to normal
-            cbHighlight.SetRenderTarget(colorAttachmentBuffer, depthAttachmentBuffer);
-#endif
             if (requireUpdateMaterial) {
                 requireUpdateMaterial = false;
                 UpdateMaterialProperties();
@@ -632,24 +895,35 @@ namespace HighlightPlus {
 
             bool independentFullScreenNotExecuted = true;
             if (clearStencil) {
-                cbHighlight.DrawMesh(quadMesh, matrix4x4Identity, fxMatClearStencil, 0, 0);
+                ConfigureOutput();
+                cbHighlight.DrawMesh(quadMesh, Matrix4x4.identity, fxMatClearStencil, 0, 0);
                 independentFullScreenNotExecuted = false;
             }
 
-            bool seeThroughReal = seeThroughIntensity > 0 && (seeThrough == SeeThroughMode.AlwaysWhenOccluded || (seeThrough == SeeThroughMode.WhenHighlighted && _highlighted));
+            bool seeThroughReal = usesSeeThrough;
             if (seeThroughReal) {
+                ConfigureOutput();
                 seeThroughReal = RenderSeeThroughOccluders(cbHighlight, cam);
                 if (seeThroughReal && seeThroughOccluderMask != -1) {
                     if (seeThroughOccluderMaskAccurate) {
                         CheckOcclusionAccurate(cbHighlight, cam);
-                    } else {
+                    }
+                    else {
                         seeThroughReal = CheckOcclusion(cam);
                     }
                 }
             }
 
-            if (!_highlighted && !seeThroughReal && !hitActive) {
+            bool showOverlay = hitActive || overlayMode == OverlayMode.Always;
+            if (!_highlighted && !seeThroughReal && !showOverlay) {
                 return;
+            }
+
+            ConfigureOutput();
+
+            if (rms == null) {
+                SetupMaterial();
+                if (rms == null) return;
             }
 
             // Check camera culling mask
@@ -670,19 +944,32 @@ namespace HighlightPlus {
             if (fxMatMask == null)
                 return;
 
+            float now = GetTime();
+
             // Check smooth blend ztesting capability
             Visibility smoothGlowVisibility = glowVisibility;
             Visibility smoothOutlineVisibility = outlineVisibility;
 
+            // First create masks
             float aspect = cam.aspect;
             bool somePartVisible = false;
 
-            // First create masks
             for (int k = 0; k < rmsCount; k++) {
                 rms[k].render = false;
+
                 Transform t = rms[k].transform;
                 if (t == null)
                     continue;
+
+                if (rms[k].isSkinnedMesh && shouldBakeSkinnedMesh) {
+                    SkinnedMeshRenderer smr = (SkinnedMeshRenderer)rms[k].renderer;
+                    if (rms[k].bakedSkinnedMesh == null) {
+                        rms[k].bakedSkinnedMesh = new Mesh();
+                    }
+                    smr.BakeMesh(rms[k].bakedSkinnedMesh, true);
+                    rms[k].mesh = rms[k].bakedSkinnedMesh;
+                    rms[k].normalsOption = NormalsOption.Smooth;
+                }
 
                 Mesh mesh = rms[k].mesh;
                 if (mesh == null)
@@ -707,9 +994,12 @@ namespace HighlightPlus {
                     if (useSmoothBlend) {
                         if (independentFullScreenNotExecuted) {
                             independentFullScreenNotExecuted = false;
-                            cbHighlight.DrawMesh(quadMesh, matrix4x4Identity, fxMatClearStencil, 0, 0);
+                            cbHighlight.DrawMesh(quadMesh, Matrix4x4.identity, fxMatClearStencil, 0, 0);
                         }
-                    } else if (outline > 0 || glow > 0) {
+                    }
+                    else if (outline > 0 || glow > 0) {
+                        bool allowGPUInstancing = useGPUInstancing && (shouldBakeSkinnedMesh || !rms[k].isSkinnedMesh);
+
                         float width = outlineWidth;
                         if (glow > 0) {
                             width = Mathf.Max(width, glowWidth);
@@ -717,21 +1007,58 @@ namespace HighlightPlus {
                         for (int l = 0; l < mesh.subMeshCount; l++) {
                             if (((1 << l) & subMeshMask) == 0) continue;
                             if (outlineQuality.UsesMultipleOffsets()) {
+                                matDataDirection.Clear();
                                 for (int o = outlineOffsetsMin; o <= outlineOffsetsMax; o++) {
                                     Vector4 direction = offsets[o] * (width / 100f);
                                     direction.y *= aspect;
+                                    
+                              if (allowGPUInstancing) {
+                                    matDataDirection.Add(direction);
+                                }
+                                else {
+
                                     cbHighlight.SetGlobalVector(ShaderParams.OutlineDirection, direction);
                                     if (rms[k].isCombined) {
                                         cbHighlight.DrawMesh(rms[k].mesh, rms[k].renderingMatrix, rms[k].fxMatOutline[l], l, 1);
-                                    } else {
+                                    }
+                                    else {
                                         cbHighlight.DrawRenderer(rms[k].renderer, rms[k].fxMatOutline[l], l, 1);
                                     }
+
                                 }
-                            } else {
+
+                                }
+
+                           if (allowGPUInstancing) {
+                                int instanceCount = matDataDirection.Count;
+                                if (instanceCount > 0) {
+                                    outlinePropertyBlock.Clear();
+                                    outlinePropertyBlock.SetVectorArray(ShaderParams.OutlineDirection, matDataDirection);
+                                    if (matrices == null || matrices.Length < instanceCount) {
+                                        matrices = new Matrix4x4[instanceCount];
+                                    }
+                                    if (rms[k].isCombined) {
+                                        for (int m = 0; m < instanceCount; m++) {
+                                            matrices[m] = rms[k].renderingMatrix;
+                                        }
+                                    }
+                                    else {
+                                        Matrix4x4 objectToWorld = rms[k].transform.localToWorldMatrix;
+                                        for (int m = 0; m < instanceCount; m++) {
+                                            matrices[m] = objectToWorld;
+                                        }
+                                    }
+                                    cbHighlight.DrawMeshInstanced(mesh, l, rms[k].fxMatOutline[l], 1, matrices, instanceCount, outlinePropertyBlock);
+                                }
+                            }
+
+                            }
+                            else {
                                 cbHighlight.SetGlobalVector(ShaderParams.OutlineDirection, Vector4.zero);
                                 if (rms[k].isCombined) {
                                     cbHighlight.DrawMesh(rms[k].mesh, rms[k].renderingMatrix, rms[k].fxMatOutline[l], l, 1);
-                                } else {
+                                }
+                                else {
                                     cbHighlight.DrawRenderer(rms[k].renderer, rms[k].fxMatOutline[l], l, 1);
                                 }
                             }
@@ -742,6 +1069,7 @@ namespace HighlightPlus {
             }
 
             bool renderMaskOnTop = _highlighted && ((outline > 0 && smoothOutlineVisibility != Visibility.Normal) || (glow > 0 && smoothGlowVisibility != Visibility.Normal) || (innerGlow > 0 && innerGlowVisibility != Visibility.Normal));
+            renderMaskOnTop = renderMaskOnTop | (useSmoothBlend && outlineContourStyle == ContourStyle.AroundObjectShape);
             if (maskRequired) {
                 for (int k = 0; k < rmsCount; k++) {
                     if (rms[k].render) {
@@ -756,18 +1084,20 @@ namespace HighlightPlus {
             if (fading != FadingState.NoFading) {
                 if (fading == FadingState.FadingIn) {
                     if (fadeInDuration > 0) {
-                        fadeGroup = (Time.time - fadeStartTime) / fadeInDuration;
+                        fadeGroup = (now - fadeStartTime) / fadeInDuration;
                         if (fadeGroup > 1f) {
                             fadeGroup = 1f;
                             fading = FadingState.NoFading;
                         }
                     }
-                } else if (fadeOutDuration > 0) {
-                    fadeGroup = 1f - (Time.time - fadeStartTime) / fadeOutDuration;
+                }
+                else if (fadeOutDuration > 0) {
+                    fadeGroup = 1f - (now - fadeStartTime) / fadeOutDuration;
                     if (fadeGroup < 0f) {
                         fadeGroup = 0f;
                         fading = FadingState.NoFading;
                         _highlighted = false;
+                        requireUpdateMaterial = true;
                         if (OnObjectHighlightEnd != null) {
                             OnObjectHighlightEnd(gameObject);
                         }
@@ -778,12 +1108,28 @@ namespace HighlightPlus {
 
             if (glowQuality == QualityLevel.High) {
                 glowReal *= 0.25f;
-            } else if (glowQuality == QualityLevel.Medium) {
+            }
+            else if (glowQuality == QualityLevel.Medium) {
                 glowReal *= 0.5f;
             }
 
             bool targetEffectRendered = false;
+            bool iconEffectRendered = false;
             bool usesSeeThroughBorder = (seeThroughBorder * seeThroughBorderWidth) > 0;
+
+            Bounds enclosingBounds = new Bounds();
+            if (useSmoothBlend || (targetFX && targetFXUseEnclosingBounds) || iconFX) {
+                for (int k = 0; k < rmsCount; k++) {
+                    if (!rms[k].render)
+                        continue;
+                    if (k == 0) {
+                        enclosingBounds = rms[k].renderer.bounds;
+                    }
+                    else {
+                        enclosingBounds.Encapsulate(rms[k].renderer.bounds);
+                    }
+                }
+            }
 
             // Add mesh effects
             for (int k = 0; k < rmsCount; k++) {
@@ -796,9 +1142,10 @@ namespace HighlightPlus {
                 if (cameraDistanceFade) {
                     fade *= ComputeCameraDistanceFade(rms[k].transform.position, cam.transform);
                 }
+                cbHighlight.SetGlobalFloat(ShaderParams.FadeFactor, fade);
 
 
-                if (_highlighted || hitActive) {
+                if (_highlighted || showOverlay) {
                     // Hit FX
                     Color overlayColor = this.overlayColor;
                     float overlayMinIntensity = this.overlayMinIntensity;
@@ -810,16 +1157,18 @@ namespace HighlightPlus {
                     if (hitActive) {
                         overlayColor.a = _highlighted ? overlay : 0;
                         innerGlowColorA.a = _highlighted ? innerGlow : 0;
-                        float t = hitFadeOutDuration > 0 ? (Time.time - hitStartTime) / hitFadeOutDuration : 1f;
+                        float t = hitFadeOutDuration > 0 ? (now - hitStartTime) / hitFadeOutDuration : 1f;
                         if (t >= 1f) {
                             hitActive = false;
-                        } else {
+                        }
+                        else {
                             if (hitFxMode == HitFxMode.InnerGlow) {
                                 bool lerpToCurrentInnerGlow = _highlighted && innerGlow > 0;
                                 innerGlowColorA = lerpToCurrentInnerGlow ? Color.Lerp(hitColor, innerGlowColor, t) : hitColor;
                                 innerGlowColorA.a = lerpToCurrentInnerGlow ? Mathf.Lerp(1f - t, innerGlow, t) : 1f - t;
                                 innerGlowColorA.a *= hitInitialIntensity;
-                            } else {
+                            }
+                            else {
                                 bool lerpToCurrentOverlay = _highlighted && overlay > 0;
                                 overlayColor = lerpToCurrentOverlay ? Color.Lerp(hitColor, overlayColor, t) : hitColor;
                                 overlayColor.a = lerpToCurrentOverlay ? Mathf.Lerp(1f - t, overlay, t) : 1f - t;
@@ -828,10 +1177,12 @@ namespace HighlightPlus {
                                 overlayBlending = 0;
                             }
                         }
-                    } else {
+                    }
+                    else {
                         overlayColor.a = overlay * fade;
                         innerGlowColorA.a = innerGlow * fade;
                     }
+
                     for (int l = 0; l < mesh.subMeshCount; l++) {
                         if (((1 << l) & subMeshMask) == 0) continue;
 
@@ -843,12 +1194,14 @@ namespace HighlightPlus {
                             if (hitActive && hitFxMode == HitFxMode.LocalHit) {
                                 fxMat.SetVector(ShaderParams.OverlayHitPosData, new Vector4(hitPosition.x, hitPosition.y, hitPosition.z, hitRadius));
                                 fxMat.SetFloat(ShaderParams.OverlayHitStartTime, hitStartTime);
-                            } else {
+                            }
+                            else {
                                 fxMat.SetVector(ShaderParams.OverlayHitPosData, Vector4.zero);
                             }
                             if (rms[k].isCombined) {
-                                cbHighlight.DrawMesh(rms[k].mesh, rms[k].renderingMatrix, rms[k].fxMatOverlay[l], l);
-                            } else {
+                                cbHighlight.DrawMesh(mesh, rms[k].renderingMatrix, rms[k].fxMatOverlay[l], l);
+                            }
+                            else {
                                 cbHighlight.DrawRenderer(rms[k].renderer, rms[k].fxMatOverlay[l], l);
                             }
                         }
@@ -859,7 +1212,8 @@ namespace HighlightPlus {
                             rms[k].fxMatInnerGlow[l].SetColor(ShaderParams.InnerGlowColor, innerGlowColorA);
                             if (rms[k].isCombined) {
                                 cbHighlight.DrawMesh(rms[k].mesh, rms[k].renderingMatrix, rms[k].fxMatInnerGlow[l], l);
-                            } else {
+                            }
+                            else {
                                 cbHighlight.DrawRenderer(rms[k].renderer, rms[k].fxMatInnerGlow[l], l);
                             }
                         }
@@ -869,7 +1223,7 @@ namespace HighlightPlus {
                 if (!_highlighted)
                     continue;
 
-                bool allowGPUInstancing = useGPUInstancing && !rms[k].isSkinnedMesh;
+                bool allowGPUInstancing = useGPUInstancing && (shouldBakeSkinnedMesh || !rms[k].isSkinnedMesh);
 
                 for (int l = 0; l < mesh.subMeshCount; l++) {
                     if (((1 << l) & subMeshMask) == 0) continue;
@@ -890,32 +1244,37 @@ namespace HighlightPlus {
                                         matDataDirection.Add(direction);
                                         matDataGlow.Add(dataGlow);
                                         matDataColor.Add(new Vector4(dataColor.r, dataColor.g, dataColor.b, dataColor.a));
-                                    } else {
+                                    }
+                                    else {
                                         cbHighlight.SetGlobalVector(ShaderParams.GlowDirection, direction);
                                         cbHighlight.SetGlobalColor(ShaderParams.GlowColor, dataColor);
                                         cbHighlight.SetGlobalVector(ShaderParams.Glow, dataGlow);
                                         if (rms[k].isCombined) {
-                                            cbHighlight.DrawMesh(rms[k].mesh, rms[k].renderingMatrix, rms[k].fxMatGlow[l], l);
-                                        } else {
+                                            cbHighlight.DrawMesh(mesh, rms[k].renderingMatrix, rms[k].fxMatGlow[l], l);
+                                        }
+                                        else {
                                             cbHighlight.DrawRenderer(rms[k].renderer, rms[k].fxMatGlow[l], l);
                                         }
                                     }
                                 }
-                            } else {
+                            }
+                            else {
                                 Vector4 dataGlow = new Vector4(fade * glowReal * glowPasses[glowPass].alpha, glowPasses[glowPass].offset * glowWidth / 100f, glowMagicNumber1, glowMagicNumber2);
                                 Color dataColor = glowPasses[glowPass].color;
                                 if (allowGPUInstancing) {
                                     matDataDirection.Add(Vector4.zero);
                                     matDataGlow.Add(dataGlow);
                                     matDataColor.Add(new Vector4(dataColor.r, dataColor.g, dataColor.b, dataColor.a));
-                                } else {
+                                }
+                                else {
                                     int matIndex = glowPass * 8;
                                     cbHighlight.SetGlobalColor(ShaderParams.GlowColor, dataColor);
                                     cbHighlight.SetGlobalVector(ShaderParams.Glow, dataGlow);
                                     cbHighlight.SetGlobalVector(ShaderParams.GlowDirection, Vector4.zero);
                                     if (rms[k].isCombined) {
-                                        cbHighlight.DrawMesh(rms[k].mesh, rms[k].renderingMatrix, rms[k].fxMatGlow[l], l);
-                                    } else {
+                                        cbHighlight.DrawMesh(mesh, rms[k].renderingMatrix, rms[k].fxMatGlow[l], l);
+                                    }
+                                    else {
                                         cbHighlight.DrawRenderer(rms[k].renderer, rms[k].fxMatGlow[l], l);
                                     }
                                 }
@@ -935,7 +1294,8 @@ namespace HighlightPlus {
                                     for (int m = 0; m < instanceCount; m++) {
                                         matrices[m] = rms[k].renderingMatrix;
                                     }
-                                } else {
+                                }
+                                else {
                                     Matrix4x4 objectToWorld = rms[k].transform.localToWorldMatrix;
                                     for (int m = 0; m < instanceCount; m++) {
                                         matrices[m] = objectToWorld;
@@ -949,20 +1309,30 @@ namespace HighlightPlus {
                     // Outline
                     if (outline > 0 && outlineQuality != QualityLevel.Highest) {
                         Color outlineColor = this.outlineColor;
-                        outlineColor.a = outline * fade;
+                        if (outlineColorStyle == ColorStyle.Gradient) {
+                            outlineColor.a *= outline * fade;
+                            Bounds bounds = outlineGradientInLocalSpace ? mesh.bounds : rms[k].renderer.bounds;
+                            cbHighlight.SetGlobalVector(ShaderParams.OutlineVertexData, new Vector4(bounds.min.y, bounds.size.y + 0.0001f, 0, 0));
+                        }
+                        else {
+                            outlineColor.a = outline * fade;
+                            cbHighlight.SetGlobalVector(ShaderParams.OutlineVertexData, new Vector4(-1e6f, 1f, 0, 0));
+                        }
+                        cbHighlight.SetGlobalColor(ShaderParams.OutlineColor, outlineColor);
                         if (outlineQuality.UsesMultipleOffsets()) {
                             matDataDirection.Clear();
                             for (int o = outlineOffsetsMin; o <= outlineOffsetsMax; o++) {
-                                cbHighlight.SetGlobalColor(ShaderParams.OutlineColor, outlineColor);
                                 Vector4 direction = offsets[o] * (outlineWidth / 100f);
                                 direction.y *= aspect;
                                 if (allowGPUInstancing) {
                                     matDataDirection.Add(direction);
-                                } else {
+                                }
+                                else {
                                     cbHighlight.SetGlobalVector(ShaderParams.OutlineDirection, direction);
                                     if (rms[k].isCombined) {
-                                        cbHighlight.DrawMesh(rms[k].mesh, rms[k].renderingMatrix, rms[k].fxMatOutline[l], l, 0);
-                                    } else {
+                                        cbHighlight.DrawMesh(mesh, rms[k].renderingMatrix, rms[k].fxMatOutline[l], l, 0);
+                                    }
+                                    else {
                                         cbHighlight.DrawRenderer(rms[k].renderer, rms[k].fxMatOutline[l], l, 0);
                                     }
                                 }
@@ -979,7 +1349,8 @@ namespace HighlightPlus {
                                         for (int m = 0; m < instanceCount; m++) {
                                             matrices[m] = rms[k].renderingMatrix;
                                         }
-                                    } else {
+                                    }
+                                    else {
                                         Matrix4x4 objectToWorld = rms[k].transform.localToWorldMatrix;
                                         for (int m = 0; m < instanceCount; m++) {
                                             matrices[m] = objectToWorld;
@@ -988,12 +1359,14 @@ namespace HighlightPlus {
                                     cbHighlight.DrawMeshInstanced(mesh, l, rms[k].fxMatOutline[l], 0, matrices, instanceCount, outlinePropertyBlock);
                                 }
                             }
-                        } else {
+                        }
+                        else {
                             cbHighlight.SetGlobalColor(ShaderParams.OutlineColor, outlineColor);
                             cbHighlight.SetGlobalVector(ShaderParams.OutlineDirection, Vector4.zero);
                             if (rms[k].isSkinnedMesh) {
                                 cbHighlight.DrawRenderer(rms[k].renderer, rms[k].fxMatOutline[l], l, 0);
-                            } else {
+                            }
+                            else {
                                 // keep this because normals may be reoriented / smoothed
                                 cbHighlight.DrawMesh(mesh, rms[k].transform.localToWorldMatrix, rms[k].fxMatOutline[l], l, 0);
                             }
@@ -1006,7 +1379,7 @@ namespace HighlightPlus {
                 if (targetFX) {
                     float fadeOut = 1f;
                     if (targetFXStayDuration > 0 && Application.isPlaying) {
-                        fadeOut = (Time.time - targetFxStartTime);
+                        fadeOut = (now - targetFXStartTime);
                         if (fadeOut >= targetFXStayDuration) {
                             fadeOut -= targetFXStayDuration;
                             fadeOut = 1f - fadeOut;
@@ -1016,22 +1389,23 @@ namespace HighlightPlus {
                         }
                     }
                     bool usesTarget = targetFXCenter != null;
-                    if (fadeOut > 0 && !(targetEffectRendered && usesTarget)) {
+                    if (fadeOut > 0 && !(targetEffectRendered && (usesTarget || targetFXUseEnclosingBounds))) {
                         targetEffectRendered = true;
                         float scaleT = 1f;
                         float time;
                         float normalizedTime = 0;
                         if (Application.isPlaying) {
-                            normalizedTime = (Time.time - targetFxStartTime) / targetFXTransitionDuration;
+                            normalizedTime = (now - targetFXStartTime) / targetFXTransitionDuration;
                             if (normalizedTime > 1f) {
                                 normalizedTime = 1f;
                             }
                             scaleT = Mathf.Sin(normalizedTime * Mathf.PI * 0.5f);
-                            time = Time.time;
-                        } else {
+                            time = now;
+                        }
+                        else {
                             time = (float)DateTime.Now.Subtract(DateTime.Today).TotalSeconds;
                         }
-                        Bounds bounds = rms[k].renderer.bounds;
+                        Bounds bounds = targetFXUseEnclosingBounds ? enclosingBounds : rms[k].renderer.bounds;
                         if (!targetFXScaleToRenderBounds) {
                             bounds.size = Vector3.one;
                         }
@@ -1045,12 +1419,15 @@ namespace HighlightPlus {
                         }
                         scale.x = scale.y = scale.z = minSize;
                         scale = Vector3.Lerp(scale * targetFXInitialScale, scale * targetFXEndScale, scaleT);
-                        Vector3 center = usesTarget ? targetFXCenter.transform.position : bounds.center;
+                        Vector3 center = usesTarget ? targetFXCenter.position : bounds.center;
+                        center += targetFXOffset;
                         Quaternion rotation;
                         if (targetFXAlignToGround) {
                             rotation = Quaternion.Euler(90, 0, 0);
                             center.y += 0.5f; // a bit of offset in case it's in contact with ground
-                            if (Physics.Raycast(center, Vector3.down, out RaycastHit groundHitInfo, targetFXGroundMaxDistance, targetFXGroundLayerMask)) {
+                            alignToGroundTried = true;
+                            alignToGroundHitGood = Physics.Raycast(center, Vector3.down, out RaycastHit groundHitInfo, targetFXGroundMaxDistance, targetFXGroundLayerMask);
+                            if (alignToGroundHitGood) {
                                 center = groundHitInfo.point;
                                 center.y += 0.01f;
                                 Vector4 renderData = groundHitInfo.normal;
@@ -1066,7 +1443,9 @@ namespace HighlightPlus {
                                 fxMatTarget.color = color;
                                 cbHighlight.DrawMesh(cubeMesh, m, fxMatTarget, 0, 0);
                             }
-                        } else {
+                        }
+                        else {
+                            alignToGroundTried = false;
                             rotation = Quaternion.LookRotation(cam.transform.position - rms[k].transform.position);
                             Quaternion animationRot = Quaternion.Euler(0, 0, time * targetFXRotationSpeed);
                             rotation *= animationRot;
@@ -1081,29 +1460,79 @@ namespace HighlightPlus {
                         }
                     }
                 }
+
+
+                // Icon 
+                if (iconFX) {
+                    float fadeOut = 1f;
+                    if (iconFXStayDuration > 0 && Application.isPlaying) {
+                        fadeOut = (now - iconFXStartTime);
+                        if (fadeOut >= iconFXStayDuration) {
+                            fadeOut -= iconFXStayDuration;
+                            fadeOut = 1f - fadeOut;
+                        }
+                        if (fadeOut > 1f) {
+                            fadeOut = 1f;
+                        }
+                    }
+                    bool usesTarget = iconFXCenter != null;
+                    if (fadeOut > 0 && !(iconEffectRendered && usesTarget)) {
+                        iconEffectRendered = true;
+                        float scaleT = 1f;
+                        float time;
+                        float normalizedTime = 0;
+                        if (Application.isPlaying) {
+                            time = now;
+                            normalizedTime = (time - iconFXStartTime) / iconFXTransitionDuration;
+                            if (normalizedTime > 1f) {
+                                normalizedTime = 1f;
+                            }
+                            scaleT = Mathf.Sin(normalizedTime * Mathf.PI * 0.5f);
+                        }
+                        else {
+                            time = (float)DateTime.Now.Subtract(DateTime.Today).TotalSeconds;
+                        }
+                        Bounds bounds = enclosingBounds;
+                        if (!iconFXScaleToRenderBounds) {
+                            bounds.size = Vector3.one;
+                        }
+                        Vector3 scale = bounds.size * iconFXScale;
+                        Vector3 center = usesTarget ? iconFXCenter.position : bounds.center;
+                        center += iconFXOffset;
+                        switch (iconFXAnimationOption) {
+                            case IconAnimationOption.VerticalBounce:
+                                center.y += iconFXAnimationAmount * Mathf.Abs(Mathf.Sin((now - iconFXStartTime) * iconFXAnimationSpeed));
+                                break;
+                        }
+                        Quaternion rotation = Quaternion.Euler(0, time * iconFXRotationSpeed, 0);
+                        if (OnIconAnimates != null) {
+                            OnIconAnimates(ref center, ref rotation, ref scale, normalizedTime);
+                        }
+                        Matrix4x4 m = Matrix4x4.TRS(center, rotation, scale);
+                        Color lightColor = iconFXLightColor;
+                        lightColor.a *= fade * fadeOut;
+                        Color darkColor = iconFXDarkColor;
+                        darkColor.a *= fade * fadeOut;
+                        Material mat = fxMatIcon;
+                        mat.color = lightColor;
+                        mat.SetColor(ShaderParams.IconFXDarkColor, darkColor);
+                        cbHighlight.DrawMesh(iconFXMesh, m, mat);
+                    }
+                }
+
             }
+
 
             if (useSmoothBlend && _highlighted && somePartVisible) {
 
-                int smoothRTWidth = 0;
-                int smoothRTHeight = 0;
-                Bounds smoothBounds = new Bounds();
-
                 // Prepare smooth outer glow / outline target
-                smoothRTWidth = cam.pixelWidth;
-                smoothRTHeight = cam.pixelHeight;
-                if (smoothRTHeight <= 0) {
-                    smoothRTHeight = 1;
-                }
-                if (UnityEngine.XR.XRSettings.enabled && Application.isPlaying) {
-                    sourceDesc = UnityEngine.XR.XRSettings.eyeTextureDesc;
-                } else {
-                    sourceDesc = new RenderTextureDescriptor(smoothRTWidth, smoothRTHeight, Application.isMobilePlatform ? RenderTextureFormat.Default : RenderTextureFormat.DefaultHDR);
-                    sourceDesc.volumeDepth = 1;
-                }
+                sourceDesc.colorFormat = useSmoothOutline && outlineEdgeMode == OutlineEdgeMode.Any ? RenderTextureFormat.ARGB32 : RenderTextureFormat.R8;
                 sourceDesc.msaaSamples = 1;
                 sourceDesc.useMipMap = false;
                 sourceDesc.depthBufferBits = 0;
+
+                int smoothRTWidth = sourceDesc.width;
+                int smoothRTHeight = sourceDesc.height;
 
                 cbHighlight.GetTemporaryRT(sourceRT, sourceDesc, FilterMode.Bilinear);
                 RenderTargetIdentifier sourceTarget = new RenderTargetIdentifier(sourceRT, 0, CubemapFace.Unknown, -1);
@@ -1113,27 +1542,23 @@ namespace HighlightPlus {
                 for (int k = 0; k < rmsCount; k++) {
                     if (!rms[k].render)
                         continue;
-                    if (k == 0) {
-                        smoothBounds = rms[k].renderer.bounds;
-                    } else {
-                        smoothBounds.Encapsulate(rms[k].renderer.bounds);
-                    }
-                    Mesh mesh = rms[k].mesh;
 
                     // Render object body for glow/outline highest quality
+                    Mesh mesh = rms[k].mesh;
                     for (int l = 0; l < mesh.subMeshCount; l++) {
                         if (((1 << l) & subMeshMask) == 0) continue;
                         if (l < rms[k].fxMatSolidColor.Length) {
                             if (rms[k].isCombined) {
                                 cbHighlight.DrawMesh(rms[k].mesh, rms[k].renderingMatrix, rms[k].fxMatSolidColor[l], l);
-                            } else {
+                            }
+                            else {
                                 cbHighlight.DrawRenderer(rms[k].renderer, rms[k].fxMatSolidColor[l], l);
                             }
                         }
                     }
                 }
 
-                if (ComputeSmoothQuadMatrix(cam, smoothBounds)) {
+                if (ComputeSmoothQuadMatrix(cam, enclosingBounds)) {
                     // Smooth Glow
                     if (useSmoothGlow) {
                         float intensity = glow * fade;
@@ -1178,14 +1603,25 @@ namespace HighlightPlus {
                         if (l < rms[k].fxMatSeeThroughInner.Length && rms[k].fxMatSeeThroughInner[l] != null) {
                             if (rms[k].isCombined) {
                                 cbHighlight.DrawMesh(mesh, rms[k].renderingMatrix, rms[k].fxMatSeeThroughInner[l], l);
-                            } else {
+                            }
+                            else {
                                 cbHighlight.DrawRenderer(rms[k].renderer, rms[k].fxMatSeeThroughInner[l], l);
                             }
                         }
-                        if (usesSeeThroughBorder) {
+                    }
+                }
+
+                if (usesSeeThroughBorder) {
+                    for (int k = 0; k < rmsCount; k++) {
+                        if (!rms[k].render)
+                            continue;
+                        Mesh mesh = rms[k].mesh;
+                        for (int l = 0; l < mesh.subMeshCount; l++) {
+                            if (((1 << l) & subMeshMask) == 0) continue;
                             if (rms[k].isCombined) {
                                 cbHighlight.DrawMesh(mesh, rms[k].renderingMatrix, rms[k].fxMatSeeThroughBorder[l], l);
-                            } else {
+                            }
+                            else {
                                 cbHighlight.DrawRenderer(rms[k].renderer, rms[k].fxMatSeeThroughBorder[l], l);
                             }
                         }
@@ -1201,7 +1637,8 @@ namespace HighlightPlus {
                             if (((1 << l) & subMeshMask) == 0) continue;
                             if (rms[k].isCombined) {
                                 cbHighlight.DrawMesh(mesh, rms[k].renderingMatrix, fxMatClearStencil, l, 1);
-                            } else {
+                            }
+                            else {
                                 cbHighlight.DrawRenderer(rms[k].renderer, fxMatClearStencil, l, 1);
                             }
                         }
@@ -1212,29 +1649,32 @@ namespace HighlightPlus {
 
         }
 
-        void RenderMask(int k, Mesh mesh, bool renderMaskOnTop) {
+        void RenderMask (int k, Mesh mesh, bool renderMaskOnTop) {
             for (int l = 0; l < mesh.subMeshCount; l++) {
                 if (((1 << l) & subMeshMask) == 0) continue;
                 if (renderMaskOnTop) {
                     rms[k].fxMatMask[l].SetInt(ShaderParams.ZTest, (int)CompareFunction.Always);
-                } else {
+                }
+                else {
                     rms[k].fxMatMask[l].SetInt(ShaderParams.ZTest, (int)CompareFunction.LessEqual);
                 }
                 if (rms[k].isCombined) {
                     cbHighlight.DrawMesh(rms[k].mesh, rms[k].renderingMatrix, rms[k].fxMatMask[l], l, 0);
-                } else {
+                }
+                else {
                     cbHighlight.DrawRenderer(rms[k].renderer, rms[k].fxMatMask[l], l, 0);
                 }
             }
         }
 
-        void RenderSeeThroughClearStencil(int k, Mesh mesh) {
+        void RenderSeeThroughClearStencil (int k, Mesh mesh) {
             if (rms[k].isCombined) {
                 for (int l = 0; l < mesh.subMeshCount; l++) {
                     if (((1 << l) & subMeshMask) == 0) continue;
                     cbHighlight.DrawMesh(mesh, rms[k].renderingMatrix, fxMatClearStencil, l, 1);
                 }
-            } else {
+            }
+            else {
                 for (int l = 0; l < mesh.subMeshCount; l++) {
                     if (((1 << l) & subMeshMask) == 0) continue;
                     cbHighlight.DrawRenderer(rms[k].renderer, fxMatClearStencil, l, 1);
@@ -1242,13 +1682,14 @@ namespace HighlightPlus {
             }
         }
 
-        void RenderSeeThroughMask(int k, Mesh mesh) {
+        void RenderSeeThroughMask (int k, Mesh mesh) {
             if (rms[k].isCombined) {
                 for (int l = 0; l < mesh.subMeshCount; l++) {
                     if (((1 << l) & subMeshMask) == 0) continue;
                     cbHighlight.DrawMesh(mesh, rms[k].renderingMatrix, rms[k].fxMatMask[l], l, 1);
                 }
-            } else {
+            }
+            else {
                 for (int l = 0; l < mesh.subMeshCount; l++) {
                     if (((1 << l) & subMeshMask) == 0) continue;
                     cbHighlight.DrawRenderer(rms[k].renderer, rms[k].fxMatMask[l], l, 1);
@@ -1257,23 +1698,87 @@ namespace HighlightPlus {
         }
 
 
-        bool ComputeSmoothQuadMatrix(Camera cam, Bounds bounds) {
+        void WorldToViewportPoint (ref Matrix4x4 m, ref Vector4 p, bool perspectiveProjection, float zBufferParamsZ, float zBufferParamsW) {
+            p = m * p;
+            p.x = (p.x / p.w + 1f) * 0.5f;
+            p.y = (p.y / p.w + 1f) * 0.5f;
+
+            if (perspectiveProjection) {
+                p.z /= p.w;
+                p.z = 1.0f / (zBufferParamsZ * p.z + zBufferParamsW);
+            }
+            else {
+                if (usesReversedZBuffer) {
+                    p.z = 1f - p.z;
+                }
+                p.z = (zBufferParamsW - zBufferParamsZ) * p.z + zBufferParamsZ;
+            }
+        }
+
+
+        bool ComputeSmoothQuadMatrix (Camera cam, Bounds bounds) {
             // Compute bounds in screen space and enlarge for glow space
+            bool res;
+            if (VRCheck.isVrRunning) {
+                Vector3 shift = Vector3.zero;
+                res = ComputeSmoothQuadMatrixOriginShifted(cam, ref bounds, ref shift);
+            }
+            else {
+
+                Vector3 shift = cam.transform.position;
+                cam.transform.position = Vector3.zero;
+                cam.ResetWorldToCameraMatrix();
+                bounds.center -= shift;
+                res = ComputeSmoothQuadMatrixOriginShifted(cam, ref bounds, ref shift);
+                cam.transform.position = shift;
+            }
+            return res;
+        }
+
+        bool ComputeSmoothQuadMatrixOriginShifted (Camera cam, ref Bounds bounds, ref Vector3 shift) {
+            // Compute bounds in screen space and enlarge for glow space
+
+            Matrix4x4 mat = GL.GetGPUProjectionMatrix(cam.projectionMatrix, false) * cam.worldToCameraMatrix;
             Vector3 min = bounds.min;
             Vector3 max = bounds.max;
-            corners[0] = new Vector3(min.x, min.y, min.z);
-            corners[1] = new Vector3(min.x, min.y, max.z);
-            corners[2] = new Vector3(max.x, min.y, min.z);
-            corners[3] = new Vector3(max.x, min.y, max.z);
-            corners[4] = new Vector3(min.x, max.y, min.z);
-            corners[5] = new Vector3(min.x, max.y, max.z);
-            corners[6] = new Vector3(max.x, max.y, min.z);
-            corners[7] = new Vector3(max.x, max.y, max.z);
+            corners[0] = new Vector4(min.x, min.y, min.z, 1f);
+            corners[1] = new Vector4(min.x, min.y, max.z, 1f);
+            corners[2] = new Vector4(max.x, min.y, min.z, 1f);
+            corners[3] = new Vector4(max.x, min.y, max.z, 1f);
+            corners[4] = new Vector4(min.x, max.y, min.z, 1f);
+            corners[5] = new Vector4(min.x, max.y, max.z, 1f);
+            corners[6] = new Vector4(max.x, max.y, min.z, 1f);
+            corners[7] = new Vector4(max.x, max.y, max.z, 1f);
             Vector3 scrMin = new Vector3(float.MaxValue, float.MaxValue, 0);
             Vector3 scrMax = new Vector3(float.MinValue, float.MinValue, 0);
-            float distance = float.MaxValue;
-            for (int k = 0; k < corners.Length; k++) {
-                corners[k] = cam.WorldToScreenPoint(corners[k]);
+            float distanceMin = float.MaxValue;
+            float distanceMax = float.MinValue;
+            float nearClipPlane = cam.nearClipPlane;
+            float farClipPlane = cam.farClipPlane;
+
+            float x, y, z, w;
+            bool isPerspectiveCamera = !cam.orthographic;
+            if (isPerspectiveCamera) {
+                if (usesReversedZBuffer) {
+                    x = -1f + farClipPlane / nearClipPlane;
+                    y = 1f;
+                    z = x / farClipPlane;
+                    w = 1f / farClipPlane;
+                }
+                else {
+                    x = 1f - farClipPlane / nearClipPlane;
+                    y = farClipPlane / nearClipPlane;
+                    z = x / farClipPlane;
+                    w = y / farClipPlane;
+                }
+            }
+            else {
+                z = nearClipPlane;
+                w = farClipPlane;
+            }
+
+            for (int k = 0; k < 8; k++) {
+                WorldToViewportPoint(ref mat, ref corners[k], isPerspectiveCamera, z, w);
                 if (corners[k].x < scrMin.x) {
                     scrMin.x = corners[k].x;
                 }
@@ -1286,33 +1791,51 @@ namespace HighlightPlus {
                 if (corners[k].y > scrMax.y) {
                     scrMax.y = corners[k].y;
                 }
-                if (corners[k].z < distance) {
-                    distance = corners[k].z;
-                    if (distance < cam.nearClipPlane) {
+                if (corners[k].z < distanceMin) {
+                    distanceMin = corners[k].z;
+                    if (distanceMin < nearClipPlane) {
+                        distanceMin = distanceMax = 0.01f + nearClipPlane;
                         scrMin.x = scrMin.y = 0;
-                        scrMax.x = cam.pixelWidth;
-                        scrMax.y = cam.pixelHeight;
+                        scrMax.x = 1f;
+                        scrMax.y = 1f;
                         break;
                     }
+                }
+                if (corners[k].z > distanceMax) {
+                    distanceMax = corners[k].z;
                 }
             }
             if (scrMax.y == scrMin.y)
                 return false;
 
-            if (distance < cam.nearClipPlane) {
-                distance = cam.nearClipPlane + 0.01f;
+            int pixelWidth = cam.pixelWidth;
+            int pixelHeight = cam.pixelHeight;
+            scrMin.x *= pixelWidth;
+            scrMax.x *= pixelWidth;
+            scrMin.y *= pixelHeight;
+            scrMax.y *= pixelHeight;
+            scrMin.x += cam.pixelRect.xMin;
+            scrMax.x += cam.pixelRect.xMin;
+            scrMin.y += cam.pixelRect.yMin;
+            scrMax.y += cam.pixelRect.yMin;
+
+            if (spriteMode) {
+                scrMin.z = scrMax.z = (distanceMin + distanceMax) * 0.5f + nearClipPlane;
             }
-            scrMin.z = scrMax.z = distance;
+            else {
+                scrMin.z = scrMax.z = VRCheck.isVrRunning ? distanceMin : 0.05f + nearClipPlane; // small shift to avoid origin far issues
+            }
+
             if (outline > 0) {
-                BuildMatrix(cam, scrMin, scrMax, (int)(10 + 20 * outlineWidth + 5 * outlineDownsampling), ref quadOutlineMatrix);
+                BuildMatrix(cam, scrMin, scrMax, (int)(10 + 20 * outlineWidth + 5 * outlineDownsampling), ref quadOutlineMatrix, ref shift);
             }
             if (glow > 0) {
-                BuildMatrix(cam, scrMin, scrMax, (int)(20 + 30 * glowWidth + 10 * glowDownsampling), ref quadGlowMatrix);
+                BuildMatrix(cam, scrMin, scrMax, (int)(20 + 30 * glowWidth + 10 * glowDownsampling), ref quadGlowMatrix, ref shift);
             }
             return true;
         }
 
-        void BuildMatrix(Camera cam, Vector3 scrMin, Vector3 scrMax, int border, ref Matrix4x4 quadMatrix) {
+        void BuildMatrix (Camera cam, Vector3 scrMin, Vector3 scrMax, int border, ref Matrix4x4 quadMatrix, ref Vector3 shift) {
 
             // Insert padding to make room for effects
             scrMin.x -= border;
@@ -1329,66 +1852,102 @@ namespace HighlightPlus {
             float width = Vector3.Distance(scrMin, third);
             float height = Vector3.Distance(scrMax, third);
 
-            quadMatrix = Matrix4x4.TRS((scrMin + scrMax) * 0.5f, cam.transform.rotation, new Vector3(width, height, 1f));
+            quadMatrix = Matrix4x4.TRS((scrMin + scrMax) * 0.5f + shift, cam.transform.rotation, new Vector3(width, height, 1f));
         }
 
-        void SmoothGlow(int rtWidth, int rtHeight) {
-            const int blurPasses = 4;
+        void SmoothGlow (int rtWidth, int rtHeight) {
 
-            // Blur buffers
-            int bufferCount = blurPasses * 2;
-            if (mipGlowBuffers == null || mipGlowBuffers.Length != bufferCount) {
-                mipGlowBuffers = new int[bufferCount];
-                for (int k = 0; k < bufferCount; k++) {
-                    mipGlowBuffers[k] = Shader.PropertyToID("_HPSmoothGlowTemp" + k);
-                }
-                glowRT = Shader.PropertyToID("_HPComposeGlowFinal");
-                mipGlowBuffers[bufferCount - 2] = glowRT;
-            }
+            Material matBlur = fxMatBlurGlow;
             RenderTextureDescriptor glowDesc = sourceDesc;
             glowDesc.depthBufferBits = 0;
 
-            for (int k = 0; k < bufferCount; k++) {
-                float reduction = k / 2 + 2;
-                int reducedWidth = (int)(rtWidth / reduction);
-                int reducedHeight = (int)(rtHeight / reduction);
-                if (reducedWidth <= 0) {
-                    reducedWidth = 1;
+            if (glowBlurMethod == BlurMethod.Gaussian) {
+
+                const int blurPasses = 4;
+
+                // Blur buffers
+                int bufferCount = blurPasses * 2;
+                if (mipGlowBuffers == null || mipGlowBuffers.Length != bufferCount) {
+                    mipGlowBuffers = new int[bufferCount];
+                    for (int k = 0; k < bufferCount; k++) {
+                        mipGlowBuffers[k] = Shader.PropertyToID("_HPSmoothGlowTemp" + k);
+                    }
+                    mipGlowBuffers[bufferCount - 2] = ShaderParams.GlowRT;
                 }
-                if (reducedHeight <= 0) {
-                    reducedHeight = 1;
+
+                for (int k = 0; k < bufferCount; k++) {
+                    float reduction = k / 2 + 2;
+                    int reducedWidth = (int)(rtWidth / reduction);
+                    int reducedHeight = (int)(rtHeight / reduction);
+                    if (reducedWidth <= 0) {
+                        reducedWidth = 1;
+                    }
+                    if (reducedHeight <= 0) {
+                        reducedHeight = 1;
+                    }
+                    glowDesc.width = reducedWidth;
+                    glowDesc.height = reducedHeight;
+                    cbHighlight.GetTemporaryRT(mipGlowBuffers[k], glowDesc, FilterMode.Bilinear);
                 }
-                glowDesc.width = reducedWidth;
-                glowDesc.height = reducedHeight;
-                cbHighlight.GetTemporaryRT(mipGlowBuffers[k], glowDesc, FilterMode.Bilinear);
+
+                for (int k = 0; k < bufferCount - 1; k += 2) {
+                    if (k == 0) {
+                        RenderingUtils.FullScreenBlit(cbHighlight, sourceRT, mipGlowBuffers[k + 1], fxMatBlurGlow, 0);
+                    }
+                    else {
+                        RenderingUtils.FullScreenBlit(cbHighlight, mipGlowBuffers[k], mipGlowBuffers[k + 1], fxMatBlurGlow, 0);
+                    }
+                    RenderingUtils.FullScreenBlit(cbHighlight, mipGlowBuffers[k + 1], mipGlowBuffers[k], fxMatBlurGlow, 1);
+
+                    if (k < bufferCount - 2) {
+                        RenderingUtils.FullScreenBlit(cbHighlight, mipGlowBuffers[k], mipGlowBuffers[k + 2], fxMatBlurGlow, 2);
+                    }
+                }
             }
+            else {
+                const int blurPasses = 4;
 
-            for (int k = 0; k < bufferCount - 1; k += 2) {
-                if (k == 0) {
-                    FullScreenBlit(cbHighlight, sourceRT, mipGlowBuffers[k + 1], fxMatBlurGlow, 0);
-                } else {
-                    FullScreenBlit(cbHighlight, mipGlowBuffers[k], mipGlowBuffers[k + 1], fxMatBlurGlow, 0);
+                int bufferCount = blurPasses;
+                if (mipGlowBuffers == null || mipGlowBuffers.Length != bufferCount) {
+                    mipGlowBuffers = new int[bufferCount];
+                    for (int k = 0; k < bufferCount - 1; k++) {
+                        mipGlowBuffers[k] = Shader.PropertyToID("_HPSmoothGlowTemp" + k);
+                    }
+                    mipGlowBuffers[bufferCount - 1] = ShaderParams.GlowRT;
                 }
-                FullScreenBlit(cbHighlight, mipGlowBuffers[k + 1], mipGlowBuffers[k], fxMatBlurGlow, 1);
 
-                if (k < bufferCount - 2) {
-                    FullScreenBlit(cbHighlight, mipGlowBuffers[k], mipGlowBuffers[k + 2], fxMatBlurGlow, 2);
+                for (int k = 0; k < bufferCount; k++) {
+                    float reduction = k + 2;
+                    int reducedWidth = (int)(rtWidth / reduction);
+                    int reducedHeight = (int)(rtHeight / reduction);
+                    if (reducedWidth <= 0) {
+                        reducedWidth = 1;
+                    }
+                    if (reducedHeight <= 0) {
+                        reducedHeight = 1;
+                    }
+                    glowDesc.width = reducedWidth;
+                    glowDesc.height = reducedHeight;
+                    cbHighlight.GetTemporaryRT(mipGlowBuffers[k], glowDesc, FilterMode.Bilinear);
+                }
+                RenderingUtils.FullScreenBlit(cbHighlight, sourceRT, mipGlowBuffers[0], matBlur, 3);
+                for (int k = 0; k < bufferCount - 1; k++) {
+                    cbHighlight.SetGlobalFloat(ShaderParams.ResampleScale, k + 0.5f);
+                    RenderingUtils.FullScreenBlit(cbHighlight, mipGlowBuffers[k], mipGlowBuffers[k + 1], matBlur, 3);
                 }
             }
         }
 
-        void SmoothOutline(int rtWidth, int rtHeight) {
-            const int blurPasses = 2;
+        void SmoothOutline (int rtWidth, int rtHeight) {
 
             // Blur buffers
-            int bufferCount = blurPasses * 2;
+            int bufferCount = outlineBlurPasses * 2;
             if (mipOutlineBuffers == null || mipOutlineBuffers.Length != bufferCount) {
                 mipOutlineBuffers = new int[bufferCount];
                 for (int k = 0; k < bufferCount; k++) {
                     mipOutlineBuffers[k] = Shader.PropertyToID("_HPSmoothOutlineTemp" + k);
                 }
-                outlineRT = Shader.PropertyToID("_HPComposeOutlineFinal");
-                mipOutlineBuffers[bufferCount - 2] = outlineRT;
+                mipOutlineBuffers[bufferCount - 2] = ShaderParams.OutlineRT;
             }
             RenderTextureDescriptor outlineDesc = sourceDesc;
             outlineDesc.depthBufferBits = 0;
@@ -1410,41 +1969,37 @@ namespace HighlightPlus {
 
             for (int k = 0; k < bufferCount - 1; k += 2) {
                 if (k == 0) {
-                    FullScreenBlit(cbHighlight, sourceRT, mipOutlineBuffers[k + 1], fxMatBlurOutline, 0);
-                } else {
-                    FullScreenBlit(cbHighlight, mipOutlineBuffers[k], mipOutlineBuffers[k + 1], fxMatBlurOutline, 0);
+                    RenderingUtils.FullScreenBlit(cbHighlight, sourceRT, mipOutlineBuffers[k + 1], fxMatBlurOutline, 3);
                 }
-                FullScreenBlit(cbHighlight, mipOutlineBuffers[k + 1], mipOutlineBuffers[k], fxMatBlurOutline, 1);
+                else {
+                    RenderingUtils.FullScreenBlit(cbHighlight, mipOutlineBuffers[k], mipOutlineBuffers[k + 1], fxMatBlurOutline, 0);
+                }
+                RenderingUtils.FullScreenBlit(cbHighlight, mipOutlineBuffers[k + 1], mipOutlineBuffers[k], fxMatBlurOutline, 1);
 
                 if (k < bufferCount - 2) {
-                    FullScreenBlit(cbHighlight, mipOutlineBuffers[k], mipOutlineBuffers[k + 2], fxMatBlurOutline, 2);
+                    RenderingUtils.FullScreenBlit(cbHighlight, mipOutlineBuffers[k], mipOutlineBuffers[k + 2], fxMatBlurOutline, 2);
                 }
             }
         }
 
 
-        void ComposeSmoothBlend(Visibility smoothGlowVisibility, Visibility smoothOutlineVisibility) {
+        void ComposeSmoothBlend (Visibility smoothGlowVisibility, Visibility smoothOutlineVisibility) {
 
             // Render mask on target surface
-            //if (Application.platform == RuntimePlatform.OSXEditor || Application.platform == RuntimePlatform.OSXPlayer || Application.platform == RuntimePlatform.IPhonePlayer) { // TODO: RML
-            cbHighlight.SetRenderTarget(colorAttachmentBuffer, depthAttachmentBuffer);
-            //} else {
-            //    cbHighlight.SetRenderTarget(colorAttachmentBuffer);
-            //}
+            var useDepthRenderBuffer = colorAttachmentBuffer != BuiltinRenderTextureType.CameraTarget && depthAttachmentBuffer == BuiltinRenderTextureType.CameraTarget;
+            cbHighlight.SetRenderTarget(colorAttachmentBuffer, useDepthRenderBuffer ? colorAttachmentBuffer : depthAttachmentBuffer);
+            //            cbHighlight.SetRenderTarget(colorAttachmentBuffer, depthAttachmentBuffer);
 
-            bool renderSmoothGlow = glow > 0 && glowQuality == QualityLevel.Highest;
+            bool renderSmoothGlow = glow > 0 && glowWidth > 0 && glowQuality == QualityLevel.Highest;
             if (renderSmoothGlow) {
-                fxMatComposeGlow.SetVector(ShaderParams.Flip, (UnityEngine.XR.XRSettings.enabled && flipY) ? new Vector4(1, -1) : new Vector4(0, 1));
+                fxMatComposeGlow.SetVector(ShaderParams.Flip, (VRCheck.isVrRunning && flipY) ? new Vector4(1, -1) : new Vector4(0, 1));
                 fxMatComposeGlow.SetInt(ShaderParams.ZTest, GetZTestValue(smoothGlowVisibility));
-                fxMatComposeGlow.SetColor(ShaderParams.Debug, glowBlitDebug ? debugColor : blackColor);
-                fxMatComposeGlow.SetInt(ShaderParams.GlowStencilComp, glowIgnoreMask ? (int)CompareFunction.Always : (int)CompareFunction.NotEqual);
                 cbHighlight.DrawMesh(quadMesh, quadGlowMatrix, fxMatComposeGlow, 0, 0);
             }
-            bool renderSmoothOutline = outline > 0 && outlineQuality == QualityLevel.Highest;
+            bool renderSmoothOutline = outline > 0 && outlineWidth > 0 && outlineQuality == QualityLevel.Highest;
             if (renderSmoothOutline) {
-                fxMatComposeOutline.SetVector(ShaderParams.Flip, (UnityEngine.XR.XRSettings.enabled && flipY) ? new Vector4(1, -1) : new Vector4(0, 1));
+                fxMatComposeOutline.SetVector(ShaderParams.Flip, (VRCheck.isVrRunning && flipY) ? new Vector4(1, -1) : new Vector4(0, 1));
                 fxMatComposeOutline.SetInt(ShaderParams.ZTest, GetZTestValue(smoothOutlineVisibility));
-                fxMatComposeOutline.SetColor(ShaderParams.Debug, outlineBlitDebug ? debugColor : blackColor);
                 cbHighlight.DrawMesh(quadMesh, quadOutlineMatrix, fxMatComposeOutline, 0, 0);
             }
             // Release render textures
@@ -1462,25 +2017,24 @@ namespace HighlightPlus {
             cbHighlight.ReleaseTemporaryRT(sourceRT);
         }
 
-        void InitMaterial(ref Material material, string shaderName) {
+        void InitMaterial (ref Material material, string shaderName) {
             if (material != null) return;
             Shader shaderFX = Shader.Find(shaderName);
             if (shaderFX == null) {
                 Debug.LogError("Shader " + shaderName + " not found.");
-                enabled = false;
                 return;
             }
             material = new Material(shaderFX);
         }
 
-        void Fork(Material mat, ref Material[] mats, Mesh mesh) {
+        void Fork (Material mat, ref Material[] mats, Mesh mesh) {
             if (mesh == null)
                 return;
             int count = mesh.subMeshCount;
             Fork(mat, ref mats, count);
         }
 
-        void Fork(Material material, ref Material[] array, int count) {
+        void Fork (Material material, ref Material[] array, int count) {
             if (array == null || array.Length < count) {
                 DestroyMaterialArray(array);
                 array = new Material[count];
@@ -1495,16 +2049,18 @@ namespace HighlightPlus {
         /// <summary>
         /// Sets target for highlight effects
         /// </summary>
-        public void SetTarget(Transform transform) {
-            if (transform == target || transform == null)
-                return;
-
-            if (_highlighted) {
-                ImmediateFadeOut();
+        public void SetTarget (Transform transform) {
+            if (transform == null) return;
+            if (transform != target) {
+                if (_highlighted) {
+                    ImmediateFadeOut();
+                }
+                target = transform;
+                SetupMaterial();
             }
-
-            target = transform;
-            SetupMaterial();
+            else {
+                UpdateVisibilityState();
+            }
         }
 
 
@@ -1512,7 +2068,7 @@ namespace HighlightPlus {
         /// <summary>
         /// Sets target for highlight effects and also specify a list of renderers to be included as well
         /// </summary>
-        public void SetTargets(Transform transform, Renderer[] renderers) {
+        public void SetTargets (Transform transform, Renderer[] renderers) {
             if (transform == null)
                 return;
 
@@ -1529,14 +2085,20 @@ namespace HighlightPlus {
         /// <summary>
         /// Start or finish highlight on the object
         /// </summary>
-        public void SetHighlighted(bool state) {
+        public void SetHighlighted (bool state) {
+
+            if (state != _highlighted && OnObjectHighlightStateChange != null) {
+                if (!OnObjectHighlightStateChange(gameObject, state)) return;
+            }
+
+            if (state) lastHighlighted = this;
 
             if (!Application.isPlaying) {
                 _highlighted = state;
                 return;
             }
 
-            float now = Time.time;
+            float now = GetTime();
 
             if (fading == FadingState.NoFading) {
                 fadeStartTime = now;
@@ -1552,7 +2114,7 @@ namespace HighlightPlus {
                     }
                 }
                 SendMessage("HighlightStart", null, SendMessageOptions.DontRequireReceiver);
-                highlightStartTime = targetFxStartTime = now;
+                highlightStartTime = targetFXStartTime = iconFXStartTime = now;
                 if (fadeInDuration > 0) {
                     if (fading == FadingState.FadingOut) {
                         float remaining = fadeOutDuration - (now - fadeStartTime);
@@ -1560,12 +2122,14 @@ namespace HighlightPlus {
                         fadeStartTime = Mathf.Min(fadeStartTime, now);
                     }
                     fading = FadingState.FadingIn;
-                } else {
+                }
+                else {
                     fading = FadingState.NoFading;
                 }
                 _highlighted = true;
                 requireUpdateMaterial = true;
-            } else if (_highlighted) {
+            }
+            else if (_highlighted) {
                 if (fadeOutDuration > 0) {
                     if (fading == FadingState.FadingIn) {
                         float elapsed = now - fadeStartTime;
@@ -1573,7 +2137,8 @@ namespace HighlightPlus {
                         fadeStartTime = Mathf.Min(fadeStartTime, now);
                     }
                     fading = FadingState.FadingOut; // when fade out ends, highlighted will be set to false in OnRenderObject
-                } else {
+                }
+                else {
                     fading = FadingState.NoFading;
                     ImmediateFadeOut();
                     requireUpdateMaterial = true;
@@ -1581,7 +2146,7 @@ namespace HighlightPlus {
             }
         }
 
-        void ImmediateFadeOut() {
+        void ImmediateFadeOut () {
             fading = FadingState.NoFading;
             _highlighted = false;
             if (OnObjectHighlightEnd != null) {
@@ -1590,7 +2155,7 @@ namespace HighlightPlus {
             SendMessage("HighlightEnd", null, SendMessageOptions.DontRequireReceiver);
         }
 
-        void SetupMaterial() {
+        void SetupMaterial () {
 
 #if UNITY_EDITOR
             staticChildren = false;
@@ -1602,8 +2167,7 @@ namespace HighlightPlus {
             Renderer[] rr = null;
             switch (effectGroup) {
                 case TargetOptions.OnlyThisObject:
-                    Renderer renderer = target.GetComponent<Renderer>();
-                    if (renderer != null) {
+                    if (target.TryGetComponent(out Renderer renderer) && ValidRenderer(renderer)) {
                         rr = new Renderer[1];
                         rr[0] = renderer;
                     }
@@ -1613,13 +2177,12 @@ namespace HighlightPlus {
                     while (root.parent != null) {
                         root = root.parent;
                     }
-                    rr = root.GetComponentsInChildren<Renderer>();
+                    rr = FindRenderersInChildren(root);
                     break;
                 case TargetOptions.LayerInScene: {
                         HighlightEffect eg = this;
                         if (target != transform) {
-                            HighlightEffect targetEffect = target.GetComponent<HighlightEffect>();
-                            if (targetEffect != null) {
+                            if (target.TryGetComponent(out HighlightEffect targetEffect)) {
                                 eg = targetEffect;
                             }
                         }
@@ -1629,8 +2192,7 @@ namespace HighlightPlus {
                 case TargetOptions.LayerInChildren: {
                         HighlightEffect eg = this;
                         if (target != transform) {
-                            HighlightEffect targetEffect = target.GetComponent<HighlightEffect>();
-                            if (targetEffect != null) {
+                            if (target.TryGetComponent(out HighlightEffect targetEffect)) {
                                 eg = targetEffect;
                             }
                         }
@@ -1638,17 +2200,17 @@ namespace HighlightPlus {
                     }
                     break;
                 case TargetOptions.Children:
-                    rr = target.GetComponentsInChildren<Renderer>();
+                    rr = FindRenderersInChildren(target);
                     break;
                 case TargetOptions.Scripting:
-                    if (rmsCount > 0) return;
+                    UpdateMaterialProperties();
                     return;
             }
 
             SetupMaterial(rr);
         }
 
-        void SetupMaterial(Renderer[] rr) {
+        void SetupMaterial (Renderer[] rr) {
 
             if (rr == null) {
                 rr = new Renderer[0];
@@ -1656,22 +2218,36 @@ namespace HighlightPlus {
             if (rms == null || rms.Length < rr.Length) {
                 rms = new ModelMaterials[rr.Length];
             }
+            InitCommandBuffer();
 
+            spriteMode = false;
             rmsCount = 0;
             for (int k = 0; k < rr.Length; k++) {
                 rms[rmsCount].Init();
                 Renderer renderer = rr[k];
+                if (renderer == null) continue;
                 if (effectGroup != TargetOptions.OnlyThisObject && !string.IsNullOrEmpty(effectNameFilter)) {
-                    if (!renderer.name.Contains(effectNameFilter)) continue;
+                    if (effectNameUseRegEx) {
+                        try {
+                            lastRegExError = "";
+                            if (!Regex.IsMatch(renderer.name, effectNameFilter)) continue;
+                        }
+                        catch (Exception ex) {
+                            lastRegExError = ex.Message;
+                            continue;
+                        }
+                    }
+                    else {
+                        if (!renderer.name.Contains(effectNameFilter)) continue;
+                    }
                 }
                 rms[rmsCount].renderer = renderer;
                 rms[rmsCount].renderWasVisibleDuringSetup = renderer.isVisible;
-
+                sortingOffset = renderer.gameObject.GetInstanceID() % 0.0001f;
 
                 if (renderer.transform != target) {
-                    HighlightEffect otherEffect = renderer.GetComponent<HighlightEffect>();
-                    if (otherEffect != null && otherEffect.enabled) {
-                        continue; // independent subobject
+                    if (renderer.TryGetComponent(out HighlightEffect otherEffect) && otherEffect.enabled && otherEffect.ignore) {
+                        continue; // ignore this object
                     }
                 }
 
@@ -1685,21 +2261,24 @@ namespace HighlightPlus {
                 rms[rmsCount].isCombined = false;
                 bool isSkinnedMesh = renderer is SkinnedMeshRenderer;
                 rms[rmsCount].isSkinnedMesh = isSkinnedMesh;
+                bool isSpriteRenderer = renderer is SpriteRenderer;
                 rms[rmsCount].normalsOption = isSkinnedMesh ? NormalsOption.PreserveOriginal : normalsOption;
-                CheckCommandBuffers();
-                if (isSkinnedMesh) {
+                if (isSpriteRenderer) {
+                    rms[rmsCount].mesh = quadMesh;
+                    spriteMode = true;
+                }
+                else if (isSkinnedMesh) {
                     // ignore cloth skinned renderers
-                    rms[rmsCount].isSkinnedMesh = true;
                     rms[rmsCount].mesh = ((SkinnedMeshRenderer)renderer).sharedMesh;
-                } else if (Application.isPlaying && renderer.isPartOfStaticBatch) {
+                }
+                else if (Application.isPlaying && renderer.isPartOfStaticBatch) {
                     // static batched objects need to have a mesh collider in order to use its original mesh
-                    MeshCollider mc = renderer.GetComponent<MeshCollider>();
-                    if (mc != null) {
+                    if (renderer.TryGetComponent(out MeshCollider mc)) {
                         rms[rmsCount].mesh = mc.sharedMesh;
                     }
-                } else {
-                    MeshFilter mf = renderer.GetComponent<MeshFilter>();
-                    if (mf != null) {
+                }
+                else {
+                    if (renderer.TryGetComponent(out MeshFilter mf)) {
                         rms[rmsCount].mesh = mf.sharedMesh;
 
 #if UNITY_EDITOR
@@ -1729,7 +2308,8 @@ namespace HighlightPlus {
                     if (innerGlow > 0 || (glow > 0 && glowQuality != QualityLevel.Highest) || (outline > 0 && outlineQuality != QualityLevel.Highest)) {
                         if (normalsOption == NormalsOption.Reorient) {
                             ReorientNormals(rmsCount);
-                        } else {
+                        }
+                        else {
                             AverageNormals(rmsCount);
                         }
                     }
@@ -1745,8 +2325,21 @@ namespace HighlightPlus {
             }
 #endif
 
-            if (combineMeshes) {
-                CombineMeshes();
+            if (spriteMode) {
+                outlineIndependent = false;
+                outlineQuality = QualityLevel.Highest;
+                glowQuality = QualityLevel.Highest;
+                innerGlow = 0;
+                cullBackFaces = false;
+                seeThrough = SeeThroughMode.Never;
+                if (alphaCutOff <= 0) {
+                    alphaCutOff = 0.5f;
+                }
+            }
+            else {
+                if (combineMeshes) {
+                    CombineMeshes();
+                }
             }
 
             UpdateMaterialProperties();
@@ -1754,34 +2347,61 @@ namespace HighlightPlus {
 
         readonly List<Renderer> tempRR = new List<Renderer>();
 
-        Renderer[] FindRenderersWithLayerInScene(LayerMask layer) {
-            Renderer[] rr = FindObjectsOfType<Renderer>();
+        bool ValidRenderer (Renderer r) {
+            return r is MeshRenderer || r is SpriteRenderer || r is SkinnedMeshRenderer;
+        }
+
+        Renderer[] FindRenderersWithLayerInScene (LayerMask layer) {
+            Renderer[] rr = Misc.FindObjectsOfType<Renderer>();
             tempRR.Clear();
             for (var i = 0; i < rr.Length; i++) {
                 Renderer r = rr[i];
                 if (((1 << r.gameObject.layer) & layer) != 0) {
-                    tempRR.Add(r);
+                    if (ValidRenderer(r)) {
+                        tempRR.Add(r);
+                    }
                 }
             }
             return tempRR.ToArray();
         }
 
-        Renderer[] FindRenderersWithLayerInChildren(LayerMask layer) {
+        Renderer[] FindRenderersWithLayerInChildren (LayerMask layer) {
             Renderer[] rr = target.GetComponentsInChildren<Renderer>();
             tempRR.Clear();
             for (var i = 0; i < rr.Length; i++) {
                 Renderer r = rr[i];
                 if (((1 << r.gameObject.layer) & layer) != 0) {
-                    tempRR.Add(r);
+                    if (ValidRenderer(r)) {
+                        tempRR.Add(r);
+                    }
                 }
             }
             return tempRR.ToArray();
         }
 
-        void CheckGeometrySupportDependencies() {
+        Renderer[] FindRenderersInChildren (Transform parent) {
+            tempRR.Clear();
+            parent.GetComponentsInChildren(tempRR);
+            for (var i = 0; i < tempRR.Count; i++) {
+                Renderer r = tempRR[i];
+                if (!ValidRenderer(r)) {
+                    tempRR.RemoveAt(i);
+                    i--;
+                }
+            }
+            return tempRR.ToArray();
+        }
+
+        void CheckGeometrySupportDependencies () {
             InitMaterial(ref fxMatMask, "HighlightPlus/Geometry/Mask");
             InitMaterial(ref fxMatGlowTemplate, "HighlightPlus/Geometry/Glow");
-            if (fxMatGlowTemplate != null && useGPUInstancing) fxMatGlowTemplate.enableInstancing = true;
+            if (fxMatGlowTemplate != null) {
+                Texture2D noiseTex = Resources.Load<Texture2D>("HighlightPlus/blueNoiseVL");
+                fxMatGlowTemplate.SetTexture(ShaderParams.NoiseTex, noiseTex);
+                if (useGPUInstancing) {
+                    fxMatGlowTemplate.enableInstancing = true;
+                }
+            }
             InitMaterial(ref fxMatInnerGlow, "HighlightPlus/Geometry/InnerGlow");
             InitMaterial(ref fxMatOutlineTemplate, "HighlightPlus/Geometry/Outline");
             if (fxMatOutlineTemplate != null && useGPUInstancing) fxMatOutlineTemplate.enableInstancing = true;
@@ -1798,15 +2418,45 @@ namespace HighlightPlus {
             InitMaterial(ref fxMatClearStencil, "HighlightPlus/ClearStencil");
         }
 
-        void CheckCommandBuffers() {
+        void InitCommandBuffer () {
             if (cbHighlight == null) {
                 cbHighlight = new CommandBuffer();
                 cbHighlight.name = "Highlight Plus for " + name;
             }
+            cbHighlightEmpty = true;
         }
 
 
-        public void UpdateMaterialProperties() {
+        void ConfigureOutput () {
+            if (!cbHighlightEmpty) return;
+            cbHighlightEmpty = false;
+
+#if UNITY_2022_1_OR_NEWER
+            // depth priming might have changed depth render target so we ensure it's set to normal
+            colorAttachmentBuffer = new RenderTargetIdentifier(colorAttachmentBuffer, 0, CubemapFace.Unknown, -1);
+            depthAttachmentBuffer = new RenderTargetIdentifier(depthAttachmentBuffer, 0, CubemapFace.Unknown, -1);
+#if UNITY_2023_1_OR_NEWER // used as workaround for render graph - a bug sets depth load buffer action to don't care instead of load. This redundant setRenderTarget call fixes it
+            cbHighlight.SetRenderTarget(colorAttachmentBuffer, RenderBufferLoadAction.Load, RenderBufferStoreAction.Store, depthAttachmentBuffer, RenderBufferLoadAction.Load, RenderBufferStoreAction.Store);
+#endif
+            cbHighlight.SetRenderTarget(colorAttachmentBuffer, depthAttachmentBuffer);
+#elif UNITY_2021_2_OR_NEWER
+            var useDepthRenderBuffer = colorAttachmentBuffer != BuiltinRenderTextureType.CameraTarget && depthAttachmentBuffer == BuiltinRenderTextureType.CameraTarget;
+            cbHighlight.SetRenderTarget(colorAttachmentBuffer, useDepthRenderBuffer ? colorAttachmentBuffer : depthAttachmentBuffer);
+#endif
+        }
+
+        public void UpdateVisibilityState () {
+            // isVisible only accounts for cases where there's a single object managed by the highlight effect
+            // and that object can receive OnBecameVisible/OnBecameInvisible. Otherwise we can't use this optimization
+            if (rms == null || rms.Length != 1 || rms[0].transform != transform || rms[0].renderer == null) {
+                isVisible = true;
+            }
+            else if (rms[0].renderer != null) {
+                isVisible = rms[0].renderer.isVisible;
+            }
+        }
+
+        public void UpdateMaterialProperties () {
 
             if (rms == null)
                 return;
@@ -1815,7 +2465,19 @@ namespace HighlightPlus {
                 _highlighted = false;
             }
 
-            maskRequired = (_highlighted && (outline > 0 || (glow > 0 && !glowIgnoreMask))) || seeThrough != SeeThroughMode.Never || (targetFX && targetFXAlignToGround);
+            UpdateVisibilityState();
+
+            maskRequired = (_highlighted && ((outline > 0 && outlineMaskMode != MaskMode.IgnoreMask) || (glow > 0 && glowMaskMode != MaskMode.IgnoreMask))) || seeThrough != SeeThroughMode.Never || (targetFX && targetFXAlignToGround);
+            usesSeeThrough = seeThroughIntensity > 0 && (seeThrough == SeeThroughMode.AlwaysWhenOccluded || (seeThrough == SeeThroughMode.WhenHighlighted && _highlighted));
+            // Resort materials if needed
+            if (usesSeeThrough && seeThroughChildrenSortingMode != SeeThroughSortingMode.Default && rms.Length > 0) {
+                if (seeThroughChildrenSortingMode == SeeThroughSortingMode.SortByMaterialsRenderQueue) {
+                    Array.Sort(rms, MaterialsRenderQueueComparer);
+                }
+                else {
+                    Array.Sort(rms, MaterialsRenderQueueInvertedComparer);
+                }
+            }
 
             Color seeThroughTintColor = this.seeThroughTintColor;
             seeThroughTintColor.a = this.seeThroughTintAlpha;
@@ -1830,11 +2492,16 @@ namespace HighlightPlus {
             if (outlineWidth < 0) {
                 outlineWidth = 0;
             }
+            if (padding < 0) {
+                padding = 0;
+            }
             if (outlineQuality == QualityLevel.Medium) {
                 outlineOffsetsMin = 4; outlineOffsetsMax = 7;
-            } else if (outlineQuality == QualityLevel.High) {
+            }
+            else if (outlineQuality == QualityLevel.High) {
                 outlineOffsetsMin = 0; outlineOffsetsMax = 7;
-            } else {
+            }
+            else {
                 outlineOffsetsMin = outlineOffsetsMax = 0;
             }
             if (glowWidth < 0) {
@@ -1842,9 +2509,11 @@ namespace HighlightPlus {
             }
             if (glowQuality == QualityLevel.Medium) {
                 glowOffsetsMin = 4; glowOffsetsMax = 7;
-            } else if (glowQuality == QualityLevel.High) {
+            }
+            else if (glowQuality == QualityLevel.High) {
                 glowOffsetsMin = 0; glowOffsetsMax = 7;
-            } else {
+            }
+            else {
                 glowOffsetsMin = glowOffsetsMax = 0;
             }
             if (targetFXTransitionDuration <= 0) {
@@ -1856,6 +2525,21 @@ namespace HighlightPlus {
             if (targetFXFadePower <= 0) {
                 targetFXFadePower = 0;
             }
+            if (iconFXTransitionDuration <= 0) {
+                iconFXTransitionDuration = 0.0001f;
+            }
+            if (iconFXAnimationAmount < 0) {
+                iconFXAnimationAmount = 0;
+            }
+            if (iconFXAnimationSpeed < 0) {
+                iconFXAnimationSpeed = 0;
+            }
+            if (iconFXStayDuration < 0) {
+                iconFXStayDuration = 0;
+            }
+            if (iconFXScale < 0) {
+                iconFXScale = 0;
+            }
             if (seeThroughDepthOffset < 0) {
                 seeThroughDepthOffset = 0;
             }
@@ -1865,23 +2549,37 @@ namespace HighlightPlus {
             if (seeThroughBorderWidth < 0) {
                 seeThroughBorderWidth = 0;
             }
+            if (outlineSharpness < 1f) {
+                outlineSharpness = 1f;
+            }
 
-            useSmoothGlow = glow > 0 && glowQuality == QualityLevel.Highest;
-            useSmoothOutline = outline > 0 && outlineQuality == QualityLevel.Highest;
+            shouldBakeSkinnedMesh = optimizeSkinnedMesh && ((outline > 0 && outlineQuality != QualityLevel.Highest) || (glow > 0 && glowQuality != QualityLevel.Highest));
+            useSmoothGlow = glow > 0 && glowWidth > 0 && glowQuality == QualityLevel.Highest;
+            useSmoothOutline = outline > 0 && outlineWidth > 0 && outlineQuality == QualityLevel.Highest;
             useSmoothBlend = useSmoothGlow || useSmoothOutline;
             if (useSmoothBlend) {
                 if (useSmoothGlow && useSmoothOutline) {
                     outlineVisibility = glowVisibility;
                 }
+                outlineEdgeThreshold = Mathf.Clamp01(outlineEdgeThreshold);
             }
             if (useSmoothGlow) {
                 fxMatComposeGlow.SetInt(ShaderParams.Cull, cullBackFaces ? (int)CullMode.Back : (int)CullMode.Off);
                 if (glowBlendMode == GlowBlendMode.Additive) {
                     fxMatComposeGlow.SetInt(ShaderParams.BlendSrc, (int)BlendMode.One);
                     fxMatComposeGlow.SetInt(ShaderParams.BlendDst, (int)BlendMode.One);
-                } else {
+                }
+                else {
                     fxMatComposeGlow.SetInt(ShaderParams.BlendSrc, (int)BlendMode.SrcAlpha);
                     fxMatComposeGlow.SetInt(ShaderParams.BlendDst, (int)BlendMode.OneMinusSrcAlpha);
+                }
+                fxMatComposeGlow.SetColor(ShaderParams.Debug, glowBlitDebug ? debugColor : blackColor);
+                fxMatComposeGlow.SetInt(ShaderParams.GlowStencilComp, glowMaskMode != MaskMode.Stencil ? (int)CompareFunction.Always : (int)CompareFunction.NotEqual);
+                if (glowMaskMode == MaskMode.StencilAndCutout) {
+                    fxMatComposeGlow.EnableKeyword(ShaderParams.SKW_MASK_CUTOUT);
+                }
+                else {
+                    fxMatComposeGlow.DisableKeyword(ShaderParams.SKW_MASK_CUTOUT);
                 }
                 fxMatBlurGlow.SetFloat(ShaderParams.BlurScale, glowWidth / glowDownsampling);
                 fxMatBlurGlow.SetFloat(ShaderParams.Speed, glowAnimationSpeed);
@@ -1889,7 +2587,56 @@ namespace HighlightPlus {
 
             if (useSmoothOutline) {
                 fxMatComposeOutline.SetInt(ShaderParams.Cull, cullBackFaces ? (int)CullMode.Back : (int)CullMode.Off);
-                fxMatBlurOutline.SetFloat(ShaderParams.BlurScale, outlineWidth / outlineDownsampling);
+                fxMatComposeOutline.SetColor(ShaderParams.Debug, outlineBlitDebug ? debugColor : blackColor);
+                fxMatComposeOutline.SetFloat(ShaderParams.OutlineSharpness, outlineSharpness);
+                if (outlineEdgeMode == OutlineEdgeMode.Exterior) {
+                    fxMatComposeOutline.DisableKeyword(ShaderParams.SKW_ALL_EDGES);
+                }
+                else {
+                    fxMatComposeOutline.EnableKeyword(ShaderParams.SKW_ALL_EDGES);
+                    outlineDownsampling = 1;
+                }
+                if (outlineEdgeMode != OutlineEdgeMode.Exterior || outlineMaskMode == MaskMode.IgnoreMask) {
+                    fxMatComposeOutline.SetInt(ShaderParams.OutlineStencilComp, (int)CompareFunction.Always);
+                }
+                else {
+                    fxMatComposeOutline.SetInt(ShaderParams.OutlineStencilComp, (int)CompareFunction.NotEqual);
+                }
+                if (outlineMaskMode == MaskMode.StencilAndCutout) {
+                    fxMatComposeOutline.EnableKeyword(ShaderParams.SKW_MASK_CUTOUT);
+                }
+                else {
+                    fxMatComposeOutline.DisableKeyword(ShaderParams.SKW_MASK_CUTOUT);
+                }
+                float edgeWidth = outlineWidth;
+                if (outlineEdgeMode == OutlineEdgeMode.Any) edgeWidth = Mathf.Clamp(edgeWidth, outlineBlurPasses / 5f, outlineBlurPasses);
+                fxMatBlurOutline.SetFloat(ShaderParams.BlurScale, edgeWidth / outlineDownsampling);
+                fxMatBlurOutline.SetFloat(ShaderParams.BlurScaleFirstHoriz, edgeWidth * 2f);
+            }
+            if (outlineColorStyle == ColorStyle.Gradient && outlineGradient != null) {
+                const int OUTLINE_GRADIENT_TEX_SIZE = 32;
+                bool requiresUpdate = false;
+                if (outlineGradientTex == null) {
+                    outlineGradientTex = new Texture2D(OUTLINE_GRADIENT_TEX_SIZE, 1, TextureFormat.RGBA32, mipChain: false, linear: true);
+                    outlineGradientTex.wrapMode = TextureWrapMode.Clamp;
+                    requiresUpdate = true;
+                }
+                if (outlineGradientColors == null || outlineGradientColors.Length != OUTLINE_GRADIENT_TEX_SIZE) {
+                    outlineGradientColors = new Color[OUTLINE_GRADIENT_TEX_SIZE];
+                    requiresUpdate = true;
+                }
+                for (int k = 0; k < OUTLINE_GRADIENT_TEX_SIZE; k++) {
+                    float t = (float)k / OUTLINE_GRADIENT_TEX_SIZE;
+                    Color color = outlineGradient.Evaluate(t);
+                    if (color != outlineGradientColors[k]) {
+                        outlineGradientColors[k] = color;
+                        requiresUpdate = true;
+                    }
+                }
+                if (requiresUpdate) {
+                    outlineGradientTex.SetPixels(outlineGradientColors);
+                    outlineGradientTex.Apply();
+                }
             }
 
             // Setup materials
@@ -1901,6 +2648,15 @@ namespace HighlightPlus {
                 }
                 fxMatTarget.mainTexture = targetFXTexture;
                 fxMatTarget.SetInt(ShaderParams.ZTest, GetZTestValue(targetFXVisibility));
+            }
+            // Icon
+            if (iconFX) {
+                if (iconFXMesh == null) {
+                    iconFXMesh = Resources.Load<Mesh>("HighlightPlus/IconMesh");
+                }
+                if (fxMatIcon == null) {
+                    fxMatIcon = new Material(Shader.Find("HighlightPlus/Geometry/IconFX"));
+                }
             }
 
             // Per object
@@ -1935,7 +2691,8 @@ namespace HighlightPlus {
                             matTextureOffset = mat.mainTextureOffset;
                             matTextureScale = mat.mainTextureScale;
                             hasTexture = true;
-                        } else if (mat.HasProperty(ShaderParams.BaseMap)) {
+                        }
+                        else if (mat.HasProperty(ShaderParams.BaseMap)) {
                             matTexture = mat.GetTexture(ShaderParams.BaseMap); // we don't use mainTexture because ShaderGraph doesn't inform that generic property correctly
                             hasTexture = true;
                             if (mat.HasProperty(ShaderParams.BaseMapST)) {
@@ -1961,49 +2718,72 @@ namespace HighlightPlus {
                                 if (useAlphaTest) {
                                     fxMat.SetFloat(ShaderParams.CutOff, alphaCutOff);
                                     fxMat.EnableKeyword(ShaderParams.SKW_ALPHACLIP);
-                                } else {
+                                }
+                                else {
                                     fxMat.DisableKeyword(ShaderParams.SKW_ALPHACLIP);
                                 }
                                 fxMat.SetInt(ShaderParams.Cull, cullBackFaces ? (int)CullMode.Back : (int)CullMode.Off);
+                                fxMat.SetFloat(ShaderParams.Padding, padding);
                             }
                         }
 
                         // Outline
                         if (rms[k].fxMatOutline != null && rms[k].fxMatOutline.Length > l) {
                             Material fxMat = rms[k].fxMatOutline[l];
-                            fxMat.SetFloat(ShaderParams.OutlineWidth, scaledOutlineWidth);
-                            fxMat.SetInt(ShaderParams.OutlineZTest, GetZTestValue(outlineVisibility));
-                            fxMat.SetInt(ShaderParams.Cull, cullBackFaces ? (int)CullMode.Back : (int)CullMode.Off);
-                            fxMat.SetFloat(ShaderParams.ConstantWidth, constantWidth ? 1.0f : 0);
-                            if (useAlphaTest) {
-                                fxMat.mainTexture = matTexture;
-                                fxMat.mainTextureOffset = matTextureOffset;
-                                fxMat.mainTextureScale = matTextureScale;
-                                fxMat.SetFloat(ShaderParams.CutOff, alphaCutOff);
-                                fxMat.EnableKeyword(ShaderParams.SKW_ALPHACLIP);
-                            } else {
-                                fxMat.DisableKeyword(ShaderParams.SKW_ALPHACLIP);
+                            if (fxMat != null) {
+                                fxMat.SetFloat(ShaderParams.OutlineWidth, scaledOutlineWidth);
+                                fxMat.SetInt(ShaderParams.OutlineZTest, GetZTestValue(outlineVisibility));
+                                fxMat.SetInt(ShaderParams.Cull, cullBackFaces ? (int)CullMode.Back : (int)CullMode.Off);
+                                fxMat.SetFloat(ShaderParams.ConstantWidth, constantWidth ? 1.0f : 0);
+                                fxMat.SetFloat(ShaderParams.MinimumWidth, minimumWidth);
+                                fxMat.SetInt(ShaderParams.OutlineStencilComp, outlineMaskMode == MaskMode.IgnoreMask ? (int)CompareFunction.Always : (int)CompareFunction.NotEqual);
+                                if (useAlphaTest) {
+                                    fxMat.mainTexture = matTexture;
+                                    fxMat.mainTextureOffset = matTextureOffset;
+                                    fxMat.mainTextureScale = matTextureScale;
+                                    fxMat.SetFloat(ShaderParams.CutOff, alphaCutOff);
+                                    fxMat.EnableKeyword(ShaderParams.SKW_ALPHACLIP);
+                                }
+                                else {
+                                    fxMat.DisableKeyword(ShaderParams.SKW_ALPHACLIP);
+                                }
+                                fxMat.DisableKeyword(ShaderParams.SKW_OUTLINE_GRADIENT_LS);
+                                fxMat.DisableKeyword(ShaderParams.SKW_OUTLINE_GRADIENT_WS);
+                                if (outlineColorStyle == ColorStyle.Gradient) {
+                                    fxMat.SetTexture(ShaderParams.OutlineGradientTex, outlineGradientTex);
+                                    fxMat.EnableKeyword(outlineGradientInLocalSpace ? ShaderParams.SKW_OUTLINE_GRADIENT_LS : ShaderParams.SKW_OUTLINE_GRADIENT_WS);
+                                }
                             }
                         }
 
                         // Glow
                         if (rms[k].fxMatGlow != null && rms[k].fxMatGlow.Length > l) {
                             Material fxMat = rms[k].fxMatGlow[l];
-                            fxMat.SetVector(ShaderParams.Glow2, new Vector4(outline > 0 ? outlineWidth / 100f : 0, glowAnimationSpeed, glowDithering ? 0 : 1));
-                            fxMat.SetInt(ShaderParams.GlowZTest, GetZTestValue(glowVisibility));
-                            fxMat.SetInt(ShaderParams.Cull, cullBackFaces ? (int)CullMode.Back : (int)CullMode.Off);
-                            fxMat.SetFloat(ShaderParams.ConstantWidth, constantWidth ? 1.0f : 0);
-                            fxMat.SetInt(ShaderParams.GlowStencilOp, glowBlendPasses ? (int)StencilOp.Keep : (int)StencilOp.Replace);
-                            fxMat.SetInt(ShaderParams.GlowStencilComp, glowIgnoreMask ? (int)CompareFunction.Always : (int)CompareFunction.NotEqual);
+                            if (fxMat != null) {
+                                fxMat.SetVector(ShaderParams.Glow2, new Vector4(outline > 0 ? outlineWidth / 100f : 0, glowAnimationSpeed, glowDithering));
+                                if (glowDitheringStyle == GlowDitheringStyle.Noise) {
+                                    fxMat.EnableKeyword(ShaderParams.SKW_DITHER_BLUENOISE);
+                                }
+                                else {
+                                    fxMat.DisableKeyword(ShaderParams.SKW_DITHER_BLUENOISE);
+                                }
+                                fxMat.SetInt(ShaderParams.GlowZTest, GetZTestValue(glowVisibility));
+                                fxMat.SetInt(ShaderParams.Cull, cullBackFaces ? (int)CullMode.Back : (int)CullMode.Off);
+                                fxMat.SetFloat(ShaderParams.ConstantWidth, constantWidth ? 1.0f : 0);
+                                fxMat.SetFloat(ShaderParams.MinimumWidth, minimumWidth);
+                                fxMat.SetInt(ShaderParams.GlowStencilOp, glowBlendPasses ? (int)StencilOp.Keep : (int)StencilOp.Replace);
+                                fxMat.SetInt(ShaderParams.GlowStencilComp, glowMaskMode == MaskMode.IgnoreMask ? (int)CompareFunction.Always : (int)CompareFunction.NotEqual);
 
-                            if (useAlphaTest) {
-                                fxMat.mainTexture = matTexture;
-                                fxMat.mainTextureOffset = matTextureOffset;
-                                fxMat.mainTextureScale = matTextureScale;
-                                fxMat.SetFloat(ShaderParams.CutOff, alphaCutOff);
-                                fxMat.EnableKeyword(ShaderParams.SKW_ALPHACLIP);
-                            } else {
-                                fxMat.DisableKeyword(ShaderParams.SKW_ALPHACLIP);
+                                if (useAlphaTest) {
+                                    fxMat.mainTexture = matTexture;
+                                    fxMat.mainTextureOffset = matTextureOffset;
+                                    fxMat.mainTextureScale = matTextureScale;
+                                    fxMat.SetFloat(ShaderParams.CutOff, alphaCutOff);
+                                    fxMat.EnableKeyword(ShaderParams.SKW_ALPHACLIP);
+                                }
+                                else {
+                                    fxMat.DisableKeyword(ShaderParams.SKW_ALPHACLIP);
+                                }
                             }
                         }
 
@@ -2019,7 +2799,8 @@ namespace HighlightPlus {
                                     fxMat.SetInt(ShaderParams.SeeThroughStencilRef, 1);
                                     fxMat.SetInt(ShaderParams.SeeThroughStencilComp, (int)CompareFunction.Equal);
                                     fxMat.SetInt(ShaderParams.SeeThroughStencilPassOp, (int)StencilOp.Zero);
-                                } else {
+                                }
+                                else {
                                     fxMat.SetInt(ShaderParams.SeeThroughStencilRef, 2);
                                     fxMat.SetInt(ShaderParams.SeeThroughStencilComp, (int)CompareFunction.Greater);
                                     fxMat.SetInt(ShaderParams.SeeThroughStencilPassOp, (int)StencilOp.Replace);
@@ -2032,21 +2813,44 @@ namespace HighlightPlus {
                                 if (useAlphaTest) {
                                     fxMat.SetFloat(ShaderParams.CutOff, alphaCutOff);
                                     fxMat.EnableKeyword(ShaderParams.SKW_ALPHACLIP);
-                                } else {
+                                }
+                                else {
                                     fxMat.DisableKeyword(ShaderParams.SKW_ALPHACLIP);
                                 }
                                 if (seeThroughDepthOffset > 0 || seeThroughMaxDepth > 0) {
                                     fxMat.SetFloat(ShaderParams.SeeThroughDepthOffset, seeThroughDepthOffset > 0 ? seeThroughDepthOffset : -1);
                                     fxMat.SetFloat(ShaderParams.SeeThroughMaxDepth, seeThroughMaxDepth > 0 ? seeThroughMaxDepth : 999999);
                                     fxMat.EnableKeyword(ShaderParams.SKW_DEPTH_OFFSET);
-                                } else {
+                                }
+                                else {
                                     fxMat.DisableKeyword(ShaderParams.SKW_DEPTH_OFFSET);
                                 }
                                 if (seeThroughBorderOnly) {
                                     fxMat.EnableKeyword(ShaderParams.SKW_SEETHROUGH_ONLY_BORDER);
-                                } else {
+                                }
+                                else {
                                     fxMat.DisableKeyword(ShaderParams.SKW_SEETHROUGH_ONLY_BORDER);
                                 }
+
+                                fxMat.DisableKeyword(ShaderParams.SKW_TEXTURE_TRIPLANAR);
+                                fxMat.DisableKeyword(ShaderParams.SKW_TEXTURE_OBJECTSPACE);
+                                fxMat.DisableKeyword(ShaderParams.SKW_TEXTURE_SCREENSPACE);
+                                if (seeThroughTexture != null) {
+                                    fxMat.SetTexture(ShaderParams.SeeThroughTexture, seeThroughTexture);
+                                    fxMat.SetFloat(ShaderParams.SeeThroughTextureScale, seeThroughTextureScale);
+                                    switch (seeThroughTextureUVSpace) {
+                                        case TextureUVSpace.ScreenSpace:
+                                            fxMat.EnableKeyword(ShaderParams.SKW_TEXTURE_SCREENSPACE);
+                                            break;
+                                        case TextureUVSpace.ObjectSpace:
+                                            fxMat.EnableKeyword(ShaderParams.SKW_TEXTURE_OBJECTSPACE);
+                                            break;
+                                        default:
+                                            fxMat.EnableKeyword(ShaderParams.SKW_TEXTURE_TRIPLANAR);
+                                            break;
+                                    }
+                                }
+
                             }
                         }
 
@@ -2061,7 +2865,8 @@ namespace HighlightPlus {
                                     fxMat.SetInt(ShaderParams.SeeThroughStencilRef, 1);
                                     fxMat.SetInt(ShaderParams.SeeThroughStencilComp, (int)CompareFunction.Equal);
                                     fxMat.SetInt(ShaderParams.SeeThroughStencilPassOp, (int)StencilOp.Zero);
-                                } else {
+                                }
+                                else {
                                     fxMat.SetInt(ShaderParams.SeeThroughStencilRef, 2);
                                     fxMat.SetInt(ShaderParams.SeeThroughStencilComp, (int)CompareFunction.Greater);
                                     fxMat.SetInt(ShaderParams.SeeThroughStencilPassOp, (int)StencilOp.Keep);
@@ -2074,14 +2879,16 @@ namespace HighlightPlus {
                                 if (useAlphaTest) {
                                     fxMat.SetFloat(ShaderParams.CutOff, alphaCutOff);
                                     fxMat.EnableKeyword(ShaderParams.SKW_ALPHACLIP);
-                                } else {
+                                }
+                                else {
                                     fxMat.DisableKeyword(ShaderParams.SKW_ALPHACLIP);
                                 }
                                 if (seeThroughDepthOffset > 0 || seeThroughMaxDepth > 0) {
                                     fxMat.SetFloat(ShaderParams.SeeThroughDepthOffset, seeThroughDepthOffset > 0 ? seeThroughDepthOffset : -1);
                                     fxMat.SetFloat(ShaderParams.SeeThroughMaxDepth, seeThroughMaxDepth > 0 ? seeThroughMaxDepth : 999999);
                                     fxMat.EnableKeyword(ShaderParams.SKW_DEPTH_OFFSET);
-                                } else {
+                                }
+                                else {
                                     fxMat.DisableKeyword(ShaderParams.SKW_DEPTH_OFFSET);
                                 }
                             }
@@ -2100,16 +2907,31 @@ namespace HighlightPlus {
                                     fxMat.SetColor(ShaderParams.OverlayBackColor, mat.GetColor(ShaderParams.Color));
                                 }
                                 fxMat.SetInt(ShaderParams.Cull, cullBackFaces ? (int)CullMode.Back : (int)CullMode.Off);
+                                fxMat.SetInt(ShaderParams.OverlayZTest, GetZTestValue(overlayVisibility));
+                                fxMat.DisableKeyword(ShaderParams.SKW_TEXTURE_TRIPLANAR);
+                                fxMat.DisableKeyword(ShaderParams.SKW_TEXTURE_OBJECTSPACE);
+                                fxMat.DisableKeyword(ShaderParams.SKW_TEXTURE_SCREENSPACE);
                                 if (overlayTexture != null) {
                                     fxMat.SetTexture(ShaderParams.OverlayTexture, overlayTexture);
-                                    fxMat.EnableKeyword(ShaderParams.SKW_USES_OVERLAY_TEXTURE);
-                                } else {
-                                    fxMat.DisableKeyword(ShaderParams.SKW_USES_OVERLAY_TEXTURE);
+                                    fxMat.SetVector(ShaderParams.OverlayTextureScrolling, overlayTextureScrolling);
+                                    switch (overlayTextureUVSpace) {
+                                        case TextureUVSpace.ScreenSpace:
+                                            fxMat.EnableKeyword(ShaderParams.SKW_TEXTURE_SCREENSPACE);
+                                            break;
+                                        case TextureUVSpace.ObjectSpace:
+                                            fxMat.EnableKeyword(ShaderParams.SKW_TEXTURE_OBJECTSPACE);
+                                            break;
+                                        default:
+                                            fxMat.EnableKeyword(ShaderParams.SKW_TEXTURE_TRIPLANAR);
+                                            break;
+                                    }
                                 }
+
                                 if (useAlphaTest) {
                                     fxMat.SetFloat(ShaderParams.CutOff, alphaCutOff);
                                     fxMat.EnableKeyword(ShaderParams.SKW_ALPHACLIP);
-                                } else {
+                                }
+                                else {
                                     fxMat.DisableKeyword(ShaderParams.SKW_ALPHACLIP);
                                 }
                             }
@@ -2127,10 +2949,12 @@ namespace HighlightPlus {
                                 fxMat.SetFloat(ShaderParams.InnerGlowWidth, innerGlowWidth);
                                 fxMat.SetInt(ShaderParams.InnerGlowZTest, GetZTestValue(innerGlowVisibility));
                                 fxMat.SetInt(ShaderParams.Cull, cullBackFaces ? (int)CullMode.Back : (int)CullMode.Off);
+                                fxMat.SetInt(ShaderParams.InnerGlowBlendMode, innerGlowBlendMode == InnerGlowBlendMode.Additive ? 1 : 10);
                                 if (useAlphaTest) {
                                     fxMat.SetFloat(ShaderParams.CutOff, alphaCutOff);
                                     fxMat.EnableKeyword(ShaderParams.SKW_ALPHACLIP);
-                                } else {
+                                }
+                                else {
                                     fxMat.DisableKeyword(ShaderParams.SKW_ALPHACLIP);
                                 }
                             }
@@ -2142,23 +2966,40 @@ namespace HighlightPlus {
                             if (fxMat != null) {
                                 fxMat.color = glowHQColor;
                                 fxMat.SetInt(ShaderParams.Cull, cullBackFaces ? (int)CullMode.Back : (int)CullMode.Off);
+                                fxMat.SetFloat(ShaderParams.Padding, padding);
+                                fxMat.SetFloat(ShaderParams.OutlineEdgeThreshold, outlineEdgeThreshold);
                                 //if (hasTexture) {
                                 fxMat.mainTexture = matTexture;
                                 fxMat.mainTextureOffset = matTextureOffset;
                                 fxMat.mainTextureScale = matTextureScale;
                                 //}
                                 //                                if (!Application.isMobilePlatform) { // TODO: currently this does not work with URP on Android
+
                                 if ((glow > 0 && glowQuality == QualityLevel.Highest && glowVisibility == Visibility.Normal) || (outline > 0 && outlineQuality == QualityLevel.Highest && outlineVisibility == Visibility.Normal)) {
+                                    fxMat.DisableKeyword(ShaderParams.SKW_DEPTHCLIP_INV);
                                     fxMat.EnableKeyword(ShaderParams.SKW_DEPTHCLIP);
-                                } else {
+                                }
+                                else if ((glow > 0 && glowQuality == QualityLevel.Highest && glowVisibility == Visibility.OnlyWhenOccluded) || (outline > 0 && outlineQuality == QualityLevel.Highest && outlineVisibility == Visibility.OnlyWhenOccluded)) {
                                     fxMat.DisableKeyword(ShaderParams.SKW_DEPTHCLIP);
+                                    fxMat.EnableKeyword(ShaderParams.SKW_DEPTHCLIP_INV);
+                                }
+                                else {
+                                    fxMat.DisableKeyword(ShaderParams.SKW_DEPTHCLIP);
+                                    fxMat.DisableKeyword(ShaderParams.SKW_DEPTHCLIP_INV);
                                 }
                                 //}
                                 if (useAlphaTest) {
                                     fxMat.SetFloat(ShaderParams.CutOff, alphaCutOff);
                                     fxMat.EnableKeyword(ShaderParams.SKW_ALPHACLIP);
-                                } else {
+                                }
+                                else {
                                     fxMat.DisableKeyword(ShaderParams.SKW_ALPHACLIP);
+                                }
+                                if (outlineEdgeMode == OutlineEdgeMode.Any) {
+                                    fxMat.EnableKeyword(ShaderParams.SKW_ALL_EDGES);
+                                }
+                                else {
+                                    fxMat.DisableKeyword(ShaderParams.SKW_ALL_EDGES);
                                 }
                             }
                         }
@@ -2167,7 +3008,23 @@ namespace HighlightPlus {
             }
         }
 
-        float ComputeCameraDistanceFade(Vector3 position, Transform cameraTransform) {
+        int MaterialsRenderQueueComparer (ModelMaterials m1, ModelMaterials m2) {
+            Material mat1 = m1.renderer != null ? m1.renderer.sharedMaterial : null;
+            Material mat2 = m2.renderer != null ? m2.renderer.sharedMaterial : null;
+            int mq1 = mat1 != null ? mat1.renderQueue : 0;
+            int mq2 = mat2 != null ? mat2.renderQueue : 0;
+            return mq1.CompareTo(mq2);
+        }
+
+        int MaterialsRenderQueueInvertedComparer (ModelMaterials m1, ModelMaterials m2) {
+            Material mat1 = m1.renderer != null ? m1.renderer.sharedMaterial : null;
+            Material mat2 = m2.renderer != null ? m2.renderer.sharedMaterial : null;
+            int mq1 = mat1 != null ? mat1.renderQueue : 0;
+            int mq2 = mat2 != null ? mat2.renderQueue : 0;
+            return mq2.CompareTo(mq1);
+        }
+
+        float ComputeCameraDistanceFade (Vector3 position, Transform cameraTransform) {
             Vector3 heading = position - cameraTransform.position;
             float distance = Vector3.Dot(heading, cameraTransform.forward);
             if (distance < cameraDistanceFadeNear) {
@@ -2179,7 +3036,7 @@ namespace HighlightPlus {
             return 1f;
         }
 
-        int GetZTestValue(Visibility param) {
+        int GetZTestValue (Visibility param) {
             switch (param) {
                 case Visibility.AlwaysOnTop:
                     return (int)CompareFunction.Always;
@@ -2190,7 +3047,7 @@ namespace HighlightPlus {
             }
         }
 
-        void BuildQuad() {
+        void BuildQuad () {
             quadMesh = new Mesh();
 
             // Setup vertices
@@ -2227,7 +3084,7 @@ namespace HighlightPlus {
             quadMesh.RecalculateBounds();
         }
 
-        void BuildCube() {
+        void BuildCube () {
             cubeMesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
         }
 
@@ -2235,7 +3092,7 @@ namespace HighlightPlus {
         /// <summary>
         /// Returns true if a given transform is included in this effect
         /// </summary>
-        public bool Includes(Transform transform) {
+        public bool Includes (Transform transform) {
             for (int k = 0; k < rmsCount; k++) {
                 if (rms[k].transform == transform) return true;
             }
@@ -2245,7 +3102,7 @@ namespace HighlightPlus {
         /// <summary>
         /// Updates profile glow color
         /// </summary>
-        public void SetGlowColor(Color color) {
+        public void SetGlowColor (Color color) {
             if (glowPasses != null) {
                 for (int k = 0; k < glowPasses.Length; k++) {
                     glowPasses[k].color = color;
@@ -2263,13 +3120,20 @@ namespace HighlightPlus {
         static Vector3[] newNormals;
         static int[] matches;
         static readonly Dictionary<Vector3, int> vv = new Dictionary<Vector3, int>();
+        static readonly List<Material> rendererSharedMaterials = new List<Material>();
+
+        // cached meshes
         static readonly Dictionary<int, Mesh> smoothMeshes = new Dictionary<int, Mesh>();
         static readonly Dictionary<int, Mesh> reorientedMeshes = new Dictionary<int, Mesh>();
         static readonly Dictionary<int, Mesh> combinedMeshes = new Dictionary<int, Mesh>();
-        static readonly List<Material> rendererSharedMaterials = new List<Material>();
         int combinedMeshesHashId;
 
-        void AverageNormals(int objIndex) {
+        // annotate usage count of the instanced meshes due to normals or combine mesh option
+        // when highlighte effect is destroyed and the usage count is zero, we destroy the cached mesh
+        static readonly Dictionary<Mesh, int> sharedMeshUsage = new Dictionary<Mesh, int>();
+        readonly List<Mesh> instancedMeshes = new List<Mesh>();
+
+        void AverageNormals (int objIndex) {
             if (rms == null || objIndex >= rms.Length) return;
             Mesh mesh = rms[objIndex].mesh;
 
@@ -2279,7 +3143,8 @@ namespace HighlightPlus {
                 if (!mesh.isReadable) return;
                 if (normals == null) {
                     normals = new List<Vector3>();
-                } else {
+                }
+                else {
                     normals.Clear();
                 }
                 mesh.GetNormals(normals);
@@ -2288,7 +3153,8 @@ namespace HighlightPlus {
                     return;
                 if (vertices == null) {
                     vertices = new List<Vector3>();
-                } else {
+                }
+                else {
                     vertices.Clear();
                 }
                 mesh.GetVertices(vertices);
@@ -2298,7 +3164,8 @@ namespace HighlightPlus {
                 }
                 if (newNormals == null || newNormals.Length < vertexCount) {
                     newNormals = new Vector3[vertexCount];
-                } else {
+                }
+                else {
                     Vector3 zero = Vector3.zero;
                     for (int k = 0; k < vertexCount; k++) {
                         newNormals[k] = zero;
@@ -2310,9 +3177,8 @@ namespace HighlightPlus {
                 // Locate overlapping vertices
                 vv.Clear();
                 for (int k = 0; k < vertexCount; k++) {
-                    int i;
                     Vector3 v = vertices[k];
-                    if (!vv.TryGetValue(v, out i)) {
+                    if (!vv.TryGetValue(v, out int i)) {
                         vv[v] = i = k;
                     }
                     matches[k] = i;
@@ -2330,12 +3196,13 @@ namespace HighlightPlus {
                 newMesh = Instantiate(mesh);
                 newMesh.SetNormals(normals);
                 smoothMeshes[hashCode] = newMesh;
+                IncrementeMeshUsage(newMesh);
             }
             rms[objIndex].mesh = newMesh;
         }
 
 
-        void ReorientNormals(int objIndex) {
+        void ReorientNormals (int objIndex) {
             if (rms == null || objIndex >= rms.Length) return;
             Mesh mesh = rms[objIndex].mesh;
 
@@ -2345,12 +3212,14 @@ namespace HighlightPlus {
                 if (!mesh.isReadable) return;
                 if (normals == null) {
                     normals = new List<Vector3>();
-                } else {
+                }
+                else {
                     normals.Clear();
                 }
                 if (vertices == null) {
                     vertices = new List<Vector3>();
-                } else {
+                }
+                else {
                     vertices.Clear();
                 }
                 mesh.GetVertices(vertices);
@@ -2362,7 +3231,7 @@ namespace HighlightPlus {
                     mid += vertices[k];
                 }
                 mid /= vertexCount;
-                // Reorient normals
+                // Average normals
                 for (int k = 0; k < vertexCount; k++) {
                     normals.Add((vertices[k] - mid).normalized);
                 }
@@ -2370,12 +3239,16 @@ namespace HighlightPlus {
                 newMesh = Instantiate(mesh);
                 newMesh.SetNormals(normals);
                 reorientedMeshes[hashCode] = newMesh;
+                IncrementeMeshUsage(newMesh);
             }
             rms[objIndex].mesh = newMesh;
         }
 
         const int MAX_VERTEX_COUNT = 65535;
-        void CombineMeshes() {
+        void CombineMeshes () {
+
+            if (rmsCount <= 1) return;
+
             // Combine meshes of group into the first mesh in rms
             if (combineInstances == null || combineInstances.Length != rmsCount) {
                 combineInstances = new CombineInstance[rmsCount];
@@ -2384,44 +3257,104 @@ namespace HighlightPlus {
             int count = 0;
             combinedMeshesHashId = 0;
             int vertexCount = 0;
-            Matrix4x4 im = matrix4x4Identity;
+            Matrix4x4 im = Matrix4x4.identity;
             for (int k = 0; k < rmsCount; k++) {
                 combineInstances[k].mesh = null;
-                if (!rms[k].isSkinnedMesh) {
-                    Mesh mesh = rms[k].mesh;
-                    if (mesh != null && mesh.isReadable) {
-                        if (vertexCount + mesh.vertexCount > MAX_VERTEX_COUNT) continue;
 
-                        combineInstances[k].mesh = mesh;
-                        int instanceId = rms[k].renderer.gameObject.GetInstanceID();
-                        if (first < 0) {
-                            first = k;
-                            combinedMeshesHashId = instanceId;
-                            im = rms[k].transform.worldToLocalMatrix;
-                        } else {
-                            combinedMeshesHashId ^= instanceId;
-                            rms[k].mesh = null;
-                        }
-                        combineInstances[k].transform = im * rms[k].transform.localToWorldMatrix;
-                        count++;
-                    }
+                if (rms[k].isSkinnedMesh) continue;
+
+                Mesh mesh = rms[k].mesh;
+                if (mesh == null || !mesh.isReadable) continue;
+
+                vertexCount += mesh.vertexCount;
+                combineInstances[count].mesh = mesh;
+                int instanceId = rms[k].renderer.gameObject.GetInstanceID();
+                if (first < 0) {
+                    first = k;
+                    combinedMeshesHashId = instanceId;
+                    im = rms[k].transform.worldToLocalMatrix;
                 }
+                else {
+                    combinedMeshesHashId ^= instanceId;
+                    rms[k].mesh = null;
+                }
+                combineInstances[count].transform = im * rms[k].transform.localToWorldMatrix;
+                count++;
+
             }
             if (count < 2) return;
 
-            Mesh combinedMesh;
-            if (!combinedMeshes.TryGetValue(combinedMeshesHashId, out combinedMesh) || combinedMesh == null) {
+            if (count != rmsCount) {
+                Array.Resize(ref combineInstances, count);
+            }
+
+            if (!combinedMeshes.TryGetValue(combinedMeshesHashId, out Mesh combinedMesh) || combinedMesh == null) {
                 combinedMesh = new Mesh();
+                if (vertexCount > MAX_VERTEX_COUNT) {
+                    combinedMesh.indexFormat = IndexFormat.UInt32;
+                }
                 combinedMesh.CombineMeshes(combineInstances, true, true);
                 combinedMeshes[combinedMeshesHashId] = combinedMesh;
+                IncrementeMeshUsage(combinedMesh);
             }
             rms[first].mesh = combinedMesh;
             rms[first].isCombined = true;
         }
 
+
+        public string ValidateCombineMeshes() {
+            if (rms == null) return "No objects to combine.";
+            foreach (var rm in rms) {
+                if (!rm.isSkinnedMesh && rm.mesh != null && !rm.mesh.isReadable) return $"The mesh of object {rm.renderer.name} is not readable and can't be combined (check mesh's import settings).";
+            }
+            return null;
+        }
+
+
+        void IncrementeMeshUsage (Mesh mesh) {
+            int usageCount;
+            sharedMeshUsage.TryGetValue(mesh, out usageCount);
+            usageCount++;
+            sharedMeshUsage[mesh] = usageCount;
+            instancedMeshes.Add(mesh);
+        }
+
+        /// <summary>
+        /// Destroys any cached mesh
+        /// </summary>
+        public static void ClearMeshCache () {
+            foreach (Mesh mesh in combinedMeshes.Values) {
+                if (mesh != null) DestroyImmediate(mesh);
+            }
+            foreach (Mesh mesh in smoothMeshes.Values) {
+                if (mesh != null) DestroyImmediate(mesh);
+            }
+            foreach (Mesh mesh in reorientedMeshes.Values) {
+                if (mesh != null) DestroyImmediate(mesh);
+            }
+        }
+
+        /// <summary>
+        /// Clears cached mesh only for the highlighted object
+        /// </summary>
+        void RefreshCachedMeshes () {
+            if (combinedMeshes.TryGetValue(combinedMeshesHashId, out Mesh combinedMesh)) {
+                DestroyImmediate(combinedMesh);
+                combinedMeshes.Remove(combinedMeshesHashId);
+            }
+            if (rms == null) return;
+            for (int k = 0; k < rms.Length; k++) {
+                Mesh mesh = rms[k].mesh;
+                if (mesh != null) {
+                    if (smoothMeshes.ContainsValue(mesh) || reorientedMeshes.ContainsValue(mesh)) {
+                        DestroyImmediate(mesh);
+                    }
+                }
+
+            }
+        }
         #endregion
 
     }
 }
-
 

@@ -7,6 +7,8 @@
 	{
 		Tags { "RenderType"="Opaque" }
 		ColorMask 0
+		Name "Write Depth"
+
 		Pass
 		{
 			CGPROGRAM

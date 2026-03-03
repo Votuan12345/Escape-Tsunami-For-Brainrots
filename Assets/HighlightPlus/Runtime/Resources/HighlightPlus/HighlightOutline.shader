@@ -1,12 +1,15 @@
-﻿Shader "HighlightPlus/Geometry/Outline" {
+Shader "HighlightPlus/Geometry/Outline" {
 Properties {
     _MainTex ("Texture", Any) = "white" {}
     _OutlineWidth ("Outline Offset", Float) = 0.01
+    _OutlineGradientTex("Outline Gradient Tex", 2D) = "white" {}
     _Color ("Color", Color) = (1,1,1) // not used; dummy property to avoid inspector warning "material has no _Color property"
     _Cull ("Cull Mode", Int) = 2
     _ConstantWidth ("Constant Width", Float) = 1
+    _MinimumWidth("Minimum Width", Float) = 0
 	_OutlineZTest("ZTest", Int) = 4
     _CutOff("CutOff", Float ) = 0.5
+    _OutlineStencilComp ("Stencil Comp", Int) = 6
 }
     SubShader
     {
@@ -17,7 +20,7 @@ Properties {
             Name "Outline"
             Stencil {
                 Ref 2
-                Comp NotEqual
+                Comp [_OutlineStencilComp]
                 Pass replace 
                 ReadMask 2
                 WriteMask 2
@@ -33,6 +36,7 @@ Properties {
             #pragma fragment frag
             #pragma multi_compile_instancing
             #pragma multi_compile_local _ HP_ALPHACLIP
+            #pragma multi_compile_local _ HP_OUTLINE_GRADIENT_WS HP_OUTLINE_GRADIENT_LS
             #include "UnityCG.cginc"
             #include "CustomVertexTransform.cginc"
 
@@ -48,17 +52,22 @@ Properties {
             {
                 float4 pos : SV_POSITION;
                 float2 uv  : TEXCOORD0;
+                fixed yt : TEXCOORD1;
 		        UNITY_VERTEX_OUTPUT_STEREO
             };
 
             fixed4 _OutlineColor;
+            sampler2D _OutlineGradientTex;
+
             float _OutlineWidth;
-            float _ConstantWidth;
+            float _ConstantWidth, _MinimumWidth;
 	        fixed _CutOff;
-            sampler _MainTex;
+            sampler2D _MainTex;
       		float4 _MainTex_ST;
 			float4 _MainTex_TexelSize;
 
+            fixed2 _OutlineVertexData;
+	    
             UNITY_INSTANCING_BUFFER_START(Props)
                 UNITY_DEFINE_INSTANCED_PROP(float4, _OutlineDirection)
             UNITY_INSTANCING_BUFFER_END(Props)
@@ -70,14 +79,23 @@ Properties {
 				UNITY_SETUP_INSTANCE_ID(v);
 				UNITY_INITIALIZE_OUTPUT(v2f, o);
 				UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
+
+                #if HP_OUTLINE_GRADIENT_WS
+                    float posy = mul(unity_ObjectToWorld, v.vertex).y;
+                    o.yt = saturate( (posy - _OutlineVertexData.x) / _OutlineVertexData.y);
+                #else
+                    o.yt = saturate( (v.vertex.y - _OutlineVertexData.x) / _OutlineVertexData.y);
+                #endif
                 o.pos = ComputeVertexPosition(v.vertex);
 				float3 norm   = mul ((float3x3)UNITY_MATRIX_IT_MV, v.normal);
                 float2 offset = any(norm.xy)!=0 ? TransformViewToProjection(normalize(norm.xy)) : 0.0.xx;
 				float z = lerp(UNITY_Z_0_FAR_FROM_CLIPSPACE(o.pos.z), 2.0, UNITY_MATRIX_P[3][3]);
-                z = _ConstantWidth * (z - 2.0) + 2.0;
+                float minWidth = lerp(2, z, _MinimumWidth);
+                z = lerp(minWidth, z, _ConstantWidth);
+
                 float4 outlineDirection =  UNITY_ACCESS_INSTANCED_PROP(Props, _OutlineDirection); 
                 #if defined(UNITY_STEREO_INSTANCING_ENABLED) || defined(UNITY_STEREO_MULTIVIEW_ENABLED) || defined(SINGLE_PASS_STEREO)
-                outlineDirection.x *= 2.0;
+                    outlineDirection.x *= 2.0;
                 #endif
 				o.pos.xy += offset * z * _OutlineWidth + outlineDirection.xy * z;
 				o.uv = TRANSFORM_TEX (v.uv, _MainTex);
@@ -90,7 +108,13 @@ Properties {
             	    fixed4 col = tex2D(_MainTex, i.uv);
             	    clip(col.a - _CutOff);
             	#endif
-  		      	return _OutlineColor;
+                #if HP_OUTLINE_GRADIENT_WS || HP_OUTLINE_GRADIENT_LS
+                    half4 color = tex2D(_OutlineGradientTex, float2(i.yt, 0));
+                    color.a *= _OutlineColor.a;
+                #else
+                    half4 color = _OutlineColor;
+                #endif
+                return color;
             }
             ENDCG
         }
@@ -112,6 +136,7 @@ Properties {
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile_instancing
             #include "UnityCG.cginc"
             #include "CustomVertexTransform.cginc"
 
@@ -130,8 +155,11 @@ Properties {
 
             fixed4 _OutlineColor;
             float _OutlineWidth;
-            float2 _OutlineDirection;
             float _ConstantWidth;
+
+            UNITY_INSTANCING_BUFFER_START(Props)
+                UNITY_DEFINE_INSTANCED_PROP(float4, _OutlineDirection)
+            UNITY_INSTANCING_BUFFER_END(Props)            
             
             v2f vert (appdata v)
             {
@@ -144,7 +172,12 @@ Properties {
                 float2 offset = any(norm.xy)!=0 ? TransformViewToProjection(normalize(norm.xy)) : 0.0.xx;
 				float z = lerp(UNITY_Z_0_FAR_FROM_CLIPSPACE(o.pos.z), 2.0, UNITY_MATRIX_P[3][3]);
                 z = _ConstantWidth * (z - 2.0) + 2.0;
-				o.pos.xy += offset * z * _OutlineWidth + _OutlineDirection * z;
+                float4 outlineDirection =  UNITY_ACCESS_INSTANCED_PROP(Props, _OutlineDirection); 
+                #if defined(UNITY_STEREO_INSTANCING_ENABLED) || defined(UNITY_STEREO_MULTIVIEW_ENABLED) || defined(SINGLE_PASS_STEREO)
+                    outlineDirection.x *= 2.0;
+                #endif
+
+				o.pos.xy += offset * z * _OutlineWidth + outlineDirection.xy * z;
                 return o;
             }
             

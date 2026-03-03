@@ -10,14 +10,16 @@ namespace HighlightPlus {
 
         static readonly List<HighlightSeeThroughOccluder> occluders = new List<HighlightSeeThroughOccluder>();
         static readonly Dictionary<Camera, int> occludersFrameCount = new Dictionary<Camera, int>();
-        static Material fxMatOccluder;
+        static Material fxMatSeeThroughOccluder, fxMatDepthWrite;
         static RaycastHit[] hits;
-        static Collider[] colliders;
 
         /// <summary>
         /// True if the see-through is cancelled by an occluder using raycast method
         /// </summary>
         public bool IsSeeThroughOccluded(Camera cam) {
+
+            if (rms == null) return false;
+
             // Compute bounds
             Bounds bounds = new Bounds();
             for (int r = 0; r < rms.Length; r++) {
@@ -75,7 +77,7 @@ namespace HighlightPlus {
             for (int k = 0; k < occludersCount; k++) {
                 HighlightSeeThroughOccluder occluder = occluders[k];
                 if (occluder == null || !occluder.isActiveAndEnabled) continue;
-                if (occluder.detectionMethod == DetectionMethod.RayCast) {
+                if (occluder.mode == OccluderMode.BlocksSeeThrough && occluder.detectionMethod == DetectionMethod.RayCast) {
                     useRayCastCheck = true;
                     break;
                 }
@@ -91,23 +93,28 @@ namespace HighlightPlus {
             if (currentFrameCount == lastFrameCount) return true;
             occludersFrameCount[cam] = currentFrameCount;
 
-            if (fxMatOccluder == null) {
-                InitMaterial(ref fxMatOccluder, "HighlightPlus/Geometry/SeeThroughOccluder");
-                if (fxMatOccluder == null) return true;
+            if (fxMatSeeThroughOccluder == null) {
+                InitMaterial(ref fxMatSeeThroughOccluder, "HighlightPlus/Geometry/SeeThroughOccluder");
+                if (fxMatSeeThroughOccluder == null) return true;
+            }
+            if (fxMatDepthWrite == null) {
+                InitMaterial(ref fxMatDepthWrite, "HighlightPlus/Geometry/JustDepth");
+                if (fxMatDepthWrite == null) return true;
             }
 
             for (int k = 0; k < occludersCount; k++) {
                 HighlightSeeThroughOccluder occluder = occluders[k];
                 if (occluder == null || !occluder.isActiveAndEnabled) continue;
                 if (occluder.detectionMethod == DetectionMethod.Stencil) {
-                    if (occluder.meshData == null || occluder.meshData.Length == 0) continue;
+                    if (occluder.meshData == null) continue;
+                    int meshDataLength = occluder.meshData.Length;
                     // Per renderer
-                    for (int m = 0; m < occluder.meshData.Length; m++) {
+                    for (int m = 0; m < meshDataLength; m++) {
                         // Per submesh
                         Renderer renderer = occluder.meshData[m].renderer;
                         if (renderer.isVisible) {
                             for (int s = 0; s < occluder.meshData[m].subMeshCount; s++) {
-                                cb.DrawRenderer(renderer, fxMatOccluder, s);
+                                cb.DrawRenderer(renderer, occluder.mode == OccluderMode.BlocksSeeThrough ? fxMatSeeThroughOccluder : fxMatDepthWrite, s);
                             }
                         }
                     }
@@ -118,20 +125,25 @@ namespace HighlightPlus {
 
         bool CheckOcclusion(Camera cam) {
 
-            float now = Time.time;
+            if (!perCameraOcclusionData.TryGetValue(cam, out PerCameraOcclusionData occlusionData)) {
+                occlusionData = new PerCameraOcclusionData();
+                perCameraOcclusionData[cam] = occlusionData;
+            }
+
+            float now = GetTime();
             int frameCount = Time.frameCount; // ensure all cameras are checked this frame
 
-            if (Time.time - occlusionCheckLastTime < seeThroughOccluderCheckInterval && Application.isPlaying && occlusionRenderFrame != frameCount) return lastOcclusionTestResult;
-            occlusionCheckLastTime = now;
-            occlusionRenderFrame = frameCount;
+            if (now - occlusionData.checkLastTime < seeThroughOccluderCheckInterval && Application.isPlaying && occlusionData.occlusionRenderFrame != frameCount) return occlusionData.lastOcclusionTestResult;
 
-            if (rms.Length == 0 || rms[0].renderer == null) return false;
+            occlusionData.cachedOccluders.Clear();
+            occlusionData.cachedOccluderCollider = null;
+
+            if (rms == null || rms.Length == 0 || rms[0].renderer == null) return false;
+
+            occlusionData.checkLastTime = now;
+            occlusionData.occlusionRenderFrame = frameCount;
 
             Vector3 camPos = cam.transform.position;
-            Quaternion quaternionIdentity = Quaternion.identity;
-            if (colliders == null || colliders.Length == 0) {
-                colliders = new Collider[1];
-            }
 
             if (seeThroughOccluderCheckIndividualObjects) {
                 for (int r = 0; r < rms.Length; r++) {
@@ -139,18 +151,14 @@ namespace HighlightPlus {
                         Bounds bounds = rms[r].renderer.bounds;
                         Vector3 pos = bounds.center;
                         float maxDistance = Vector3.Distance(pos, camPos);
-                        Vector3 extents = bounds.extents * seeThroughOccluderThreshold;
-                        if (Physics.OverlapBoxNonAlloc(pos, extents, colliders, quaternionIdentity, seeThroughOccluderMask) > 0) {
-                            lastOcclusionTestResult = true;
-                            return true;
-                        }
-                        if (Physics.BoxCast(pos, extents, (camPos - pos).normalized, quaternionIdentity, maxDistance, seeThroughOccluderMask)) {
-                            lastOcclusionTestResult = true;
+                        if (Physics.BoxCast(pos, bounds.extents * seeThroughOccluderThreshold, (camPos - pos).normalized, out RaycastHit hitInfo, Quaternion.identity, maxDistance, seeThroughOccluderMask)) {
+                            occlusionData.cachedOccluderCollider = hitInfo.collider;
+                            occlusionData.lastOcclusionTestResult = true;
                             return true;
                         }
                     }
                 }
-                lastOcclusionTestResult = false;
+                occlusionData.lastOcclusionTestResult = false;
                 return false;
             } else {
                 // Compute combined bounds
@@ -161,27 +169,22 @@ namespace HighlightPlus {
                     }
                 }
                 Vector3 pos = bounds.center;
-                Vector3 extents = bounds.extents * seeThroughOccluderThreshold;
-                if (Physics.OverlapBoxNonAlloc(pos, extents, colliders, quaternionIdentity, seeThroughOccluderMask) > 0) {
-                    lastOcclusionTestResult = true;
-                    return true;
-                }
                 float maxDistance = Vector3.Distance(pos, camPos);
-                lastOcclusionTestResult = Physics.BoxCast(pos, extents, (camPos - pos).normalized, quaternionIdentity, maxDistance, seeThroughOccluderMask);
-                return lastOcclusionTestResult;
+                occlusionData.lastOcclusionTestResult = Physics.BoxCast(pos, bounds.extents * seeThroughOccluderThreshold, (camPos - pos).normalized, out RaycastHit hitInfo, Quaternion.identity, maxDistance, seeThroughOccluderMask);
+                occlusionData.cachedOccluderCollider = hitInfo.collider;
+                return occlusionData.lastOcclusionTestResult;
             }
         }
 
 
         const int MAX_OCCLUDER_HITS = 50;
         static RaycastHit[] occluderHits;
-        readonly Dictionary<Camera, List<Renderer>> cachedOccludersPerCamera = new Dictionary<Camera, List<Renderer>>();
 
-        void AddWithoutRepetition<T>(List<T> target, List<T> source) {
+        void AddWithoutRepetition(List<Renderer> target, List<Renderer> source) {
             int sourceCount = source.Count;
             for (int k = 0; k < sourceCount; k++) {
-                T entry = source[k];
-                if (entry != null && !target.Contains(entry)) {
+                Renderer entry = source[k];
+                if (entry != null && !target.Contains(entry) && ValidRenderer(entry)) {
                     target.Add(entry);
                 }
             }
@@ -189,25 +192,26 @@ namespace HighlightPlus {
 
         void CheckOcclusionAccurate(CommandBuffer cbuf, Camera cam) {
 
-            List<Renderer> occluderRenderers;
-            if (!cachedOccludersPerCamera.TryGetValue(cam, out occluderRenderers)) {
-                occluderRenderers = new List<Renderer>();
-                cachedOccludersPerCamera[cam] = occluderRenderers;
+            if (!perCameraOcclusionData.TryGetValue(cam, out PerCameraOcclusionData occlusionData)) {
+                occlusionData = new PerCameraOcclusionData();
+                perCameraOcclusionData[cam] = occlusionData;
             }
 
-            float now = Time.time;
+            float now = GetTime();
             int frameCount = Time.frameCount; // ensure all cameras are checked this frame
-            bool reuse = Time.time - occlusionCheckLastTime < seeThroughOccluderCheckInterval && Application.isPlaying && occlusionRenderFrame != frameCount;
+            bool reuse = now - occlusionData.checkLastTime < seeThroughOccluderCheckInterval && Application.isPlaying && occlusionData.occlusionRenderFrame != frameCount;
 
             if (!reuse) {
-                if (rms.Length == 0 || rms[0].renderer == null) return;
 
-                occlusionCheckLastTime = now;
-                occlusionRenderFrame = frameCount;
+                occlusionData.cachedOccluders.Clear();
+                occlusionData.cachedOccluderCollider = null;
+
+                if (rms == null || rms.Length == 0 || rms[0].renderer == null) return;
+
+                occlusionData.checkLastTime = now;
+                occlusionData.occlusionRenderFrame = frameCount;
                 Quaternion quaternionIdentity = Quaternion.identity;
                 Vector3 camPos = cam.transform.position;
-
-                occluderRenderers.Clear();
 
                 if (occluderHits == null || occluderHits.Length < MAX_OCCLUDER_HITS) {
                     occluderHits = new RaycastHit[MAX_OCCLUDER_HITS];
@@ -222,7 +226,7 @@ namespace HighlightPlus {
                             int numOccluderHits = Physics.BoxCastNonAlloc(pos, bounds.extents * seeThroughOccluderThreshold, (camPos - pos).normalized, occluderHits, quaternionIdentity, maxDistance, seeThroughOccluderMask);
                             for (int k = 0; k < numOccluderHits; k++) {
                                 occluderHits[k].collider.transform.root.GetComponentsInChildren(tempRR);
-                                AddWithoutRepetition(occluderRenderers, tempRR);
+                                AddWithoutRepetition(occlusionData.cachedOccluders, tempRR);
                             }
                         }
                     }
@@ -239,27 +243,36 @@ namespace HighlightPlus {
                     int numOccluderHits = Physics.BoxCastNonAlloc(pos, bounds.extents * seeThroughOccluderThreshold, (camPos - pos).normalized, occluderHits, quaternionIdentity, maxDistance, seeThroughOccluderMask);
                     for (int k = 0; k < numOccluderHits; k++) {
                         occluderHits[k].collider.transform.root.GetComponentsInChildren(tempRR);
-                        AddWithoutRepetition(occluderRenderers, tempRR);
+                        AddWithoutRepetition(occlusionData.cachedOccluders, tempRR);
                     }
                 }
             }
 
             // render occluders
-            int occluderRenderersCount = occluderRenderers.Count;
+            int occluderRenderersCount = occlusionData.cachedOccluders.Count;
             if (occluderRenderersCount > 0) {
                 for (int k = 0; k < occluderRenderersCount; k++) {
-                    Renderer r = occluderRenderers[k];
-                    cbuf.DrawRenderer(r, fxMatSeeThroughMask);
+                    Renderer r = occlusionData.cachedOccluders[k];
+                    if (r != null) {
+                        cbuf.DrawRenderer(r, fxMatSeeThroughMask);
+                    }
                 }
             }
         }
 
-        public List<Renderer> GetOccluders(Camera camera) {
-            List<Renderer> occluders = null;
-            if (cachedOccludersPerCamera != null) {
-                cachedOccludersPerCamera.TryGetValue(camera, out occluders);
+        public void GetOccluders(Camera camera, List<Transform> occluders) {
+            occluders.Clear();
+            if (perCameraOcclusionData.TryGetValue(camera, out PerCameraOcclusionData occlusionData)) {
+                if (occlusionData.cachedOccluderCollider != null) {
+                    occluders.Add(occlusionData.cachedOccluderCollider.transform);
+                    return;
+                }
+                foreach (Renderer r in occlusionData.cachedOccluders) {
+                    if (r != null) {
+                        occluders.Add(r.transform);
+                    }
+                }
             }
-            return occluders;
         }
     }
 }

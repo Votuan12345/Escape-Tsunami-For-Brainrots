@@ -5,10 +5,12 @@ Properties {
     _Color ("Color", Color) = (1,1,1) // not used; dummy property to avoid inspector warning "material has no _Color property"
     _Cull ("Cull Mode", Int) = 2
     _ConstantWidth ("Constant Width", Float) = 1
+    _MinimumWidth ("Minimum Width", Float) = 0
 	_GlowZTest ("ZTest", Int) = 4
     _GlowStencilOp ("Stencil Operation", Int) = 0
     _CutOff("CutOff", Float ) = 0.5
     _GlowStencilComp ("Stencil Comp", Int) = 6
+    _NoiseTex("Noise Tex", 2D) = "white" {}
 }
     SubShader
     {
@@ -34,6 +36,7 @@ Properties {
             #pragma fragment frag
             #pragma multi_compile_instancing
             #pragma multi_compile_local _ HP_ALPHACLIP
+            #pragma multi_compile_local _ HP_DITHER_BLUENOISE
             #include "UnityCG.cginc"
             #include "CustomVertexTransform.cginc"
 
@@ -49,18 +52,20 @@ Properties {
             {
 				float4 pos   : SV_POSITION;
                 fixed4 color : COLOR;
-                float2 uv  : TEXCOORD0;
+                float2 uv     : TEXCOORD0;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
 				UNITY_VERTEX_OUTPUT_STEREO
             };
 
             //float4 _Glow; // x = intensity, y = width, z = magic number 1, w = magic number 2
-            float3 _Glow2; // x = outline width, y = glow speed, z = dither on/off
-            float _ConstantWidth;
+            float3 _Glow2; // x = outline width, y = glow speed, z = dither intensity
+            float _ConstantWidth, _MinimumWidth;
 	        fixed _CutOff;
-            sampler _MainTex;
+            sampler2D _MainTex;
       		float4 _MainTex_ST;
 			float4 _MainTex_TexelSize;
+            sampler2D _NoiseTex;
+            float4 _NoiseTex_TexelSize;
 
             UNITY_INSTANCING_BUFFER_START(Props)
                 UNITY_DEFINE_INSTANCED_PROP(float4, _GlowColor)
@@ -85,7 +90,8 @@ Properties {
                 #endif
                 offset += glowDirection;
                 float z = lerp(UNITY_Z_0_FAR_FROM_CLIPSPACE(pos.z), 2.0, UNITY_MATRIX_P[3][3]);
-                z = _ConstantWidth * (z - 2.0) + 2.0;
+                float minWidth = lerp(2, z, _MinimumWidth);
+                z = lerp(minWidth, z, _ConstantWidth);
                 float outlineWidth = _Glow2.x;
                 float4 glow = UNITY_ACCESS_INSTANCED_PROP(Props, _Glow);
                 float animatedWidth = glow.y * (1.0 + 0.25 * sin(_Time.w * _Glow2.y));
@@ -108,8 +114,17 @@ Properties {
 
                 fixed4 color = i.color;
                 float4 glow = UNITY_ACCESS_INSTANCED_PROP(Props, _Glow);
-                float2 screenPos = floor( i.pos.xy * glow.z ) * glow.w;
-                color.a *= saturate(_Glow2.z + frac(screenPos.x + screenPos.y));
+
+                #if HP_DITHER_BLUENOISE
+                    float2 noiseUV = i.pos.xy * _NoiseTex_TexelSize.xy;
+                    fixed dither = tex2D(_NoiseTex, noiseUV).r;
+                    color.a *= saturate( 1.0 - _Glow2.z * dither);
+                #else
+                    float2 screenPos = floor( i.pos.xy * glow.z ) * glow.w;
+                    fixed dither = frac(screenPos.x + screenPos.y);
+                    color.a *= saturate(1.0 - _Glow2.z + dither);
+                #endif
+
                 return color;
             }
             ENDCG
