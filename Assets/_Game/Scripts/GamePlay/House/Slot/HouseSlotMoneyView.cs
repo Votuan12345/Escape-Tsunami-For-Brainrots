@@ -19,6 +19,10 @@ public class HouseSlotMoneyView : MonoBehaviour
         houseSlot.OnBrainrotRemoved += RemoveBrainrot;
 
         text.gameObject.SetActive(houseSlot.House.IsPlayerHome && slot.IsOccupied);
+        if (!houseSlot.House.IsPlayerHome || !slot.IsOccupied)
+        {
+            this.enabled = false;
+        }
     }
 
     public void BrainrotPlaced(HouseSlot houseSlot)
@@ -28,6 +32,7 @@ public class HouseSlotMoneyView : MonoBehaviour
 
         if (slot.House.IsPlayerHome)
         {
+            if(this.enabled == false) this.enabled = true;
             text.SetText("");
             if (!text.gameObject.activeSelf) text.gameObject.SetActive(true);
         }
@@ -42,6 +47,8 @@ public class HouseSlotMoneyView : MonoBehaviour
         {
             text.SetText("");
             if (text.gameObject.activeSelf) text.gameObject.SetActive(false);
+
+            if(this.enabled == true) this.enabled = false;
         }
     }
 

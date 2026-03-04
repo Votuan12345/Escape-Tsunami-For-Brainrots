@@ -12,7 +12,7 @@ public class BrainrotRuntimeOptimizer : Singleton<BrainrotRuntimeOptimizer>
     [SerializeField] private float disableDistance = 60f;
 
     [Header("Performance")]
-    [SerializeField] private int maxActiveCharacters = 120; 
+    [SerializeField] private int maxActiveCharacters = 150; 
 
     private readonly List<BrainrotController> list = new();
     private Transform cam;
@@ -37,25 +37,52 @@ public class BrainrotRuntimeOptimizer : Singleton<BrainrotRuntimeOptimizer>
         list.Remove(b);
     }
 
+    //void Update()
+    //{
+    //    if (!cam)
+    //    {
+    //        return;
+    //    }
+
+    //    timer += Time.deltaTime;
+    //    if (timer < updateInterval) return;
+    //    timer = 0f;
+
+    //    cleanupCounter++;
+    //    if (cleanupCounter >= 10)
+    //    {
+    //        cleanupCounter = 0;
+    //        list.RemoveAll(b => !b);
+    //    }
+
+    //    OptimizeCharacters();
+    //}
+
     void Update()
     {
-        if (!cam)
-        {
-            return;
-        }
-
         timer += Time.deltaTime;
-        if (timer < updateInterval) return;
-        timer = 0f;
-
-        cleanupCounter++;
-        if (cleanupCounter >= 10)
+        if (timer >= updateInterval)
         {
-            cleanupCounter = 0;
-            list.RemoveAll(b => !b);
+            timer = 0f;
+
+            for (int i = list.Count - 1; i >= 0; i--)
+            {
+                if (!list[i])
+                {
+                    list[i] = list[list.Count - 1];
+                    list.RemoveAt(list.Count - 1);
+                }
+            }
+
+            OptimizeCharacters();
         }
 
-        OptimizeCharacters();
+        for (int i = 0; i < list.Count; i++)
+        {
+            var b = list[i];
+            if (b == null || !b.gameObject.activeSelf) continue;
+            b.ManualUpdate();
+        }
     }
 
     // ReSharper disable Unity.PerformanceAnalysis

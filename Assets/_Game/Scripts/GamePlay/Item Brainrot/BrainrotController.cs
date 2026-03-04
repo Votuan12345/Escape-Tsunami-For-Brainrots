@@ -195,14 +195,14 @@ public class BrainrotController : MonoBehaviour
 
     #endregion
 
-    private void Update()
+    //private void Update()
+    //{
+    //    FSM.OnUpdate();
+    //}
+
+    public void ManualUpdate()
     {
         FSM.OnUpdate();
-    }
-
-    private void FixedUpdate()
-    {
-        FSM.OnFixedUpdate();
     }
 
     #region Pick/Drop

@@ -11,17 +11,17 @@ public class HouseSlot : MonoBehaviour
     [SerializeField] private bool isReverse;
     [SerializeField] private HouseSlotMoneyView moneyView;
     [SerializeField] private Transform sellPos;
-    
+
     [Header("Runtime")]
     [SerializeField, ReadOnly] private HouseSlotState state = HouseSlotState.Locked;
     [SerializeField, ReadOnly] private string slotId;
-    
+
     [Header("Floor")]
     [SerializeField] private HouseFloor floor;
 
     private float commitTimer;
     private float lastCommittedMoney;
-    public HouseController House {  get; private set; }
+    public HouseController House { get; private set; }
     public int Index => index;
     public bool IsAdsSlot => isAdsSlot;
     public HouseSlotState State => state;
@@ -35,8 +35,8 @@ public class HouseSlot : MonoBehaviour
     public HouseFloor Floor => floor;
     public BrainrotController CurrentBrainrot { get; private set; }
     public Vector3 SellPos => sellPos.position;
-    
-        // ===== Events =====
+
+    // ===== Events =====
     //public event Action<HouseSlot> OnUnlocked;
     public event Action<HouseSlot> OnBrainrotPlaced;
     public event Action<HouseSlot> OnBrainrotRemoved;
@@ -57,6 +57,8 @@ public class HouseSlot : MonoBehaviour
         }
 
         moneyView.Init(this, CurrentBrainrot);
+
+        if (!House.IsPlayerHome || (CurrentBrainrot == null && state != HouseSlotState.Occupied)) this.enabled = false;
     }
 
     #region Unlock
@@ -83,6 +85,11 @@ public class HouseSlot : MonoBehaviour
     {
         if (!CanPlaceBrainrot())
             return;
+
+        if (House.IsPlayerHome && this.enabled == false)
+        {
+            this.enabled = true;
+        }
 
         CurrentBrainrot = brainrot;
         state = HouseSlotState.Occupied;
@@ -119,6 +126,11 @@ public class HouseSlot : MonoBehaviour
         lastCommittedMoney = 0f;
 
         OnBrainrotRemoved?.Invoke(this);
+
+        if (House.IsPlayerHome && this.enabled == true)
+        {
+            this.enabled = false;
+        }
     }
     #endregion
 

@@ -14,7 +14,6 @@ public class BrainrotPickup : MonoBehaviour
     private void Awake()
     {
         effect = GetComponent<HighlightEffect>();
-        effect.enabled = false;
     }
 
     public void Init(BrainrotController brainrot)
@@ -27,14 +26,13 @@ public class BrainrotPickup : MonoBehaviour
 
     public void ResetPickup(bool isEnableCollider)
     {
-        effect.enabled = false;
+        if(effect.highlighted) effect.highlighted = false;
         brainrot.Collider.enabled = isEnableCollider;
     }
 
     public void ShowEffect(bool show)
     {
-        if (effect.enabled != show)
-            effect.enabled = show;
+        if(effect.highlighted != show) effect.highlighted = show;
     }
 
     public void AttachTo(Transform attachPoint)

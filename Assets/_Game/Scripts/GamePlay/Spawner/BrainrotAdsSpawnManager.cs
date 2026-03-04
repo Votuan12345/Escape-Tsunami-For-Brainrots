@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BrainrotAdsSpawnManager : MonoBehaviour
+public class 
+    BrainrotAdsSpawnManager : MonoBehaviour
 {
     [Header("Refs")]
     [SerializeField] private BrainrotSpawnManager brainrotSpawner;
