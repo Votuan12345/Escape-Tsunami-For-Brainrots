@@ -45,7 +45,7 @@ public class WaveSpawner : MonoBehaviour
 
     private void OnDisable()
     {
-        cts.Cancel();
+        cts?.Cancel();
         cts?.Dispose();
         cts = null;
     }

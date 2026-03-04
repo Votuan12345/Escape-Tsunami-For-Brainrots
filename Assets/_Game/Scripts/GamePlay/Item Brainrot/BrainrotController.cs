@@ -322,6 +322,9 @@ public class BrainrotController : MonoBehaviour
 
         Events.OnInvalidated?.Invoke(this);
 
+        // disable effect
+        Pickup.ShowEffect(false);
+
         despawnTween?.Kill();
 
         if (isAnimation)

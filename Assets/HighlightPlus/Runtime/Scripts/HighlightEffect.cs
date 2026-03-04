@@ -721,7 +721,7 @@ namespace HighlightPlus {
         }
 
         void OnDisable () {
-            UpdateMaterialProperties();
+            //UpdateMaterialProperties(); // edit code
             RemoveEffect();
         }
 

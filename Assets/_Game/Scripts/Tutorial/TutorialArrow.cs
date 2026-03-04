@@ -12,7 +12,7 @@ public class TutorialArrow : MonoBehaviour
     [SerializeField] private float spacing = 0.8f;
     [SerializeField] private float heightOffset = 0.3f;
     [SerializeField] private float arrowScale = 0.25f;
-    [SerializeField] private int maxArrowCount = 30;
+    [SerializeField] private int maxArrowCount = 20;
     [SerializeField] private float stopDistance = 0.5f;
 
     private Transform target;
