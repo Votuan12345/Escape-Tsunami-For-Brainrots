@@ -1,5 +1,6 @@
 using UnityEngine;
 using Game.Player;
+using System;
 
 public class PlayerStateMachine : StateMachine
 {
@@ -14,6 +15,8 @@ public class PlayerStateMachine : StateMachine
     public readonly PlayerController player;
     public readonly Animator animator;
 
+    public event Action OnStateChanged;
+
     public PlayerStateMachine(PlayerController player, Animator animator)
     {
         this.player = player;
@@ -25,5 +28,15 @@ public class PlayerStateMachine : StateMachine
         FallState = new PlayerFallState(this);
         HitState = new PlayerHitState(this);
         ClimbState = new PlayerClimbState(this);
+    }
+
+    public override void ChangeState(IState state, bool force = false)
+    {
+        base.ChangeState(state, force);
+
+        if (force || state != _currentState)
+        {
+            OnStateChanged?.Invoke();
+        }
     }
 }

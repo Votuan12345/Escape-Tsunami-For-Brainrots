@@ -366,16 +366,13 @@ public class BrainrotController : MonoBehaviour
         // ===== DISABLE =====
         if (distSqr > disableDistSqr)
         {
-            if (Animator.enabled)
-                Animator.enabled = false;
-            
+            if (Animator.cullingMode != AnimatorCullingMode.CullCompletely)
+                Animator.cullingMode = AnimatorCullingMode.CullCompletely;
+
             View.OptimizeView(true);
             OptimizeEffect(true);
             return;
         }
-
-        if (!Animator.enabled)
-            Animator.enabled = true;
 
         // ===== PARTIAL / FULL =====
         if (distSqr > partialDistSqr)
@@ -417,8 +414,10 @@ public class BrainrotController : MonoBehaviour
 
     public void ForceDisable()
     {
-        if (Animator != null && Animator.enabled)
-            Animator.enabled = false;
+        if (Animator == null) return;
+
+        if (Animator.cullingMode != AnimatorCullingMode.CullCompletely)
+            Animator.cullingMode = AnimatorCullingMode.CullCompletely;
     }
 
     #endregion

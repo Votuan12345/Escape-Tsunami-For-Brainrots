@@ -19,45 +19,41 @@ public class HouseSlotMoneyView : MonoBehaviour
         houseSlot.OnBrainrotRemoved += RemoveBrainrot;
 
         text.gameObject.SetActive(houseSlot.House.IsPlayerHome && slot.IsOccupied);
-        if (!houseSlot.House.IsPlayerHome || !slot.IsOccupied)
-        {
-            this.enabled = false;
-        }
+        this.enabled = false;
     }
 
     public void BrainrotPlaced(HouseSlot houseSlot)
     {
         lastDisplayValue = int.MinValue;
+
+        // Unsub
+        UnsubscribeMoney();
+
         this.brainrot = houseSlot.CurrentBrainrot;
 
         if (slot.House.IsPlayerHome)
         {
-            if(this.enabled == false) this.enabled = true;
             text.SetText("");
-            if (!text.gameObject.activeSelf) text.gameObject.SetActive(true);
+            text.gameObject.SetActive(true);
+
+            // Subscribe 
+            if (this.brainrot != null)
+                this.brainrot.Money.OnMoneyChanged += UpdateMoneyText;
         }
     }
 
     public void RemoveBrainrot(HouseSlot houseSlot)
     {
+        UnsubscribeMoney();
+
         this.brainrot = null;
         lastDisplayValue = int.MinValue;
 
         if (slot.House.IsPlayerHome)
         {
             text.SetText("");
-            if (text.gameObject.activeSelf) text.gameObject.SetActive(false);
-
-            if(this.enabled == true) this.enabled = false;
+            text.gameObject.SetActive(false);
         }
-    }
-
-    private void Update()
-    {
-        if (brainrot == null) return;
-        if (!slot.House.IsPlayerHome) return;
-
-        UpdateMoneyText();
     }
 
     private void UpdateMoneyText()
@@ -77,6 +73,22 @@ public class HouseSlotMoneyView : MonoBehaviour
         using (var sb = MoneyFormatter.Format(displayValue, displayValue > 0 ? "Collect\n$" : "$", format: "0.0"))
         {
             text.SetText(sb);
+        }
+    }
+
+    private void UnsubscribeMoney()
+    {
+        if (brainrot != null)
+            brainrot.Money.OnMoneyChanged -= UpdateMoneyText;
+    }
+
+    private void OnDestroy()
+    {
+        UnsubscribeMoney();
+        if (slot != null)
+        {
+            slot.OnBrainrotPlaced -= BrainrotPlaced;
+            slot.OnBrainrotRemoved -= RemoveBrainrot;
         }
     }
 }

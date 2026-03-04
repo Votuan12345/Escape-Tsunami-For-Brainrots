@@ -1,10 +1,12 @@
 using UnityEngine;
+using System;
 
 public class BrainrotMoneyAccumulator
 {
     private float moneyPerSecond;
     private float currentMoney;
 
+    public event Action OnMoneyChanged;
     public float CurrentMoney => currentMoney;
 
     public BrainrotMoneyAccumulator(float moneyPerSecond)
@@ -31,6 +33,8 @@ public class BrainrotMoneyAccumulator
     public void Tick(float deltaTime)
     {
         currentMoney += moneyPerSecond * deltaTime;
+
+        OnMoneyChanged?.Invoke();
     }
 
     public int Claim()

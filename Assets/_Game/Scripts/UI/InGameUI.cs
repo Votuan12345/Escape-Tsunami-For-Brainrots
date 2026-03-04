@@ -39,6 +39,7 @@ public class InGameUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI remainingTimeTxt;
 
     private WorldCounter worldCounter;
+    private int _lastPrice = -1;
 
     private void Awake()
     {
@@ -70,10 +71,16 @@ public class InGameUI : MonoBehaviour
     {
         if (canSell)
         {
-            using (var sb = MoneyFormatter.Format(priceBrainrot, "$ ", format: "0.0"))
+            if (_lastPrice != priceBrainrot)
             {
-                priceBrainrotTxt.SetText(sb);
+                _lastPrice = priceBrainrot;
+
+                using (var sb = MoneyFormatter.Format(priceBrainrot, "$ ", format: "0.0"))
+                {
+                    priceBrainrotTxt.SetText(sb);
+                }
             }
+
 
             ShowAction(ActionButtonType.Sell);
             return;

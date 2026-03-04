@@ -1,8 +1,11 @@
 using Game.Player;
 using UnityEngine;
+using System;
 
 public class CharacterInteractDetector : MonoBehaviour
 {
+    public event Action OnTargetChanged;
+
     private BrainrotController _currentTarget;
     private ICharacterActor actor;
 
@@ -62,6 +65,8 @@ public class CharacterInteractDetector : MonoBehaviour
         {
             _currentTarget.Pickup.ShowEffect(true);
         }
+
+        OnTargetChanged?.Invoke();
     }
 
     // ReSharper disable Unity.PerformanceAnalysis
@@ -76,5 +81,6 @@ public class CharacterInteractDetector : MonoBehaviour
         }
 
         _currentTarget = null;
+        OnTargetChanged?.Invoke();
     }
 }

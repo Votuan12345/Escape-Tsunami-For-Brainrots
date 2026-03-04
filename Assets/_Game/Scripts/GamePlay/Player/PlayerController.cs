@@ -135,12 +135,16 @@ namespace Game.Player
         {
             carryController.OnPicked += HandleCarryPicked;
             carryController.OnDropped += HandleCarryDropped;
+            carryController.OnPicked += _ => RefreshActionUI(); 
+            carryController.OnDropped += _ => RefreshActionUI(); 
         }
 
         private void OnDisable()
         {
             carryController.OnPicked -= HandleCarryPicked;
             carryController.OnDropped -= HandleCarryDropped;
+            carryController.OnPicked -= _ => RefreshActionUI(); 
+            carryController.OnDropped -= _ => RefreshActionUI(); 
         }
         
         
@@ -177,6 +181,9 @@ namespace Game.Player
             petManager.Init(this, PlayerData);
             fitoutManager.Init(PlayerData);
 
+            PlayerFsm.OnStateChanged += RefreshActionUI;
+            interactDetector.OnTargetChanged += RefreshActionUI;
+
             events.OnHitTaken += HitTaken;
             PlayerFsm.ChangeState(PlayerFsm.IdleState);
             resurrectionEffect.SetActive(false);
@@ -190,14 +197,14 @@ namespace Game.Player
         #endregion
         private void Update()
         {
-            int priceBrainrot = 0;
-            if (_currentSellSlot)
-            {
-                if (_currentSellSlot.CurrentBrainrot)
-                    priceBrainrot = Mathf.FloorToInt(_currentSellSlot.CurrentBrainrot.Price);
-            }
+            //int priceBrainrot = 0;
+            //if (_currentSellSlot)
+            //{
+            //    if (_currentSellSlot.CurrentBrainrot)
+            //        priceBrainrot = Mathf.FloorToInt(_currentSellSlot.CurrentBrainrot.Price);
+            //}
 
-            _inGameUI.UpdateUI(CanHold(), CanDrop(), CanSell(), priceBrainrot);
+            //_inGameUI.UpdateUI(CanHold(), CanDrop(), CanSell(), priceBrainrot);
 
             var intent = _intentResolver.Resolve();
             ActionController.HandleIntent(intent);
@@ -608,12 +615,16 @@ namespace Game.Player
         public void SetSellSlot(HouseSlot slot)
         {
             _currentSellSlot = slot;
+            RefreshActionUI();
         }
 
         public void ClearSellSlot(HouseSlot slot)
         {
             if (_currentSellSlot == slot)
+            {
                 _currentSellSlot = null;
+                RefreshActionUI(); 
+            }
         }
 
         // ReSharper disable Unity.PerformanceAnalysis
@@ -643,6 +654,7 @@ namespace Game.Player
                 await UniTask.Delay(TimeSpan.FromSeconds(0.2f), cancellationToken: token);
 
                 IsSell = false;
+                RefreshActionUI();
             }
             catch (OperationCanceledException) { }
         }
@@ -754,7 +766,17 @@ namespace Game.Player
             if (isIncrease) BuffStats.AddMoney(coinPercent);
             else BuffStats.RemoveMoney(coinPercent);
         }
-        
+
+        private void RefreshActionUI()
+        {
+            if (_inGameUI == null) return;
+
+            int price = 0;
+            if (_currentSellSlot != null && _currentSellSlot.CurrentBrainrot != null)
+                price = Mathf.FloorToInt(_currentSellSlot.CurrentBrainrot.Price);
+
+            _inGameUI.UpdateUI(CanHold(), CanDrop(), CanSell(), price);
+        }
         #endregion
 
 #if UNITY_EDITOR
