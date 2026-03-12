@@ -640,6 +640,8 @@ namespace Game.Player
             if (BrainrotSellResolver.TrySell(this, _currentSellSlot))
             {
                 CollectMoney(brainrot.Price);
+
+                RefreshActionUI();
             }
 
             ResetSellAsync().Forget();
@@ -654,7 +656,6 @@ namespace Game.Player
                 await UniTask.Delay(TimeSpan.FromSeconds(0.2f), cancellationToken: token);
 
                 IsSell = false;
-                RefreshActionUI();
             }
             catch (OperationCanceledException) { }
         }
@@ -687,10 +688,14 @@ namespace Game.Player
             if (carryController.HasBrainrot)
             {
                 UpdatePlayerCup(carryController.CurrentBrainrot.Cup);
+
+                carryController.CurrentBrainrot.Events.OnSecured -= HandleBrainrotSecured;
             }
             
             GameLogger.Log("Check cup collected after secured");
             ClearCarryMultiplier();
+
+            RefreshActionUI();
         }
 
         // ReSharper disable Unity.PerformanceAnalysis
@@ -705,6 +710,8 @@ namespace Game.Player
             ActionController.EndCurrent();
             carryController.Drop();
             interactDetector.ClearCurrentTarget();
+
+            RefreshActionUI();
         }
 
         private void ChangeStrengthLevel(int strength)

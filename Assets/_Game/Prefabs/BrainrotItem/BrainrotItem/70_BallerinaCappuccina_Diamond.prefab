@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1106018585361068451}
   - component: {fileID: 476903699442480242}
   - component: {fileID: 592807011262712408}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: 70_BallerinaCappuccina_Diamond
   m_TagString: BrainrotMonster
   m_Icon: {fileID: 0}
@@ -51,7 +51,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2

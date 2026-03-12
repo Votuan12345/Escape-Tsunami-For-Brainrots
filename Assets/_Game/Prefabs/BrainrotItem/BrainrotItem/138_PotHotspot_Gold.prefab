@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4366557113350947455}
   - component: {fileID: 4055264761499252533}
   - component: {fileID: 7978867296514664666}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: 138_PotHotspot_Gold
   m_TagString: BrainrotMonster
   m_Icon: {fileID: 0}
@@ -52,7 +52,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2

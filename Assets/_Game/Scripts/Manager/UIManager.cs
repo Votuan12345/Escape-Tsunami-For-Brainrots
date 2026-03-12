@@ -68,6 +68,7 @@ public class UIManager : Singleton<UIManager>
                 await UniTask.Yield(PlayerLoopTiming.Update, token);
             }
 
+            Debug.Log("Pop ads show");
             adsPanel.Show(true);
         }
         catch (OperationCanceledException) { }

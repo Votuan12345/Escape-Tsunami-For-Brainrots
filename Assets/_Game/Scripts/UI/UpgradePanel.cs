@@ -92,7 +92,7 @@ public class UpgradePanel : PanelUI
     {
         GameManager.Instance.UpdateStrengthLevel();
 
-        _strengthPrice = speedConfigs.GetPriceByLevel(_playerData.StrengthLevel);
+        _strengthPrice = strengthConfigs.GetPriceByLevel(_playerData.StrengthLevel);
         SetStrengthLevelTxt(_playerData.StrengthLevel);
         SetPriceNextStrength(_strengthPrice);
     }

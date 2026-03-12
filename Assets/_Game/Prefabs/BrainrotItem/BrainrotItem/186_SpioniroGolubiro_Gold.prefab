@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2175582118211237373}
   - component: {fileID: 7774753179766580163}
   - component: {fileID: 1096321777202832671}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: 186_SpioniroGolubiro_Gold
   m_TagString: BrainrotMonster
   m_Icon: {fileID: 0}
@@ -51,7 +51,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2

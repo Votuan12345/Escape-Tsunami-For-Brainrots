@@ -13,7 +13,7 @@ public class HouseSlotManager : MonoBehaviour
 
     public HouseController House { get; private set; }
 
-    private readonly Queue<BrainrotController> pendingBrainrots = new();
+    private readonly List<BrainrotController> pendingBrainrots = new();
     private readonly HashSet<BrainrotController> pendingLookup = new();
     private Dictionary<HouseFloor, HouseFloorData> floorMap;
     private IHouseOwnerActor pendingActor = null;
@@ -69,7 +69,9 @@ public class HouseSlotManager : MonoBehaviour
         var slot = GetNextAvailableSlot();
         if (slot == null)
         {
-            pendingBrainrots.Enqueue(brainrot);
+            if (!actor.IsPlayerHome) return;
+
+            pendingBrainrots.Add(brainrot);
             pendingLookup.Add(brainrot);
             pendingActor = actor;
             return;
@@ -77,6 +79,17 @@ public class HouseSlotManager : MonoBehaviour
 
         actor.OnBrainrotPlacedInHouse();
         slot.PlaceBrainrot(brainrot);
+    }
+
+    public void CancelPending(BrainrotController brainrot)
+    {
+        if (!pendingLookup.Contains(brainrot)) return;
+
+        pendingBrainrots.Remove(brainrot);
+        pendingLookup.Remove(brainrot);
+
+        if (pendingBrainrots.Count == 0)
+            pendingActor = null;
     }
 
     private void HandleSlotAvailable(HouseSlot slot)
@@ -93,7 +106,8 @@ public class HouseSlotManager : MonoBehaviour
         if (slot is null)
             return;
 
-        var brainrot = pendingBrainrots.Dequeue();
+        var brainrot = pendingBrainrots[0];
+        pendingBrainrots.RemoveAt(0);
         pendingLookup.Remove(brainrot);
 
         if (pendingActor != null)

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1774943396051774796}
   - component: {fileID: 6449629756522338797}
   - component: {fileID: 2024069018986124239}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: 127_FrigoCameri_Diamond
   m_TagString: BrainrotMonster
   m_Icon: {fileID: 0}
@@ -51,7 +51,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2

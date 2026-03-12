@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4715313388150400468}
   - component: {fileID: 3183924458073558970}
   - component: {fileID: 3157962484176691470}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: 209_TigrulliGrapefrutunni_Enhanced
   m_TagString: BrainrotMonster
   m_Icon: {fileID: 0}
@@ -51,7 +51,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6640260518585157785}
   - component: {fileID: 5130597919601957409}
   - component: {fileID: 1763385087865510899}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: 11_FrulliFrulla_Crimson
   m_TagString: BrainrotMonster
   m_Icon: {fileID: 0}
@@ -51,7 +51,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2

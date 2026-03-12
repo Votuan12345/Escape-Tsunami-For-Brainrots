@@ -26,9 +26,14 @@ public class HouseEnterHandler : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
+        if (!other.TryGetComponent(out IHouseOwnerActor actor))
+            return;
+
         if (!other.TryGetComponent(out ICharacterActor characterActor))
             return;
 
         characterActor.CurrentActorZone = ActorZone.None;
+
+        slotManager.CancelPending(actor.CurrentBrainrot);
     }
 }

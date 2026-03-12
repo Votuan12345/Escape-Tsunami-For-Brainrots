@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7205405936857730474}
   - component: {fileID: 3233037923822027885}
   - component: {fileID: 6078689880432002817}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: 15_LarilaFrulla_Gold
   m_TagString: BrainrotMonster
   m_Icon: {fileID: 0}
@@ -51,7 +51,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2

@@ -6,6 +6,9 @@ public class HouseSlotMoneyView : MonoBehaviour
 {
     [SerializeField] private TextMeshPro text;
 
+    private const string CollectPrefix = "Collect\n$";
+    private const string DollarPrefix = "$";
+
     private BrainrotController brainrot;
     private HouseSlot slot;
     private int lastDisplayValue = int.MinValue;
@@ -19,6 +22,8 @@ public class HouseSlotMoneyView : MonoBehaviour
         houseSlot.OnBrainrotRemoved += RemoveBrainrot;
 
         text.gameObject.SetActive(houseSlot.House.IsPlayerHome && slot.IsOccupied);
+
+        if(brainrot != null) brainrot.Money.OnMoneyChanged += UpdateMoneyText;
         this.enabled = false;
     }
 
@@ -33,7 +38,7 @@ public class HouseSlotMoneyView : MonoBehaviour
 
         if (slot.House.IsPlayerHome)
         {
-            text.SetText("");
+            text.SetText(string.Empty);
             text.gameObject.SetActive(true);
 
             // Subscribe 
@@ -51,7 +56,7 @@ public class HouseSlotMoneyView : MonoBehaviour
 
         if (slot.House.IsPlayerHome)
         {
-            text.SetText("");
+            text.SetText(string.Empty);
             text.gameObject.SetActive(false);
         }
     }
@@ -70,7 +75,9 @@ public class HouseSlotMoneyView : MonoBehaviour
 
         lastDisplayValue = displayValue;
 
-        using (var sb = MoneyFormatter.Format(displayValue, displayValue > 0 ? "Collect\n$" : "$", format: "0.0"))
+        var prefix = displayValue > 0 ? CollectPrefix : DollarPrefix;
+
+        using (var sb = MoneyFormatter.Format(displayValue, prefix, format: "0.0"))
         {
             text.SetText(sb);
         }

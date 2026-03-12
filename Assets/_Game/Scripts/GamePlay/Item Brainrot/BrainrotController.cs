@@ -300,6 +300,7 @@ public class BrainrotController : MonoBehaviour
     {
         despawnTween = null;
         returnToPool?.Invoke(this);
+        Events.OnInvalidated?.Invoke(this);
     }
 
     public void HandleLifeTimeExpired()
@@ -319,8 +320,6 @@ public class BrainrotController : MonoBehaviour
             IsManagedBySpawner = false;
             Events.OnRemovedFromSpawn?.Invoke(this);
         }
-
-        Events.OnInvalidated?.Invoke(this);
 
         // disable effect
         Pickup.ShowEffect(false);

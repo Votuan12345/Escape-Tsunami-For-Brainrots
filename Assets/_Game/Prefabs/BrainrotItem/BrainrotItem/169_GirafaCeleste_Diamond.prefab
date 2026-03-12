@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6695949664879976378}
   - component: {fileID: 3664878687454084752}
   - component: {fileID: 872057613110942001}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: 169_GirafaCeleste_Diamond
   m_TagString: BrainrotMonster
   m_Icon: {fileID: 0}
@@ -52,7 +52,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2

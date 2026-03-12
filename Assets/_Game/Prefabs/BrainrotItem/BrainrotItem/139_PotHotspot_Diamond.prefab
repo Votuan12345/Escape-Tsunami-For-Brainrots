@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4723922931647291751}
   - component: {fileID: 8904727545997480549}
   - component: {fileID: 3178721244438903132}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: 139_PotHotspot_Diamond
   m_TagString: BrainrotMonster
   m_Icon: {fileID: 0}
@@ -52,7 +52,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2

@@ -33,11 +33,7 @@ public class PlayerData
     public bool TutorialPickupBrainrotDone { get => tutorialPickupBrainrotDone; set => tutorialPickupBrainrotDone = value; }
     public List<string> RoomVips => roomVips;
     
-    public int SpeedLevel
-    {
-        get => speedLevel;
-        set => speedLevel = value;
-    }
+    public int SpeedLevel => speedLevel;
 
     public PlayerData()
     {

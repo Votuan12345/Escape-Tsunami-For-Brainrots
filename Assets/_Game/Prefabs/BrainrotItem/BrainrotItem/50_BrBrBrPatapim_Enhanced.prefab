@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2496616585151799938}
   - component: {fileID: 2065797982476832179}
   - component: {fileID: 7490923130586280680}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: 50_BrBrBrPatapim_Enhanced
   m_TagString: BrainrotMonster
   m_Icon: {fileID: 0}
@@ -51,7 +51,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2

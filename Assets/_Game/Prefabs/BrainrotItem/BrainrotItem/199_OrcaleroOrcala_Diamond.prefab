@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7467391948734369261}
   - component: {fileID: 5298140101945938738}
   - component: {fileID: 8213496742756043762}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: 199_OrcaleroOrcala_Diamond
   m_TagString: BrainrotMonster
   m_Icon: {fileID: 0}
@@ -51,7 +51,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2

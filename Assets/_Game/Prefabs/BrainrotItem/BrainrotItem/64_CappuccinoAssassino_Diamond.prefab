@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7708105886838366744}
   - component: {fileID: 7683986896411126171}
   - component: {fileID: 4903019795965277693}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: 64_CappuccinoAssassino_Diamond
   m_TagString: BrainrotMonster
   m_Icon: {fileID: 0}
@@ -51,7 +51,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
